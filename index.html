@@ -17,10 +17,40 @@ body{font-size:16px}.brand small{font-size:12px}.preset small,.link,.fields labe
 .safeBar{display:flex;justify-content:space-evenly;align-items:center;margin:0 auto 17px;background:#e4f1ec;border-radius:10px;padding:9px 0}.safeBar a{font-size:14px;color:#09544d;font-weight:650;padding:2px 6px}
 #trailer{width:min(98%,455px);aspect-ratio:9/16;margin:16px auto 8px;max-height:76dvh;background:#0a2027}#film h1{font-size:32px;margin-bottom:0}
 #promoIntro{margin:0 0 38px}#promoIntro p{margin:0}#promoIntro a{margin-right:16px}
+#go{background:#f5f7f4;min-height:90vh}.goWrap{max-width:1050px;margin:auto;width:91%;padding:30px 0 60px}nav{gap:32px}.goTop,.nowHead,.goTools,.tripBtns,.smallLinks,.nextActions,.travelDays,.tripHead,.dayTools{display:flex;align-items:center;gap:12px}
+.goTop,.nowHead,.tripHead{justify-content:space-between}.kicker{font:bold 13px/1.8 Arial,"Microsoft YaHei";letter-spacing:2px;color:#1a7069}
+.goTop h1{font-family:'Source Han Serif SC Heavy','Songti SC',serif;font-size:34px}
+.travelDays{gap:6px;padding:5px;border-radius:16px;background:#e6ede8;margin:14px 0}
+.travelDays button{flex:1;text-align:center;font-size:15px;font-weight:600;line-height:1.42;border-radius:12px;padding:8px}
+.travelDays button[aria-pressed=true]{background:#086e67;color:white;box-shadow:0 3px 6px #03494212}
+.tripHead{background-position:50% 55%;background-size:cover;color:#fff;border-radius:19px;padding:26px 22px}
+.tripHead p{font-size:15px;margin:5px 0 0}.tripHead button{color:white;background:#072e30a1;border:1px solid #ffffff70;border-radius:10px;padding:7px 10px;font-weight:600;font-size:14px}
+.goBrief{margin:12px 0 22px;padding:13px 17px;background:#fbefd8;color:#674923;border-radius:15px}.goBrief p{margin:0 0 6px;font-size:15px}
+.onRoute{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}.onRoute>div{min-width:0}.nowCard,.goList,.offer{background:white;border:1px solid #dce5df;border-radius:19px;padding:18px}
+.nowHead{font-size:14px;font-weight:600;color:#007568}.nowCard h2{margin:10px 0 3px}.ko,.driverKo,[lang=ko]{font-family:system-ui,'Malgun Gothic','Apple SD Gothic Neo',sans-serif}.nowCard .ko{color:#58706f;line-height:1.5;font-size:16px}
+.legDesc{font-size:15px;padding:10px 0 0;border-top:1px solid #e3eae5}
+.tripBtns>*{flex:1;text-align:center;border:1px solid #accecc;background:#f7fdf9;color:#07665d;border-radius:10px;padding:10px 5px;font-size:15px;font-weight:650}.nextActions{margin-top:12px}.nextActions .primary{flex:1}
+.goTools{flex-wrap:wrap;margin:15px 0;gap:10px}.goTools button,.dayTools button,.dayTools a{font-size:14px;padding:7px 12px;background:white;color:#125b58;border-radius:10px;border:1px solid #bcd9d3}
+.goList{margin-top:10px;padding:0 16px}.way{padding:16px 0;border-bottom:1px solid #e1e8e3}.way:last-child{border-bottom:none}.way .line{flex-wrap:nowrap;align-items:flex-start;gap:8px}.way .line>b,.way .line>.link{white-space:nowrap;font-size:13px;color:var(--sea);line-height:2}.placeTitle{text-align:left;font-weight:650;font-size:16px}
+.way time{margin-right:10px;font:bold 17px Arial;color:var(--sea)}.way p{font-size:14px;margin:5px 0;color:#4e6563}
+.way.here{background:#edfaf5;margin:0 -16px;padding:16px}.way:first-child.here{border-radius:18px 18px 0 0}.way.done .placeTitle,.way.done time{color:#697a76}
+.smallLinks,.dayTools{flex-wrap:wrap;gap:10px 16px;margin:9px 0 0}.smallLinks button,.smallLinks a,.goHelp a,.wave a{font-size:14px;font-weight:600;color:#00695e;text-decoration:underline;text-underline-offset:3px}
+.driverKo{border-radius:16px;color:white;background:#094b48;padding:26px 20px;line-height:1.55;font-size:23px;overflow-wrap:anywhere}
+.driverKo b{font-size:31px;display:block;user-select:all}.driver>p,.phrase p{font-size:16px}
+.phrase,[class=travelSteps] section{border-bottom:1px solid #d8e7de;padding:13px 0}.phrase:first-of-type{padding-top:0}.phrase p[lang=ko]{font-size:21px;user-select:all;color:#00695e;font-weight:600}.phrase p{margin:3px 0}.wave{border-radius:13px;background:#e7f3ee;padding:14px;font-size:15px;margin:10px 0}.wave p{margin:5px 0}.wave.alertSea{background:#fff3dd;color:#754321}
+.offer{margin:12px 0;padding:12px 15px}.priceLine{color:var(--sea);font-weight:650}.scenario h3{font-size:18px}.scenario>.muted{font-size:14px}.routePic{width:100%;height:auto;margin:15px 0}
+.dayTools{gap:7px}.dayTools button,.dayTools a{padding:6px 11px;font-weight:600}.goStart{display:flex;align-items:center;gap:12px;justify-content:space-between;font-size:15px;font-weight:600;color:#164d4a;border-bottom:1px solid #d2e5df;margin-bottom:10px;padding:0 0 10px}
+.urgent{padding:13px 16px;margin-bottom:14px;background:#fff0da;border:1px solid #f1d8ac;color:#6d4a20;border-radius:13px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:13px}
+.urgent button{flex:none;font-weight:650;text-decoration:underline}.goHelp{font-size:15px}.goHelp summary{font-size:15px}.goHelp p:last-child{margin-bottom:0}
+#goMore{margin-top:12px;display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+@media(max-width:980px){nav{gap:20px}.actions{gap:10px}.actions .primary{font-size:14px}.goWrap{width:93%}}
+@media(max-width:850px){nav{justify-content:space-around;gap:4px}#go .goWrap{padding-top:16px}.onRoute{grid-template-columns:1fr;gap:15px}.goTop h1{font-size:27px}.tripHead h2{font-size:20px}.goList{margin-bottom:12px}.goTop .kicker{font-size:12px}.tripHead{flex-wrap:wrap;padding:16px;gap:10px}.tripHead button{font-size:13px;padding:3px 9px}.travelDays{margin:10px 0}.travelDays button{padding:7px 1px;font-size:14px}.tripHead p{font-size:14px}.goBrief{padding:11px 14px;margin:10px 0 12px}.goBrief p{font-size:14px}.nowCard{padding:15px}.goTools{gap:7px}.goTools button{font-size:14px;padding:6px 10px}.goWrap{width:92%}.urgent{display:block;padding:10px 13px;margin-bottom:10px}.urgent button{margin-top:4px}.dayTools button,.dayTools a{font-size:13px;padding:6px 9px}.driverKo b{font-size:26px}.driverKo{padding:20px 15px}.way .line .placeTitle{font-size:15px}.hero{height:215px}.hero .facts{gap:7px}}
+@media(max-width:360px){nav a{font-size:13px}.goWrap{width:94%}.goTop h1{font-size:24px}.tripBtns>*{font-size:14px}.goTop .outline{font-size:13px}.dayTools{gap:5px}.travelDays button{font-size:13px}.way .line{flex-wrap:wrap}.hero .facts{font-size:11px}}
+@media print{#go{display:none!important}.routePic{display:none}}
 </style></head>
 <body><div id="simple" style="padding:12px;text-align:center;background:#fff2ce">若页面未加载，<a href="./read.html" style="text-decoration:underline">打开免脚本阅读版</a> · <a href="./guide.pdf">手机 PDF</a></div>
 <header><div class="wrap bar"><a class="brand" href="#plan"><svg width="45" height="42" viewBox="0 0 56 50" aria-hidden="true"><circle cx="31" cy="23" r="16" fill="#ffa335"/><path d="M30 9Q30 0 44 2Q41 11 30 9M29 9Q26 2 20 3Q20 9 29 9" fill="#237f65"/><path d="M2 32Q15 29 23 17Q25 14 29 20L38 30Q42 34 54 35Q40 45 21 40Z" fill="#007e76" stroke="#fff" stroke-width="2"/><path d="M4 40Q13 36 26 42T51 40" fill="none" stroke="#18a59c" stroke-width="3" stroke-linecap="round"/></svg><div>屿见济州<small>JEJU FOR TWO</small></div></a>
-<nav id="nav"><a href="#plan">行程规划</a><a href="#guide">旅行手册</a><a href="#film">旅行短片</a></nav>
+<nav id="nav"><a href="#plan">行程规划</a><a href="#go">在路上</a><a href="#guide">旅行手册</a><a href="#film">旅行短片</a></nav>
 <div class="actions"><button id="saved" aria-label="保存与备份" onclick="backup()"></button><button class="primary" onclick="sheet()"><i data-i="doc"></i>专属行程单</button></div></div></header>
 <main id="plan">
 <section class="hero"><div id="cover"><img fetchpriority="high" alt="城山日出峰" src="./images/peak.jpg"></div><div class="shade"></div><div class="wrap heroContent">
@@ -29,11 +59,11 @@ body{font-size:16px}.brand small{font-size:12px}.preset small,.link,.fields labe
 <div class="facts"><span><i data-i="cal"></i>2026.12.25 – 12.28</span><b></b><span><i data-i="sun"></i>4 天 3 晚</span><b></b><span><i data-i="users"></i>2 人同行</span></div>
 <a class="glass" href="#film" onclick="location.hash='#film';view();document.getElementById('trailer').play().catch(()=>toast('轻触画面开始播放'))"><i data-i="play"></i>看 45 秒预告</a>
 <div class="slides"><span id="caption"></span><button aria-label="上一张照片" onclick="slide(-1)">‹</button><button aria-label="下一张照片" onclick="slide(1)">›</button></div></div></section>
-<div class="wrap body"><div class="safeBar"><a href="./guide.pdf">下载随身 PDF</a><a href="./read.html">轻量阅读</a><a href="./guide.jpg">保存长图</a></div><section class="summaryTop"><div class="panel" id="forecast"></div><div class="panel featureBox"><div id="quick"></div><button class="featureLink" onclick="discover('events',0)"><b>12.25　圣诞村最后一晚</b>20:15 前能到，去圣安教会看灯。晚了就在莲洞吃烤肉，逛悦广场。</button></div></section><section class="templates"><div class="line"><h2>选择旅行节奏</h2><button class="link" onclick="compare()"><i data-i="compare"></i>对比四套路线</button></div><div id="cards"></div></section>
+<div class="wrap body"><div class="safeBar"><a href="#go">在路上</a><a href="./guide.pdf">下载随身 PDF</a><a href="./read.html">轻量阅读</a><a href="./guide.jpg">保存长图</a></div><section class="summaryTop"><div class="panel" id="forecast"></div><div class="panel featureBox"><div id="quick"></div><button class="featureLink" onclick="discover('events',0)"><b>12.25　圣诞村最后一晚</b>20:15 前能到，去圣安教会看灯。晚了就在莲洞吃烤肉，逛悦广场。</button></div></section><div class="urgent"><div><b>牛岛出发前，先问回程船。</b> 气象厅 12/19 晚预报，25–28 日济州海域可能出现大浪，26 日起降温。船班按当天公告。</div><button onclick="ferryCard(1)">看船班和备选</button></div><section class="templates"><div class="line"><h2>选择旅行节奏</h2><button class="link" onclick="compare()"><i data-i="compare"></i>对比四套路线</button></div><div id="cards"></div></section>
 <div class="layout"><section class="left" id="editor"><div class="line"><h2>每日行程</h2><div class="tools"><button class="link" onclick="more()"><i data-i="tune"></i>行程工具</button><button class="outline" onclick="choose(-1)"><i data-i="plus"></i>添加项目</button></div></div><div id="tabs"></div><div id="todayNote"></div><div id="timeline"></div></section>
 <aside><div class="panel" id="routeMap"></div><div class="panel" id="cash"></div><div id="caution"></div></aside></div>
 </div></main>
-<main id="guide" hidden><section class="wrap prose"><span class="eyebrow">FIELD NOTES &nbsp; / &nbsp; 01</span><h1>旅行手册</h1><p>2026 年 12 月 25 日至 28 日 · 参考资料核对至 12 月 17 日</p><div id="guideExtras"></div><section class="panel" id="checks"></section><div class="manual"><details open>
+<main id="go" hidden><div class="goWrap" id="journey"></div></main><main id="guide" hidden><section class="wrap prose"><span class="eyebrow">FIELD NOTES &nbsp; / &nbsp; 01</span><h1>旅行手册</h1><p>2026 年 12 月 25 日至 28 日 · 12 月 19 日更新海况、巴士和提货信息，其他资料 12 月 17 日核对</p><div id="guideExtras"></div><section class="panel" id="checks"></section><div id="goMore"><button class="outline" onclick="ferryCard()">牛岛问船</button><button class="outline" onclick="phrases()">中韩对照</button><button class="outline" onclick="priceTool()">购物比价</button><button class="outline" onclick="airportCard()">退税与提货</button></div><div class="manual"><details open>
 <summary>出发前一周 · 证件与入境申报</summary>
 <p><strong>已核｜两人都持中国大陆普通护照，上海直飞济州、原路回国。</strong>符合条件的个人游客可在济州免签停留最多 30 天，行程限济州道。航变若改经首尔、釜山等地入境，先向承运航司确认签证要求。曾被拒签、拒绝入境或有逾期记录的旅客，应提前向韩国领馆核实资格。最终由入境审查官决定是否放行。</p>
 <ul>
@@ -90,9 +120,12 @@ body{font-size:16px}.brand small{font-size:12px}.preset small,.link,.fields labe
 </details>
 <details>
 <summary>牛岛当天 · 从酒店接上公交和渡船</summary>
+ <p><strong>12 月 19 日更新</strong>　<a href="https://www.weather.go.kr/w/repositary/xml/fct/rpt_wid_week_202612191800_184.pdf" target="_blank">济州气象厅中期预报</a>提示 25–28 日海域可能出现大浪。26 日上午济州海域 2–4.5 米，下午 1–3 米，27 日 1–4.5 米。该范围涵盖济州海域，不代表航道实况或确定停航。</p>
+ <p><strong>省钱走总站</strong>　07:05 打车出发，搜 제주버스터미널。<a href="https://bus.jeju.go.kr/mobile/schedule/detailSchedule?scheduleId=2302" target="_blank">212 路</a> 07:45 至 09:05，留足时间争取 10:00 去船。错过可查 08:20 的 211 路。网页选「总站 211/212」按前后段切换，接驳打车预留 20–25 分钟及 ₩9,500–12,000，双人普通车刷卡估 ₩2,300。</p>
+ <p>26 日可查双日 922，27 日不能沿用相同车次。<button class="link" onclick="ferryCard(1)">看上车点、回港时间和单日提醒</button></p>
 <p><strong>出门前先问船。</strong>请前台拨城山客运站 064-782-5671，问今天开不开、回程从哪个港口出发、最晚几点。“오늘 우도 배 운항하나요? 성산으로 돌아오는 마지막 배는 어느 항구에서 몇 시에 출발하나요?” 如果上午能开、下午可能停航，建议整天留在济州本岛。</p>
 <h3>公交方案 · 可直接照着换乘</h3>
-<p><strong>已核现行 111 路时刻表，出发前再查。</strong>07:20 从酒店打车去济州机场到达层，找 ① 站台往城山的红色 111 路。08:00 出发，09:26 到终点「성산포항 종합여객터미널」。要去码头请坐到底，别在前面的城山日出峰入口下车。更早一班 06:50 → 08:16，错过 08:00 可选 09:00 → 10:26。单程约 86 分钟，₩3,000/人。</p>
+<p><strong>已核现行 111 路时刻表，出发前再查。</strong>07:20 从酒店打车去济州机场到达层，找 ① 站台往城山的红色 111 路。08:00 出发，09:26 到终点「성산포항 종합여객터미널」。要去码头请坐到底，别在前面的城山日出峰入口下车。更早一班 06:50 → 08:16，错过 08:00 可选 09:00 → 10:26。单程约 86 分钟，₩3,000/人。09:26 到港后加 35 分钟，按半点取整应看 10:30 船。</p>
 <p><strong>回程</strong>　城山港 111 路发车 → 抵济州机场的可选班次有 16:05 → 17:31、16:50 → 18:16、18:00 → 19:26、19:00 → 20:26。再换短途车回酒店。若顺游日出峰，从 성산일출봉 입구 站查往机场方向的实时到站，上述时间是从港口发车的时间。</p>
 <p><a target="_blank" href="https://bus.jeju.go.kr/mobile/schedule/detailSchedule?scheduleId=1975">官方 111 路去程表</a> · <a target="_blank" href="https://bus.jeju.go.kr/mobile/schedule/detailSchedule?scheduleId=1976">官方返程表</a> · <a target="_blank" href="https://bus.jeju.go.kr/mobile/schedule/listScheduleNew">全部线路</a></p>
 <h3>从城山港上船 · 冬季别等末班</h3>
@@ -105,7 +138,7 @@ body{font-size:16px}.brand small{font-size:12px}.preset small,.link,.fields labe
 <p><a target="_blank" href="https://www.visitjeju.net/cn/themtour/view?contentsid=CNTS_300000000014703&amp;menuId=DOM_700000000010810">济州观光公社乘船指南</a> · <a target="_blank" href="https://bus.jeju.go.kr/publicTrafficInformation/harborInfo">船公司联系电话</a> · <a target="_blank" href="https://kr.lauttainfo.com/seongsanpo-udo/">冬季班表及票价参考（非官方）</a> · <a target="_blank" href="https://jeju.china-consulate.gov.cn/chn/lsfw/lsbh/lstx/202606/t20260605_11938282.htm">总领馆驾照提醒</a></p>
 </details>
 <details>
-<summary>买完怎么退税 · 哪些东西别装箱</summary>
+<summary>买完怎么退税 · 哪些东西别装箱</summary><p><button class="link" onclick="airportCard()">看济州机场海关、退税柜台与免税提货位置</button></p>
 <ul>
 <li><strong>结账前</strong>　认准 Tax Refund 标识，购物人出示本人护照。符合资格的短期游客在参与门店单张小票满 ₩15,000 可申请，商品保持未拆封、未使用，购入后 3 个月内带出境。索要退税单，普通收银小票可能不够。</li>
 <li><strong>优先门店即退</strong>　参加即退的店铺单笔须满 ₩15,000 且低于 ₩1,000,000，整趟累计不超过 ₩5,000,000。看小票是否已扣税。已即时退税或在 Duty Free 免税店买的商品不再重复申请。市内免税店若约定机场提货，保存提货单和取货点，确认返程航班信息。</li>
@@ -163,7 +196,7 @@ window.PLACES = [
   {"id":"del","name":"Café Delmoondo","ko":"델문도","cat":"咖啡","lat":33.54379,"lng":126.668846,"area":"咸德","mins":50,"cost":10000,"open":"06:00","close":"24:00","why":"从海滩走到临海咖啡馆，窗外就是咸德的浅蓝海湾。","tip":"조함해안로 519-10。挑一份烘焙和两杯热饮，风大就坐室内。","source":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000001501","status":"旅游局列示咖啡馆营业至午夜。费用按人估算。"},
   {"id":"bread","name":"Arapapa 手工果酱面包店","ko":"아라파파","cat":"咖啡","lat":33.478447,"lng":126.490991,"area":"莲洞","mins":25,"cost":8000,"open":"","close":"","why":"从树木园回酒店途中，可以带点面包和手工果酱。","tip":"국기로3길 2。挑两种面包分着吃，果酱礼盒另算。","source":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020330","status":"旅游局可查位置及品类。出炉和营业时间待核，费用估算。"},
   {"id":"olive","name":"Olive Young 济州莲洞店","ko":"올리브영 제주연동점","cat":"购物","lat":33.490133,"lng":126.490335,"area":"莲洞","mins":65,"cost":0,"open":"10:00","close":"23:00","why":"离酒店很近，先试底妆色号，记下单价再和免税店比较。","tip":"신광로 21。按护肤、彩妆、面膜分区找货，结账前出示护照询问退税。","source":"https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=203481","status":"按韩国观光公社该分店时段。活动和库存以现场为准，自购另计。"},
-  {"id":"shilla","name":"新罗免税店 · 济州店","ko":"신라면세점 제주점","cat":"购物","lat":33.486069,"lng":126.487744,"area":"莲洞","mins":70,"cost":0,"open":"10:00","close":"19:00","why":"适合一次比较护肤套装和香水的折后价。","tip":"带护照和离境航班资料，结账前确认提货地点、截止时间和赠品。","source":"https://www.shilladfs.com/comm/kr/en/storeMain?org_cd=03","status":"新罗官网列示全年营业。各品牌接单截止时间另查，购物另计。"},
+  {"id":"shilla","name":"新罗免税店 · 济州店","ko":"신라면세점 제주점","cat":"购物","lat":33.486069,"lng":126.487744,"area":"莲洞","mins":70,"cost":0,"open":"10:00","close":"19:00","why":"适合一次比较护肤套装和香水的折后价。","tip":"带护照和离境航班资料，结账前确认提货地点、截止时间和赠品。","source":"https://www.shilladfs.com/comm/kr/en/storeMain?org_cd=03","status":"新罗网店济州店商品按本次航班参考截单为 27 日 19 点。建议 17 点前确认。柜台和其他库存另查。"},
   {"id":"lotte","name":"乐天免税店 · 济州市区店","ko":"롯데면세점 제주점","cat":"购物","lat":33.490974,"lng":126.48697,"area":"莲洞","mins":60,"cost":0,"open":"10:00","close":"19:00","why":"从酒店步行可达，方便补看新罗没货的色号。","tip":"도령로 83，乐天城市酒店 1–3 层。带护照，记录相同容量和套装件数再比价。","source":"https://www.kdfa.or.kr/ko/member/dfs_view.php?no=11","status":"按韩国免税店协会公布时段。离境接单限制以门店为准，自购另计。"},
   {"id":"nuwemaru","name":"莲洞步行街 · 宝健路","ko":"누웨마루거리","cat":"购物","lat":33.487061,"lng":126.49086,"area":"莲洞","mins":45,"cost":0,"open":"","close":"","why":"饭后逛小店、找街灯下的合影位置，随时可以步行回酒店。","tip":"定位 연동7길 31，沿商店集中的步行段逛到新光路。","source":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000018442","status":"街区无统一营业时间，店铺各自收店。消费另计。"},
   {"id":"dong","name":"东门传统市场","ko":"동문재래시장","cat":"购物","lat":33.511531,"lng":126.526046,"area":"老城","mins":70,"cost":12000,"open":"08:00","close":"21:00","why":"两个人边逛边分小吃，挑橘子、年糕和本地零食。","tip":"先逛果摊，再从 8 号门附近找夜市摊位，买熟食前先问份量。","source":"https://jeju.webforai.kr/places/dongmunjaeraesijang/","status":"08:00–21:00 为市场常见时段，夜市另开。仅计小吃预算，伴手礼另计。"},
@@ -188,25 +221,68 @@ window.PLACES = [
   {"id":"rain","name":"济州民俗自然史博物馆","ko":"제주민속자연사박물관","cat":"景点","lat":33.50614,"lng":126.531645,"area":"老城","mins":80,"cost":2000,"open":"09:00","close":"18:00","why":"从火山地貌看到海女与传统民居，雨天也能了解济州。","tip":"삼성로 40。先看自然史展区和民俗展区，再去东门市场。","source":"https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500545","status":"每周一闭馆，12 月 28 日不可选。17:30 停售，按成人 ₩2,000 计。"}
 ];
 
-PLACES.push(...[{"id":"event0","name":"圣安教会圣诞村","ko":"제주성안교회","area":"济州市中央路 470 · 제주시 중앙로 470","lat":33.477,"lng":126.542,"cat":"活动","mins":35,"open":"10:00","close":"21:00","cost":0,"why":"在前院灯树下合影，再进室内找七个印章。集齐后可到一楼服务台领纪念礼物。","tip":"放好行李后从莲洞打车。预计能在 20:15 前到就去，晚了改去悦广场。25 日无公布演出。","status":"12/25 最后一晚，21:00 闭场，B1 小吃 19:00 收摊。免费，免预约。小吃和纪念品另付。位置按片区估算，请点地图确认入口。","source":"https://jejuchristmasvillage.co.kr/news/?bmode=view&idx=175558774"},{"id":"event1","name":"济州天城悦广场灯光秀","ko":"제주 드림타워","area":"济州天城室外广场 · 제주시 노연로 12","lat":33.485,"lng":126.481,"cat":"活动","mins":20,"open":"19:00","close":"22:12","cost":0,"why":"从玄武岩台阶望向双塔，等外墙光影和金色喷泉一起亮起。晚到也能看一场。","tip":"莲洞吃完饭后导航到酒店外的 그랜드 플라자，提前 5 分钟到。节日布景以现场为准。","status":"每天 19:00 至 22:00，每逢整点演出 10 分钟。室外观看免费，免预约。位置按片区估算，请点地图确认入口。","source":"https://www.jejudreamtower.com/chi/stay/Facilities.jdt"},{"id":"event2","name":"细花海边圣诞小巷","ko":"세화해변","area":"济州市旧左邑细花里 · 제주시 구좌읍 세화리","lat":33.525,"lng":126.86,"cat":"活动","mins":50,"open":"","close":"","cost":0,"why":"30 家小店分散在海边石墙巷里。沿海滩挑两家，试试圣诞限定甜点，给对方选一件小礼物。","tip":"从城山港打车到细花海边，留 45–60 分钟。步行到 세화환승정류장，搭 101 或 201 往济州市区，再转车回莲洞。","status":"12/1–31，各店独立营业。26 日早回城山港再去。自由逛街免预约，店内消费另付。位置按片区估算，请点地图确认入口。","source":"https://jeju-omong.imweb.me/event"},{"id":"event3","name":"山地川画廊冬季摄影展","ko":"산지천갤러리","area":"老城山地川畔 · 제주시 중앙로3길 36，2–4 楼","lat":33.514,"lng":126.527,"cat":"活动","mins":40,"open":"10:00","close":"18:00","cost":0,"why":"在两栋旧旅馆改建的画廊里，透过六位摄影师的镜头看海女、岛民和济州的水。风雨天也能慢慢逛。","tip":"从东门市场沿山地川步行过去，留 40 分钟。展览公告写 17:30 截止入场，场馆常规介绍写 17:00，按早的安排。","status":"12/27 周日 10:00–18:00，建议 17:00 前到。免费自由参观，无需预约。位置按片区估算，请点地图确认入口。","source":"https://www.culture.go.kr/localperform/amateur/perform/view.do?menuNo=400013&pblprfrSn=4929"},{"id":"event4","name":"树木园路夜市","ko":"수목원길 야시장","area":"莲洞树木园主题公园 · 제주시 은수길 69","lat":33.47,"lng":126.489,"cat":"活动","mins":50,"open":"18:00","close":"22:00","cost":10000,"why":"树灯下有手作摊和餐车，两个人分一份黑猪肉小吃、海鲜串。适合回莲洞后再散个步。","tip":"从莲洞打车定位夜市入口，别选旁边的汉拿树木园。遇风雨先问 064-742-3700，停摆就留在莲洞吃饭。","status":"常规 18:00–22:00，建议 18:30–20:00 逛。入场免费，免预约，摊位消费另付。位置按片区估算，请点地图确认入口。","source":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000007330&menuId=DOM_000001720005000000"},{"id":"event5","name":"西南线圣诞博物馆市集","ko":"바이나흐튼 크리스마스 박물관","area":"西归浦市安德面 · 서귀포시 안덕면 평화로 654","lat":33.291,"lng":126.327,"cat":"活动","mins":60,"open":"14:00","close":"18:00","cost":1000,"why":"红屋顶小摊、木制挂饰和热红酒，适合专门为圣诞市集留出半天的情侣。","tip":"只在改走西南线时选，建议打车往返，提前安排回程。圣诞后提早收摊，不和牛岛、老城购物硬拼。","status":"12/26–27 市集 14:00–18:00，出发前复核当日时间。室外市集免费，博物馆每人 ₩1,000，现场入场。位置按片区估算，请点地图确认入口。","source":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000015307"}]);
-const coast=[[126.93834,33.47055],[126.91017,33.40261],[126.90919,33.38793],[126.87536,33.36822],[126.87055,33.34975],[126.84672,33.33006],[126.83806,33.30542],[126.81058,33.29811],[126.78059,33.30348],[126.74745,33.27478],[126.69397,33.2659],[126.6614,33.26765],[126.64371,33.26176],[126.62125,33.238],[126.60023,33.23254],[126.58793,33.24079],[126.55,33.23399],[126.52288,33.23741],[126.51122,33.22674],[126.47234,33.21924],[126.45246,33.23676],[126.43327,33.22862],[126.41456,33.24078],[126.38663,33.2282],[126.32186,33.23481],[126.29961,33.21947],[126.29463,33.20326],[126.2736,33.19065],[126.23446,33.23119],[126.20183,33.24264],[126.18422,33.25563],[126.17017,33.27834],[126.17017,33.27834],[126.16319,33.3206],[126.16925,33.34311],[126.21461,33.37309],[126.26192,33.41374],[126.26197,33.43143],[126.30704,33.44823],[126.31005,33.4631],[126.3375,33.46367],[126.38761,33.48651],[126.3967,33.48114],[126.48208,33.50678],[126.4953,33.51841],[126.51668,33.51331],[126.54177,33.52756],[126.55087,33.51759],[126.58362,33.52393],[126.59941,33.53452],[126.63485,33.53527],[126.64569,33.55341],[126.66009,33.54887],[126.75801,33.55555],[126.78656,33.56285],[126.80186,33.5537],[126.82997,33.55685],[126.83314,33.54301],[126.85956,33.52375],[126.87389,33.52841],[126.90449,33.52306],[126.91799,33.49834]], credits=[{"file":"peak.jpg","title":"城山日出峰火山口与海湾","by":"Korea.net / Korean Culture and Information Service","license":"CC BY-SA 2.0","url":"https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg","terms":"https://creativecommons.org/licenses/by-sa/2.0/"},{"file":"udo.jpg","title":"牛岛灯塔与海崖","by":"제주영상문화산업진흥원 (2023)","license":"KOGL Type 1","url":"https://commons.wikimedia.org/wiki/File:Udo,_Jeju_Province,_South_Korea_15.jpg","terms":"https://www.kogl.or.kr/info/licenseType1.do","source":"https://www.kogl.or.kr/recommend/recommendDivView.do?recommendIdx=60614&division=img"},{"file":"coast.jpg","title":"牛岛白沙海岸与田野","by":"제주영상문화산업진흥원 (2023)","license":"KOGL Type 1","url":"https://commons.wikimedia.org/wiki/File:Udo,_Jeju_Province,_South_Korea_02.jpg","terms":"https://www.kogl.or.kr/info/licenseType1.do","source":"https://www.kogl.or.kr/recommend/recommendDivView.do?recommendIdx=60614&division=img"},{"file":"port.jpg","title":"牛岛港湾与村庄","by":"제주영상문화산업진흥원 (2023)","license":"KOGL Type 1","url":"https://commons.wikimedia.org/wiki/File:Udo,_Jeju_Province,_South_Korea_01.jpg","terms":"https://www.kogl.or.kr/info/licenseType1.do","source":"https://www.kogl.or.kr/recommend/recommendDivView.do?recommendIdx=60614&division=img"},{"file":"beach.jpg","title":"牛岛西滨白沙与红藻团块","by":"Integral","license":"CC BY-SA 2.0 kr","url":"https://commons.wikimedia.org/wiki/File:Red_algal_nodule_beach.JPG","terms":"https://creativecommons.org/licenses/by-sa/2.0/kr/"},{"file":"sunrise.jpg","title":"海边远眺城山日出峰","by":"Justin De La Ornellas","license":"CC BY 2.0","url":"https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong,_Jeju_Island.jpg","terms":"https://creativecommons.org/licenses/by/2.0/"},{"file":"hamdeok.jpg","title":"咸德海水浴场的棕榈与浅海","by":"Hong Da Hyeon","license":"CC0","url":"https://commons.wikimedia.org/wiki/File:Hamdeok_Beach.jpg","terms":"https://creativecommons.org/publicdomain/zero/1.0/"},{"file":"seopji.jpg","title":"涉地可支的草坡与海崖","by":"song songroov","license":"CC BY 3.0","url":"https://commons.wikimedia.org/wiki/File:Seopjikoji-ro,_Seongsan-eup,_Seogwipo-si,_Jeju-do,_South_Korea_-_panoramio_-_song_songroov_(7).jpg","terms":"https://creativecommons.org/licenses/by/3.0/"},{"file":"aewol.jpg","title":"涯月海岸的浪与玄武岩","by":"Jeong seolah","license":"CC0","url":"https://commons.wikimedia.org/wiki/File:Aewol_in_Jeju.jpg","terms":"https://creativecommons.org/publicdomain/zero/1.0/"},{"file":"market.jpg","title":"济州东门市场的柑橘摊","by":"thddbwnd","license":"CC BY 3.0","url":"https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_4.JPG","terms":"https://creativecommons.org/licenses/by/3.0/"},{"file":"pork.jpg","title":"炭火烤济州黑猪肉","by":"eommina","license":"CC0","url":"https://commons.wikimedia.org/wiki/File:Korean_BBQ.jpg","terms":"https://creativecommons.org/publicdomain/zero/1.0/"},{"file":"tea.jpg","title":"雪绿茶博物馆茶园","by":"lumoplank","license":"CC0","url":"https://commons.wikimedia.org/wiki/File:O%27Sulloc_Tea_Fields,_Jeju_-_Osulloc2565.jpg","terms":"https://creativecommons.org/publicdomain/zero/1.0/"},{"file":"airport.jpg","title":"济州国际机场免税店外的候机区","by":"Sharon Hahn Darlin","license":"CC BY 2.0","url":"https://commons.wikimedia.org/wiki/File:Jeju_International_Airport_(CJU),_Jeju_Island,_South_Korea_1_December_2021.jpg","terms":"https://creativecommons.org/licenses/by/2.0/"}], chapters=[[[0,"冬天，去济州。"],[4.916666666666667,"把第一晚，留在城里"],[22.5,"第一种，慢慢逛"],[35.875,"第二种，走东岸"],[48.166666666666664,"第三种，东西都去"],[63.458333333333336,"我们会选第四种"],[90.66666666666667,"两个人，花多少？"],[98.625,"别把退税留到最后"]],["00:00　冬天，去济州。\n只有两个整天。你愿意拿出一天，去等一艘船吗？","00:04　把第一晚，留在城里\n到济州岛的时候，天已经黑了。先去莲洞放行李。","00:10　先吃，还是先看灯？\n八点一刻前能赶到圣安教会，就去看圣诞村的最后一晚。","00:16　晚到也有好去处\n晚点也没事。吃完烤肉，去悦广场，正好赶上九点的灯光秀。","00:22　第一种，慢慢逛\n想好好逛街，就把新罗和乐天排在一起。第二天，去涯月看海。","00:29　如果更喜欢圣诞集市\n圣诞市集也值得一逛。上午去茶园，下午就去安德逛逛小摊。","00:35　第二种，走东岸\n不想等船，就去城山日出峰。下山吃碗猪肉面，再去涉地可支。","00:42　海边的光，走得快\n这里五点半左右就日落了。遇上大风，咱们就少走一站。","00:48　第三种，东西都去\n想去的地方太多？就早起上牛岛，下午登峰，隔天再往西走。","00:55　记得给路上留时间\n这一路，光坐车和等船就得五个多小时。回程船晚了，先把登顶划掉。","01:03　我们会选第四种\n换成我呀，周六就只去牛岛。坐在黑沙滩边，分一杯花生冰淇淋。","01:10　别等到最后一班船\n午饭后去西滨白沙拍照。两点半回码头，争取坐三点的船离岛。","01:17　风太大，就换一天\n早上请酒店帮忙问船。停航就把两天对调，别到了港口才决定。","01:24　一人一半的周日\n周日去免税店逛逛。午饭吃碗鲍鱼粥，晚上去东门市场找小吃。","01:30　两个人，花多少？\n四条路线的差价，主要看怎么坐车。机票、酒店和购物，记得另外算。","01:38　别把退税留到最后\n最后一天，八点前后离开酒店。要查验的东西，先别托运。","01:44　喜欢就多待一会儿\n哪儿好看，就多待一会儿。难得两个人都有空，对吧？"]], siteUrl="https://gogogoupyuhh.github.io/jeju-two/", festivals=[{"title":"圣安教会圣诞村","ko":"제주성안교회","when":"12/25 最后一晚，21:00 闭场，B1 小吃 19:00 收摊","where":"济州市中央路 470 · 제주시 중앙로 470","price":"免费，免预约。小吃和纪念品另付","why":"在前院灯树下合影，再进室内找七个印章。集齐后可到一楼服务台领纪念礼物。","action":"放好行李后从莲洞打车。预计能在 20:15 前到就去，晚了改去悦广场。25 日无公布演出。","url":"https://jejuchristmasvillage.co.kr/news/?bmode=view&idx=175558774","status":"已确认"},{"title":"济州天城悦广场灯光秀","ko":"제주 드림타워","when":"每天 19:00 至 22:00，每逢整点演出 10 分钟","where":"济州天城室外广场 · 제주시 노연로 12","price":"室外观看免费，免预约","why":"从玄武岩台阶望向双塔，等外墙光影和金色喷泉一起亮起。晚到也能看一场。","action":"莲洞吃完饭后导航到酒店外的 그랜드 플라자，提前 5 分钟到。节日布景以现场为准。","url":"https://www.jejudreamtower.com/chi/stay/Facilities.jdt","status":"常设"},{"title":"细花海边圣诞小巷","ko":"세화해변","when":"12/1–31，各店独立营业。26 日早回城山港再去","where":"济州市旧左邑细花里 · 제주시 구좌읍 세화리","price":"自由逛街免预约，店内消费另付","why":"30 家小店分散在海边石墙巷里。沿海滩挑两家，试试圣诞限定甜点，给对方选一件小礼物。","action":"从城山港打车到细花海边，留 45–60 分钟。步行到 세화환승정류장，搭 101 或 201 往济州市区，再转车回莲洞。","url":"https://jeju-omong.imweb.me/event","status":"已确认"},{"title":"山地川画廊冬季摄影展","ko":"산지천갤러리","when":"12/27 周日 10:00–18:00，建议 17:00 前到","where":"老城山地川畔 · 제주시 중앙로3길 36，2–4 楼","price":"免费自由参观，无需预约","why":"在两栋旧旅馆改建的画廊里，透过六位摄影师的镜头看海女、岛民和济州的水。风雨天也能慢慢逛。","action":"从东门市场沿山地川步行过去，留 40 分钟。展览公告写 17:30 截止入场，场馆常规介绍写 17:00，按早的安排。","url":"https://www.culture.go.kr/localperform/amateur/perform/view.do?menuNo=400013&pblprfrSn=4929","status":"已确认"},{"title":"树木园路夜市","ko":"수목원길 야시장","when":"常规 18:00–22:00，建议 18:30–20:00 逛","where":"莲洞树木园主题公园 · 제주시 은수길 69","price":"入场免费，免预约，摊位消费另付","why":"树灯下有手作摊和餐车，两个人分一份黑猪肉小吃、海鲜串。适合回莲洞后再散个步。","action":"从莲洞打车定位夜市入口，别选旁边的汉拿树木园。遇风雨先问 064-742-3700，停摆就留在莲洞吃饭。","url":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000007330&menuId=DOM_000001720005000000","status":"常设"},{"title":"西南线圣诞博物馆市集","ko":"바이나흐튼 크리스마스 박물관","when":"12/26–27 市集 14:00–18:00，出发前复核当日时间","where":"西归浦市安德面 · 서귀포시 안덕면 평화로 654","price":"室外市集免费，博物馆每人 ₩1,000，现场入场","why":"红屋顶小摊、木制挂饰和热红酒，适合专门为圣诞市集留出半天的情侣。","action":"只在改走西南线时选，建议打车往返，提前安排回程。圣诞后提早收摊，不和牛岛、老城购物硬拼。","url":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000015307","status":"已确认"}], benefits=[{"title":"两人直飞济州，走个人免签","why":"中国团队游客免签延期与这趟自由行无关。符合条件的中国大陆普通护照持有人直飞济州，可在济州道免签停留最多 30 天。","action":"各备好往返机票、酒店订单和行程单。改经首尔或釜山入境前，先核实签证要求。","status":"仅限济州道 · 最终由入境审查官决定","url":"https://www.moj.go.kr/bbs/immigration/214/484963/download.do#page=1"},{"title":"只坐市内公交，可省买卡费","why":"济州市内公交支持韩国境外发行的非接触式 Visa。已有合适的卡，就能省下另买交通卡的费用。","action":"确认卡片有感应标志、已开通境外支付，上下车用同一张卡。坐 111 路急行并换乘时，建议各用一张 T-money。","status":"限支持感应支付的市内公交 · 备好零钱","url":"https://www.visakorea.com/about-visa/newsroom/press-releases/nr-kr-250814.html"},{"title":"牛岛回酒店，换乘省 ₩2,300","why":"城山港乘 111 路到机场，再换 365 路去 은남동。按两名成人刷卡算，后段每人省 ₩1,150。","action":"各用自己的 T-money，111 路下车刷卡后 40 分钟内刷同一张卡上 365 路。急行里程费照付。","status":"不同线路最多换乘 2 次 · 同线路往返不享受","url":"https://bus.jeju.go.kr/publicTrafficInformation/generalBusSchedule?viewtype=4"},{"title":"易买得新济州店，银联满 ₩50,000 减 10%","why":"刷满 ₩50,000 省 ₩5,000，单笔最多省 ₩10,000。12 月 26 日休店，可选 25 日或 27 日。","action":"从银联活动页点「活动报名链接」，用已报名的大陆银联卡走银联通道刷卡。搜 이마트 신제주점，退税另办。","status":"至 2027-01-31 · 单卡每月 3 次 · 部分品牌除外，额满即止","url":"https://m.unionpayintl.com/cardholderServ/serviceCenter/merchant/1129833537582?type=1"},{"title":"乐天网上免税店，先比券后价","why":"大陆顾客可登记券码 LDFUNION27，满 100／180／300／550 美元分别减 5／9／15／27 美元。每天可领一次，当天有效。","action":"另有银联线上满减，先报名再用大陆银联卡支付，满 ₩200,000 减 ₩10,000，满 ₩500,000 减 ₩25,000。按结算页选优惠，先确认济州机场提货和截单时间。","status":"仅线上 · 券至 2026-12-31 · 满减至 2027-01-31，每卡每月 2 次，限额且不保证叠加","url":"https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1258011991934?type=1"},{"title":"普通商店满 ₩15,000，先问能否即退","why":"参加即时退税的门店，单笔满 ₩15,000 且低于 ₩1,000,000，全程累计不超过 ₩5,000,000。实际退多少看退税单。","action":"付款前递本人护照，问「즉시 환급 가능해요?」。未即退就索取退税单，商品保持未拆未用，离境时备查。","status":"购物后 3 个月内带出境 · 已即退或免税店商品不重复退","url":"https://chinese.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"}], offline=[{"date":"2026-12-25","area":"济州市","low":5.1,"high":11.4,"weather":"小雨","rain":79,"wind":30.7,"asOf":"2026-12-19","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-25","area":"城山","low":5.7,"high":11.4,"weather":"毛毛雨","rain":58,"wind":45.1,"asOf":"2026-12-19","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-25","area":"牛岛","low":5.6,"high":11.3,"weather":"毛毛雨","rain":58,"wind":45.1,"asOf":"2026-12-19","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-26","area":"济州市","low":3.6,"high":6.7,"weather":"毛毛雨","rain":82,"wind":29.1,"asOf":"2026-12-19","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-26","area":"城山","low":3.8,"high":7.0,"weather":"毛毛雨","rain":69,"wind":40.4,"asOf":"2026-12-19","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-26","area":"牛岛","low":3.7,"high":6.8,"weather":"毛毛雨","rain":69,"wind":40.4,"asOf":"2026-12-19","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-27","area":"济州市","low":-1.3,"high":5.0,"weather":"阵雪","rain":92,"wind":34.4,"asOf":"2026-12-19","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-27","area":"城山","low":0.0,"high":5.3,"weather":"阵雪","rain":83,"wind":40.5,"asOf":"2026-12-19","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-27","area":"牛岛","low":-0.1,"high":5.1,"weather":"阵雪","rain":83,"wind":40.5,"asOf":"2026-12-19","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-28","area":"济州市","low":-1.3,"high":6.5,"weather":"阵雪","rain":84,"wind":22.7,"asOf":"2026-12-19","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-28","area":"城山","low":0.0,"high":7.4,"weather":"小雪","rain":68,"wind":20.3,"asOf":"2026-12-19","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-28","area":"牛岛","low":-0.1,"high":7.2,"weather":"小雪","rain":68,"wind":20.3,"asOf":"2026-12-19","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"}], pics={"peak":"images/peak.jpg","udo":"images/udo.jpg","coast":"images/coast.jpg","port":"images/port.jpg","beach":"images/beach.jpg","sunrise":"images/sunrise.jpg","hamdeok":"images/hamdeok.jpg","seopji":"images/seopji.jpg","aewol":"images/aewol.jpg","market":"images/market.jpg","pork":"images/pork.jpg","tea":"images/tea.jpg","airport":"images/airport.jpg"};
+PLACES.push(...[{"id":"event0","name":"圣安教会圣诞村","ko":"제주성안교회","area":"济州市中央路 470 · 제주시 중앙로 470","lat":33.477,"lng":126.542,"cat":"活动","mins":35,"open":"10:00","close":"21:00","cost":0,"why":"在前院灯树下合影，再进室内找七个印章。集齐后可到一楼服务台领纪念礼物。","tip":"放好行李后从莲洞打车。预计能在 20:15 前到就去，晚了改去悦广场。25 日无公布演出，20:30 导览名额需提前到室外问讯亭确认。","status":"12/25 最后一晚，21:00 闭场，B1 小吃 19:00 收摊。免费，免预约。小吃和纪念品另付。位置按片区估算，请点地图确认入口。","source":"https://jejuchristmasvillage.co.kr/news/?bmode=view&idx=175558774"},{"id":"event1","name":"济州天城悦广场灯光秀","ko":"제주 드림타워","area":"济州天城室外广场 · 제주시 노연로 12","lat":33.485,"lng":126.481,"cat":"活动","mins":20,"open":"19:00","close":"22:12","cost":0,"why":"从玄武岩台阶望向双塔，等外墙光影和金色喷泉一起亮起。晚到也能看一场。","tip":"莲洞吃完饭后导航到酒店外的 그랜드 플라자，提前 5 分钟到。节日布景以现场为准。","status":"每天 19:00 至 22:00，每逢整点演出 10 分钟。室外观看免费，免预约。位置按片区估算，请点地图确认入口。","source":"https://www.jejudreamtower.com/chi/stay/Facilities.jdt"},{"id":"event2","name":"细花海边圣诞小巷","ko":"세화해변","area":"济州市旧左邑细花里 · 제주시 구좌읍 세화리","lat":33.525,"lng":126.86,"cat":"活动","mins":50,"open":"","close":"","cost":0,"why":"30 家小店分散在海边石墙巷里。沿海滩挑两家，试试圣诞限定甜点，给对方选一件小礼物。","tip":"从城山港打车到细花海边，留 45–60 分钟。步行到 세화환승정류장，搭 101 或 201 往济州市区，再转车回莲洞。","status":"12/1–31，各店独立营业。26 日早回城山港再去。自由逛街免预约，店内消费另付。位置按片区估算，请点地图确认入口。","source":"https://jeju-omong.imweb.me/event"},{"id":"event3","name":"山地川画廊冬季摄影展","ko":"산지천갤러리","area":"老城山地川畔 · 제주시 중앙로3길 36，2–4 楼","lat":33.514,"lng":126.527,"cat":"活动","mins":40,"open":"10:00","close":"18:00","cost":0,"why":"在两栋旧旅馆改建的画廊里，透过六位摄影师的镜头看海女、岛民和济州的水。风雨天也能慢慢逛。","tip":"从东门市场沿山地川步行过去，留 40 分钟。展览公告写 17:30 截止入场，场馆常规介绍写 17:00，按早的安排。","status":"12/27 周日 10:00–18:00，建议 17:00 前到。免费自由参观，无需预约。位置按片区估算，请点地图确认入口。","source":"https://www.culture.go.kr/localperform/amateur/perform/view.do?menuNo=400013&pblprfrSn=4929"},{"id":"event4","name":"树木园路夜市","ko":"수목원길 야시장","area":"莲洞树木园主题公园 · 제주시 은수길 69","lat":33.47,"lng":126.489,"cat":"活动","mins":50,"open":"18:00","close":"22:00","cost":10000,"why":"树灯下有手作摊和餐车，两个人分一份黑猪肉小吃、海鲜串。适合回莲洞后再散个步。","tip":"从莲洞打车定位夜市入口，别选旁边的汉拿树木园。遇风雨先问 064-742-3700，停摆就留在莲洞吃饭。","status":"常规 18:00–22:00，建议 18:30–20:00 逛。入场免费，免预约，摊位消费另付。位置按片区估算，请点地图确认入口。","source":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000007330&menuId=DOM_000001720005000000"},{"id":"event5","name":"西南线圣诞博物馆市集","ko":"바이나흐튼 크리스마스 박물관","area":"西归浦市安德面 · 서귀포시 안덕면 평화로 654","lat":33.291,"lng":126.327,"cat":"活动","mins":60,"open":"14:00","close":"18:00","cost":1000,"why":"红屋顶小摊、木制挂饰和热红酒，适合专门为圣诞市集留出半天的情侣。","tip":"只在改走西南线时选，建议打车往返，提前安排回程。圣诞后提早收摊，不和牛岛、老城购物硬拼。","status":"12/26–27 市集 14:00–18:00，出发前复核当日时间。室外市集免费，博物馆每人 ₩1,000，现场入场。位置按片区估算，请点地图确认入口。","source":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000015307"}]);
+const coast=[[126.93834,33.47055],[126.91017,33.40261],[126.90919,33.38793],[126.87536,33.36822],[126.87055,33.34975],[126.84672,33.33006],[126.83806,33.30542],[126.81058,33.29811],[126.78059,33.30348],[126.74745,33.27478],[126.69397,33.2659],[126.6614,33.26765],[126.64371,33.26176],[126.62125,33.238],[126.60023,33.23254],[126.58793,33.24079],[126.55,33.23399],[126.52288,33.23741],[126.51122,33.22674],[126.47234,33.21924],[126.45246,33.23676],[126.43327,33.22862],[126.41456,33.24078],[126.38663,33.2282],[126.32186,33.23481],[126.29961,33.21947],[126.29463,33.20326],[126.2736,33.19065],[126.23446,33.23119],[126.20183,33.24264],[126.18422,33.25563],[126.17017,33.27834],[126.17017,33.27834],[126.16319,33.3206],[126.16925,33.34311],[126.21461,33.37309],[126.26192,33.41374],[126.26197,33.43143],[126.30704,33.44823],[126.31005,33.4631],[126.3375,33.46367],[126.38761,33.48651],[126.3967,33.48114],[126.48208,33.50678],[126.4953,33.51841],[126.51668,33.51331],[126.54177,33.52756],[126.55087,33.51759],[126.58362,33.52393],[126.59941,33.53452],[126.63485,33.53527],[126.64569,33.55341],[126.66009,33.54887],[126.75801,33.55555],[126.78656,33.56285],[126.80186,33.5537],[126.82997,33.55685],[126.83314,33.54301],[126.85956,33.52375],[126.87389,33.52841],[126.90449,33.52306],[126.91799,33.49834]], credits=[{"file":"peak.jpg","title":"城山日出峰火山口与海湾","by":"Korea.net / Korean Culture and Information Service","license":"CC BY-SA 2.0","url":"https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg","terms":"https://creativecommons.org/licenses/by-sa/2.0/"},{"file":"udo.jpg","title":"牛岛灯塔与海崖","by":"제주영상문화산업진흥원 (2023)","license":"KOGL Type 1","url":"https://commons.wikimedia.org/wiki/File:Udo,_Jeju_Province,_South_Korea_15.jpg","terms":"https://www.kogl.or.kr/info/licenseType1.do","source":"https://www.kogl.or.kr/recommend/recommendDivView.do?recommendIdx=60614&division=img"},{"file":"coast.jpg","title":"牛岛白沙海岸与田野","by":"제주영상문화산업진흥원 (2023)","license":"KOGL Type 1","url":"https://commons.wikimedia.org/wiki/File:Udo,_Jeju_Province,_South_Korea_02.jpg","terms":"https://www.kogl.or.kr/info/licenseType1.do","source":"https://www.kogl.or.kr/recommend/recommendDivView.do?recommendIdx=60614&division=img"},{"file":"port.jpg","title":"牛岛港湾与村庄","by":"제주영상문화산업진흥원 (2023)","license":"KOGL Type 1","url":"https://commons.wikimedia.org/wiki/File:Udo,_Jeju_Province,_South_Korea_01.jpg","terms":"https://www.kogl.or.kr/info/licenseType1.do","source":"https://www.kogl.or.kr/recommend/recommendDivView.do?recommendIdx=60614&division=img"},{"file":"beach.jpg","title":"牛岛西滨白沙与红藻团块","by":"Integral","license":"CC BY-SA 2.0 kr","url":"https://commons.wikimedia.org/wiki/File:Red_algal_nodule_beach.JPG","terms":"https://creativecommons.org/licenses/by-sa/2.0/kr/"},{"file":"sunrise.jpg","title":"海边远眺城山日出峰","by":"Justin De La Ornellas","license":"CC BY 2.0","url":"https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong,_Jeju_Island.jpg","terms":"https://creativecommons.org/licenses/by/2.0/"},{"file":"hamdeok.jpg","title":"咸德海水浴场的棕榈与浅海","by":"Hong Da Hyeon","license":"CC0","url":"https://commons.wikimedia.org/wiki/File:Hamdeok_Beach.jpg","terms":"https://creativecommons.org/publicdomain/zero/1.0/"},{"file":"seopji.jpg","title":"涉地可支的草坡与海崖","by":"song songroov","license":"CC BY 3.0","url":"https://commons.wikimedia.org/wiki/File:Seopjikoji-ro,_Seongsan-eup,_Seogwipo-si,_Jeju-do,_South_Korea_-_panoramio_-_song_songroov_(7).jpg","terms":"https://creativecommons.org/licenses/by/3.0/"},{"file":"aewol.jpg","title":"涯月海岸的浪与玄武岩","by":"Jeong seolah","license":"CC0","url":"https://commons.wikimedia.org/wiki/File:Aewol_in_Jeju.jpg","terms":"https://creativecommons.org/publicdomain/zero/1.0/"},{"file":"market.jpg","title":"济州东门市场的柑橘摊","by":"thddbwnd","license":"CC BY 3.0","url":"https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_4.JPG","terms":"https://creativecommons.org/licenses/by/3.0/"},{"file":"pork.jpg","title":"炭火烤济州黑猪肉","by":"eommina","license":"CC0","url":"https://commons.wikimedia.org/wiki/File:Korean_BBQ.jpg","terms":"https://creativecommons.org/publicdomain/zero/1.0/"},{"file":"tea.jpg","title":"雪绿茶博物馆茶园","by":"lumoplank","license":"CC0","url":"https://commons.wikimedia.org/wiki/File:O%27Sulloc_Tea_Fields,_Jeju_-_Osulloc2565.jpg","terms":"https://creativecommons.org/publicdomain/zero/1.0/"},{"file":"airport.jpg","title":"济州国际机场免税店外的候机区","by":"Sharon Hahn Darlin","license":"CC BY 2.0","url":"https://commons.wikimedia.org/wiki/File:Jeju_International_Airport_(CJU),_Jeju_Island,_South_Korea_1_December_2021.jpg","terms":"https://creativecommons.org/licenses/by/2.0/"}], chapters=[[[0,"冬天，去济州。"],[4.916666666666667,"把第一晚，留在城里"],[22.5,"第一种，慢慢逛"],[35.875,"第二种，走东岸"],[48.166666666666664,"第三种，东西都去"],[63.458333333333336,"我们会选第四种"],[90.66666666666667,"两个人，花多少？"],[98.625,"别把退税留到最后"]],["00:00　冬天，去济州。\n只有两个整天。你愿意拿出一天，去等一艘船吗？","00:04　把第一晚，留在城里\n到济州岛的时候，天已经黑了。先去莲洞放行李。","00:10　先吃，还是先看灯？\n八点一刻前能赶到圣安教会，就去看圣诞村的最后一晚。","00:16　晚到也有好去处\n晚点也没事。吃完烤肉，去悦广场，正好赶上九点的灯光秀。","00:22　第一种，慢慢逛\n想好好逛街，就把新罗和乐天排在一起。第二天，去涯月看海。","00:29　如果更喜欢圣诞集市\n圣诞市集也值得一逛。上午去茶园，下午就去安德逛逛小摊。","00:35　第二种，走东岸\n不想等船，就去城山日出峰。下山吃碗猪肉面，再去涉地可支。","00:42　海边的光，走得快\n这里五点半左右就日落了。遇上大风，咱们就少走一站。","00:48　第三种，东西都去\n想去的地方太多？就早起上牛岛，下午登峰，隔天再往西走。","00:55　记得给路上留时间\n这一路，光坐车和等船就得五个多小时。回程船晚了，先把登顶划掉。","01:03　我们会选第四种\n换成我呀，周六就只去牛岛。坐在黑沙滩边，分一杯花生冰淇淋。","01:10　别等到最后一班船\n午饭后去西滨白沙拍照。两点半回码头，争取坐三点的船离岛。","01:17　风太大，就换一天\n早上请酒店帮忙问船。停航就把两天对调，别到了港口才决定。","01:24　一人一半的周日\n周日去免税店逛逛。午饭吃碗鲍鱼粥，晚上去东门市场找小吃。","01:30　两个人，花多少？\n四条路线的差价，主要看怎么坐车。机票、酒店和购物，记得另外算。","01:38　别把退税留到最后\n最后一天，八点前后离开酒店。要查验的东西，先别托运。","01:44　喜欢就多待一会儿\n哪儿好看，就多待一会儿。难得两个人都有空，对吧？"]], siteUrl="https://gogogoupyuhh.github.io/jeju-two/", festivals=[{"title":"圣安教会圣诞村","ko":"제주성안교회","when":"12/25 最后一晚，21:00 闭场，B1 小吃 19:00 收摊","where":"济州市中央路 470 · 제주시 중앙로 470","price":"免费，免预约。小吃和纪念品另付","why":"在前院灯树下合影，再进室内找七个印章。集齐后可到一楼服务台领纪念礼物。","action":"放好行李后从莲洞打车。预计能在 20:15 前到就去，晚了改去悦广场。25 日无公布演出。","url":"https://jejuchristmasvillage.co.kr/news/?bmode=view&idx=175558774","status":"已确认"},{"title":"济州天城悦广场灯光秀","ko":"제주 드림타워","when":"每天 19:00 至 22:00，每逢整点演出 10 分钟","where":"济州天城室外广场 · 제주시 노연로 12","price":"室外观看免费，免预约","why":"从玄武岩台阶望向双塔，等外墙光影和金色喷泉一起亮起。晚到也能看一场。","action":"莲洞吃完饭后导航到酒店外的 그랜드 플라자，提前 5 分钟到。节日布景以现场为准。","url":"https://www.jejudreamtower.com/chi/stay/Facilities.jdt","status":"常设"},{"title":"细花海边圣诞小巷","ko":"세화해변","when":"12/1–31，各店独立营业。26 日早回城山港再去","where":"济州市旧左邑细花里 · 제주시 구좌읍 세화리","price":"自由逛街免预约，店内消费另付","why":"30 家小店分散在海边石墙巷里。沿海滩挑两家，试试圣诞限定甜点，给对方选一件小礼物。","action":"从城山港打车到细花海边，留 45–60 分钟。步行到 세화환승정류장，搭 101 或 201 往济州市区，再转车回莲洞。","url":"https://jeju-omong.imweb.me/event","status":"已确认"},{"title":"山地川画廊冬季摄影展","ko":"산지천갤러리","when":"12/27 周日 10:00–18:00，建议 17:00 前到","where":"老城山地川畔 · 제주시 중앙로3길 36，2–4 楼","price":"免费自由参观，无需预约","why":"在两栋旧旅馆改建的画廊里，透过六位摄影师的镜头看海女、岛民和济州的水。风雨天也能慢慢逛。","action":"从东门市场沿山地川步行过去，留 40 分钟。展览公告写 17:30 截止入场，场馆常规介绍写 17:00，按早的安排。","url":"https://www.culture.go.kr/localperform/amateur/perform/view.do?menuNo=400013&pblprfrSn=4929","status":"已确认"},{"title":"树木园路夜市","ko":"수목원길 야시장","when":"常规 18:00–22:00，建议 18:30–20:00 逛","where":"莲洞树木园主题公园 · 제주시 은수길 69","price":"入场免费，免预约，摊位消费另付","why":"树灯下有手作摊和餐车，两个人分一份黑猪肉小吃、海鲜串。适合回莲洞后再散个步。","action":"从莲洞打车定位夜市入口，别选旁边的汉拿树木园。遇风雨先问 064-742-3700，停摆就留在莲洞吃饭。","url":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000007330&menuId=DOM_000001720005000000","status":"常设"},{"title":"西南线圣诞博物馆市集","ko":"바이나흐튼 크리스마스 박물관","when":"12/26–27 市集 14:00–18:00，出发前复核当日时间","where":"西归浦市安德面 · 서귀포시 안덕면 평화로 654","price":"室外市集免费，博物馆每人 ₩1,000，现场入场","why":"红屋顶小摊、木制挂饰和热红酒，适合专门为圣诞市集留出半天的情侣。","action":"只在改走西南线时选，建议打车往返，提前安排回程。圣诞后提早收摊，不和牛岛、老城购物硬拼。","url":"https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000015307","status":"已确认"}], benefits=[{"title":"两人直飞济州，走个人免签","why":"中国团队游客免签延期与这趟自由行无关。符合条件的中国大陆普通护照持有人直飞济州，可在济州道免签停留最多 30 天。","action":"各备好往返机票、酒店订单和行程单。改经首尔或釜山入境前，先核实签证要求。","status":"仅限济州道 · 最终由入境审查官决定","url":"https://www.moj.go.kr/bbs/immigration/214/484963/download.do#page=1"},{"title":"只坐市内公交，可省买卡费","why":"济州市内公交支持韩国境外发行的非接触式 Visa。已有合适的卡，就能省下另买交通卡的费用。","action":"确认卡片有感应标志、已开通境外支付，上下车用同一张卡。坐 111 路急行并换乘时，建议各用一张 T-money。","status":"限支持感应支付的市内公交 · 备好零钱","url":"https://www.visakorea.com/about-visa/newsroom/press-releases/nr-kr-250814.html"},{"title":"牛岛回酒店，换乘省 ₩2,300","why":"城山港乘 111 路到机场，再换 365 路去 은남동。按两名成人刷卡算，后段每人省 ₩1,150。","action":"各用自己的 T-money，111 路下车刷卡后 40 分钟内刷同一张卡上 365 路。急行里程费照付。","status":"不同线路最多换乘 2 次 · 同线路往返不享受","url":"https://bus.jeju.go.kr/publicTrafficInformation/generalBusSchedule?viewtype=4"},{"title":"易买得新济州店，银联满 ₩50,000 减 10%","why":"刷满 ₩50,000 省 ₩5,000，单笔最多省 ₩10,000。12 月 26 日休店，可选 25 日或 27 日。","action":"从银联活动页点「活动报名链接」，用已报名的大陆银联卡走银联通道刷卡。搜 이마트 신제주점，退税另办。","status":"至 2027-01-31 · 单卡每月 3 次 · 部分品牌除外，额满即止","url":"https://m.unionpayintl.com/cardholderServ/serviceCenter/merchant/1129833537582?type=1"},{"title":"乐天网上免税店，先比券后价","why":"大陆顾客可登记券码 LDFUNION27，满 100／180／300／550 美元分别减 5／9／15／27 美元。每天可领一次，当天有效。","action":"另有银联线上满减，先报名再用大陆银联卡支付，满 ₩200,000 减 ₩10,000，满 ₩500,000 减 ₩25,000。按结算页选优惠，先确认济州机场提货和截单时间。","status":"仅线上 · 券至 2026-12-31 · 满减至 2027-01-31，每卡每月 2 次，限额且不保证叠加","url":"https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1258011991934?type=1"},{"title":"普通商店满 ₩15,000，先问能否即退","why":"参加即时退税的门店，单笔满 ₩15,000 且低于 ₩1,000,000，全程累计不超过 ₩5,000,000。实际退多少看退税单。","action":"付款前递本人护照，问「즉시 환급 가능해요?」。未即退就索取退税单，商品保持未拆未用，离境时备查。","status":"购物后 3 个月内带出境 · 已即退或免税店商品不重复退","url":"https://chinese.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140736"}], offline=[{"date":"2026-12-25","area":"济州市","low":5.1,"high":11.4,"weather":"小雨","rain":80,"wind":30.7,"asOf":"2026-12-19T21:34:00+09:00","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-25","area":"城山","low":5.7,"high":11.4,"weather":"毛毛雨","rain":64,"wind":45.1,"asOf":"2026-12-19T21:34:00+09:00","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-25","area":"牛岛","low":5.6,"high":11.3,"weather":"毛毛雨","rain":64,"wind":45.1,"asOf":"2026-12-19T21:34:00+09:00","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-26","area":"济州市","low":3.6,"high":6.7,"weather":"毛毛雨","rain":86,"wind":29.1,"asOf":"2026-12-19T21:34:00+09:00","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-26","area":"城山","low":3.8,"high":7.0,"weather":"毛毛雨","rain":74,"wind":40.4,"asOf":"2026-12-19T21:34:00+09:00","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-26","area":"牛岛","low":3.7,"high":6.8,"weather":"毛毛雨","rain":74,"wind":40.4,"asOf":"2026-12-19T21:34:00+09:00","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-27","area":"济州市","low":-1.3,"high":5.0,"weather":"阵雪","rain":95,"wind":34.4,"asOf":"2026-12-19T21:34:00+09:00","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-27","area":"城山","low":0.0,"high":5.3,"weather":"阵雪","rain":89,"wind":40.5,"asOf":"2026-12-19T21:34:00+09:00","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-27","area":"牛岛","low":-0.1,"high":5.1,"weather":"阵雪","rain":89,"wind":40.5,"asOf":"2026-12-19T21:34:00+09:00","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-28","area":"济州市","low":-1.3,"high":6.5,"weather":"阵雪","rain":70,"wind":22.7,"asOf":"2026-12-19T21:34:00+09:00","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-28","area":"城山","low":0.0,"high":7.4,"weather":"小雪","rain":62,"wind":20.3,"asOf":"2026-12-19T21:34:00+09:00","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"},{"date":"2026-12-28","area":"牛岛","low":-0.1,"high":7.2,"weather":"小雪","rain":62,"wind":20.3,"asOf":"2026-12-19T21:34:00+09:00","url":"https://api.open-meteo.com/v1/forecast?latitude=33.51,33.46,33.50&longitude=126.52,126.93,126.95&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=16"}], pics={"peak":"images/peak.jpg","udo":"images/udo.jpg","coast":"images/coast.jpg","port":"images/port.jpg","beach":"images/beach.jpg","sunrise":"images/sunrise.jpg","hamdeok":"images/hamdeok.jpg","seopji":"images/seopji.jpg","aewol":"images/aewol.jpg","market":"images/market.jpg","pork":"images/pork.jpg","tea":"images/tea.jpg","airport":"images/airport.jpg"};
 const onUdo=p=>['udo','beach','udon','jeol','bong','gwang','ice'].includes(p.id)
 const middleDays=[
  ['rice/35 shilla/110 lotte/75 fish/65 olive/65 nuwemaru/65 noodle/50','buffet/40 aewol/70 uni/60 cafe/80 dong/75 daiso/40 black/65','09:00','08:50'],
  ['buffet/40 peak/95 gas/65 seop/70 ham/50 pork/70','noodle/45 shilla/100 sea/65 dodu/40 lotte/85 olive/45 dong/80','08:00','08:45'],
- ['market/15 port/0 udo/5 jeol/25 ice/20 udon/50 beach/35 port/0 peak/85 pork/60','buffet/35 osulloc/70 innis/40 uni/60 aewol/45 cafe/35 shilla/75 olive/45 dong/70','06:55','08:05'],
- ['market/15 port/0 udo/5 jeol/30 ice/20 udon/50 beach/40 port/0 pork/70 olive/50','noodle/45 shilla/100 sea/65 dodu/50 iho/45 lotte/70 dong/80','06:50','08:50']
+ ['market/15 port/0 udo/5 jeol/25 ice/20 udon/50 beach/30 port/0 peak/85 pork/60','buffet/35 osulloc/70 innis/40 uni/60 aewol/45 cafe/35 shilla/75 olive/45 dong/70','06:55','08:05'],
+ ['market/15 port/0 udo/5 jeol/30 ice/20 udon/50 beach/30 port/0 pork/70 olive/50','noodle/45 shilla/100 sea/65 dodu/50 iho/45 lotte/70 dong/80','06:50','08:50']
 ]
 const rainy='noodle/45 rain/95 dong/80 daiso/40 shilla/90 olive/50 pork/65'
 
 
+
+const busTables=[[["211",365,438],["212",400,483],["211",430,506],["212",465,545],["211",500,576],["212",535,618],["211",570,643],["212",610,693],["211",645,721],["212",685,765],["211",730,806],["212",770,853],["211",805,878],["212",835,918],["211",870,946],["212",910,990],["211",945,1021],["212",980,1063],["211",1015,1088],["212",1050,1133],["211",1085,1161],["212",1123,1203],["211",1155,1231],["212",1185,1268],["211",1215,1288],["212",1255,1338],["211",1300,1376]],[["212",360,443],["211",390,462],["212",435,518],["211",490,565],["212",520,600],["211",560,635],["212",590,673],["211",635,707],["212",670,753],["211",700,775],["212",740,820],["211",770,845],["212",815,898],["211",855,927],["212",895,978],["211",925,1000],["212",960,1040],["211",995,1070],["212",1030,1113],["211",1065,1137],["212",1100,1183],["211",1130,1205],["212",1165,1245],["211",1195,1270],["212",1230,1313],["211",1265,1340],["212",1300,1375]],[{"0":500,"1":505,"2":510,"5":525,"7":533,"8":540},{"0":520,"1":525,"2":530,"5":545,"7":553,"8":560},{"0":540,"1":545,"2":550,"5":565,"7":573,"8":580},{"0":560,"1":565,"2":570,"5":585,"7":593,"8":600},{"0":580,"1":585,"2":590,"5":605,"7":613,"8":620},{"0":600,"1":605,"2":610,"5":625,"7":633,"8":640},{"0":620,"1":625,"2":630,"5":645,"7":653,"8":660},{"0":640,"1":645,"2":650,"5":665,"7":673,"8":680},{"0":660,"1":665,"2":670,"5":685,"7":693,"8":700},{"0":680,"1":685,"2":690,"5":705,"7":713,"8":720},{"0":700,"1":705,"2":710,"5":725,"7":733,"8":740},{"0":720,"1":725,"2":730,"5":745,"7":753,"8":760},{"0":740,"1":745,"2":750,"5":765,"7":773,"8":780},{"0":760,"1":765,"2":770,"5":785,"7":793,"8":800},{"0":780,"1":785,"2":790,"5":805,"7":813,"8":820},{"0":800,"1":805,"2":810,"5":825,"7":833,"8":840},{"0":820,"1":825,"2":830,"5":845,"7":853,"8":860},{"0":840,"1":845,"2":850,"5":865,"7":873,"8":880},{"0":860,"1":865,"2":870,"5":885,"7":893,"8":900},{"0":880,"1":885,"2":890,"5":905,"7":913,"8":920},{"0":900,"1":905,"2":910,"5":925,"7":933,"8":940},{"0":920,"1":925,"2":930,"5":945,"7":953,"8":960},{"0":940,"1":945,"2":950,"5":965,"7":973,"8":980},{"0":960,"1":965,"2":970,"5":985,"7":993,"8":1000}]]
+const stops922={udo:2,jeol:5,ice:5,udon:7,gwang:7,beach:1}
+const coachPair=(a,b)=>a.id==='port'&&dist(b,P.hotel)<5||b.id==='port'&&dist(a,P.hotel)<5
+function ringPair(a,b){
+ const u=stops922[a.id==='port'?'udo':a.id],v=stops922[b.id==='port'?'udo':b.id]
+ return u!=null&&v!=null&&u!==v
+}
+function transportChoices(from,p){
+ let inside=(onUdo(from)||from.id==='port')&&(onUdo(p)||p.id==='port')
+ let opts=inside?['auto','walk','bus']:['auto','taxi','bus','walk']
+ if(coachPair(from,p))opts.push('coach')
+ if(ringPair(from,p))opts.push('ring')
+ return opts
+}
+function coachLeg(a,b,t){
+ const back=a.id==='port',city=back?b:a
+ const cab=dist(city,P.hotel)<.12?20:25
+ const run=busTables[+back].find(r=>r[1]>=t+(back?15:10+cab))
+ if(!run)return null
+ const [num,start,finish]=run,station='济州巴士总站'
+ let label=(back?'城山港':'打车 '+cab+' 分 → '+station)+' '+num+' 路 '+clock(start)+'–'+clock(finish)+(back?' → '+station+'转出租车':' → 城山港')
+ return {time:finish-t+(back?cab:0),fee:2300+(cab===20?9500:12000),label,detail:'总站搜 제주버스터미널。去程预留换乘 10 分、返程 15 分，普通车按双人刷卡 ₩2,300 计，接驳车费预估。',msgs:[]}
+}
+function islandLeg(a,b,t){
+ const start=stops922[a.id],end=stops922[b.id],back=end<start
+ const run=busTables[2].find(row=>row[start]>=t+5)
+ if(!run)return null
+ const after=back?busTables[2].find(row=>row[0]>=run[8]+5):run
+ if(!after)return null
+ const message=back?'（'+clock(run[8])+' 到下牛木洞港，'+clock(after[0])+' 换乘）':''
+ return {time:after[end]-t,fee:back?3800:1900,label:'922 路 '+clock(run[start])+' 上车'+message+' · '+clock(after[end])+' 下车',msgs:[],detail:'双日冬季参考表，等车已计入。按成人刷卡每人每次 ₩950 试算，现场确认运营和票种。'}
+}
+function missedLeg(a,b,t,ctx,why){
+ const est=land(a,b,'auto',t,ctx)
+ return {...est,label:'待改交通 · 暂按'+est.label,msgs:[why+'。原选择无法计时，暂按'+est.label+'估算，请改交通。',...est.msgs]}
+}
+function specialLeg(a,b,m,t,ctx){
+ if(m==='coach')return coachPair(a,b)?(coachLeg(a,b,t)||missedLeg(a,b,t,ctx,'当天已没有可衔接的 211/212')):missedLeg(a,b,t,ctx,'此段不属于城山港往返市区')
+ if(ctx.date!==1)return missedLeg(a,b,t,ctx,'922 表仅用于 26 日，不可平移至单日')
+ if(!ringPair(a,b))return missedLeg(a,b,t,ctx,'所选两站不对应 922 站点')
+ return islandLeg(a,b,t)||missedLeg(a,b,t,ctx,'已无可衔接的 922 参考班次')
+}
 
 const express111=[[["06:50", "08:16"], ["08:00", "09:26"], ["09:00", "10:26"], ["09:40", "11:06"], ["10:40", "12:06"], ["11:57", "13:23"], ["13:00", "14:26"], ["14:00", "15:26"], ["14:50", "16:16"], ["16:00", "17:26"], ["17:00", "18:26"], ["18:00", "19:26"], ["18:40", "20:06"], ["19:30", "20:56"], ["20:40", "22:04"], ["21:30", "22:55"]], [["06:05", "07:31"], ["07:10", "08:36"], ["08:00", "09:26"], ["08:50", "10:16"], ["10:00", "11:26"], ["11:00", "12:26"], ["11:50", "13:16"], ["13:00", "14:26"], ["14:00", "15:26"], ["15:05", "16:31"], ["16:05", "17:31"], ["16:50", "18:16"], ["18:00", "19:26"], ["19:00", "20:26"], ["20:00", "21:26"], ["20:50", "22:16"], ["21:30", "22:56"]]]
 const P=Object.fromEntries(PLACES.map(p=>[p.id,p]))
 const pad=n=>String(n).padStart(2,'0'), clock=t=>(t>=1440?'+'+Math.floor(t/1440)+'天 ':'')+pad(Math.floor(t/60)%24)+':'+pad(t%60), minutes=s=>Number(s.split(':')[0])*60+Number(s.split(':')[1])
 const won=n=>'₩'+Math.round(n).toLocaleString('en-US'), yuan=n=>'¥'+Math.round(n).toLocaleString('en-US')
 const ceil=n=>Math.ceil(n/5)*5, dist=(a,b)=>Math.hypot((a.lat-b.lat)*111,(a.lng-b.lng)*93)
-const modes={auto:'智能选择',walk:'步行',taxi:'出租车',bus:'公交',isle:'岛上巴士'}
+const modes={auto:'智能选择',walk:'步行',taxi:'出租车',bus:'公交',isle:'观光巴士',coach:'总站 211/212',ring:'双日 922'}
 const shOptions=[['打车直达',80,180],['打车 + 机场联络线',90,60],['地铁换乘',115,18]]
 const routes=[
  ['轻度版','慢逛街巷 · 美食','睡到自然醒，海边只挑一处。','逛店时间最长，放弃牛岛和东线。'],
@@ -226,6 +302,7 @@ function land(a,b,m,t,ctx){
  let island=onUdo(a)&&onUdo(b),d=dist(a,b),km=d*(d>12?1.31:1.39)
  let airport=[a,b].some(p=>p.id==='cju'),msgs=[]
  if(a.id===b.id||d<.02)return {time:0,fee:0,label:'同一地点',msgs}
+ if(m==='coach'||m==='ring')return specialLeg(a,b,m,t,ctx)
  let pick=m==='auto'?(island?(km<1.1?'walk':'isle'):((km<1.25&&!airport)?'walk':'taxi')):m
  if(island&&pick==='bus')pick='isle'
  if(island&&pick==='taxi'){pick='isle';msgs.push('岛内不预设可叫出租车，已按巴士计。')}
@@ -266,14 +343,14 @@ function trip(a,b,mode,t,ctx){
  let l=land(a,h,out&&b.id!=='port'?'auto':mode,t,ctx),ready=t+l.time+(out?20:35)
  let ship=Math.max(out?450:480,Math.ceil(ready/30)*30),r=land(j,b,out||a.id==='port'?mode:'auto',ship+15,ctx)
  let msgs=l.msgs.concat(r.msgs)
- if(ship>1020)msgs.push('预计已无冬季船班。这一段无法完成，后续仅为推算。')
+ if(out&&t+l.time>870)msgs.push('预计 '+clock(t+l.time)+' 回港，已晚于建议的 14:30。缩短午餐或取消白沙滩。');if(ship>1020)msgs.push('预计已无冬季船班。这一段无法完成，后续仅为推算。')
  else if(out&&ship>930)msgs.push('返程已晚于建议的 15:30，提前回港，勿押末班。')
  else if(!out&&ship>780)msgs.push('上岛较晚，可能没有足够时间赶返程船。')
  const label=[l.time?l.label+' '+l.time+'分':'',out?'牛岛 → 城山港':'城山港 → 牛岛',r.time?r.label+' '+r.time+'分':''].filter(Boolean).join(' / ')
  return {time:ship+15+r.time-t,fee:l.fee+r.fee+(out?10000:12000),label,msgs,ship,out,via:[h,j],detail:clock(t+l.time)+' 到港 · '+clock(ship)+' 参考开船 · '+clock(ship+15)+' 下船，已含候船。按天津港估，核对当班码头。'}
 }
 function calc(day,i,state,k=state.k){
- let t=minutes(day.start),prev=P[i===0?'cju':'hotel'],rows=[],costs=[0,0,0,0],ctx={pass:false},road=0,alerts=[],trail=[prev]
+ let t=minutes(day.start),prev=P[i===0?'cju':'hotel'],rows=[],costs=[0,0,0,0],ctx={pass:false,date:i},road=0,alerts=[],trail=[prev]
  const sh=i===0?shOptions[state.sh[0]]:i===3?shOptions[state.sh[1]]:null
  if(i===0){
  if(minutes(state.home)+sh[1]>730)alerts.push('预计抵达浦东机场晚于 12:10，距起飞不足三小时。')
@@ -364,15 +441,15 @@ function slide(d){
  $('caption').innerHTML=ic('pin')+' '+['城山日出峰','牛岛灯塔','咸德海水浴场','涯月海岸','雪绿茶园'][slideId]+' &nbsp; '+pad(slideId+1)+' / 05'
 }
 function view(){
- const id=['guide','film'].includes(location.hash.slice(1))?location.hash.slice(1):'plan'
+ const id=['go','guide','film'].includes(location.hash.slice(1))?location.hash.slice(1):'plan'
  document.querySelectorAll('main').forEach(m=>m.hidden=m.id!==id)
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id))
  if(id!=='film'){$('player').pause();document.getElementById('trailer')?.pause()}
- window.scrollTo({top:0,behavior:'instant'})
+ if(id==='go'&&report)tripView();window.scrollTo({top:0,behavior:'instant'})
 }
 window.onhashchange=view;document.querySelectorAll('header a').forEach(a=>a.onclick=()=>{if(a.hash===location.hash)view()})
 function pickPlan(k){change(()=>state.k=k);modal.close();toast('已切换至'+routes[k][0]+'，各版本分别保存')}
-function setDay(i){idx=i;render()}
+function setDay(i){idx=i;render();try{localStorage.setItem(key+'/lastDay',String(i))}catch(e){toast('当前日期仅在本次浏览保留')}}
 function move(n,d){change(()=>{let a=day().items;a.splice(n+d,0,...a.splice(n,1))})}
 function del(n){change(()=>day().items.splice(n,1));toast('已删除，可在行程工具中撤销')}
 function replace(n,id){change(()=>day().items[n]=make(id))}
@@ -388,22 +465,22 @@ function flightCard(i,r){
 function linkLeg(row,n){
  let {leg,item,end,from,p,depart,arr}=row,inside=(onUdo(from)||from.id==='port')&&(onUdo(p)||p.id==='port')
  if(leg.label==='同一地点')return '<div class="connector">'+clock(depart)+' · 同一地点</div>'
- let opts=inside?['auto','walk','bus']:['auto','taxi','bus','walk']
+ let opts=transportChoices(from,p);if(!opts.includes(item.mode))opts.push(item.mode)
  let shipOnly=leg.ship&&[p.id,from.id].every(x=>['udo','port'].includes(x))
- return `<div class="connector"><div class="mode"><select ${shipOnly?'hidden':''} aria-label="前往${p.name}的交通" onchange="${end?'change(()=>day().endMode=this.value)':'edit('+n+',\'mode\',this.value)'}">${opts.map(x=>option(x,inside&&x==='bus'?'岛上巴士':modes[x],inside&&item.mode==='taxi'?'bus':item.mode)).join('')}</select><span>${clock(depart)} 出发 · ${leg.label} · ${leg.time} 分 · ${won(leg.fee)}</span>${shipOnly?'':'<button class="link" onclick="compareModes('+n+')">交通对比</button>'}</div>${leg.detail?'<p>'+leg.detail+'</p>':''}</div>`
+ return `<div class="connector"><div class="mode"><select ${shipOnly?'hidden':''} aria-label="前往${p.name}的交通" onchange="${end?'change(()=>day().endMode=this.value)':'edit('+n+',\'mode\',this.value)'}">${opts.map(x=>option(x,inside&&x==='bus'?'观光巴士':modes[x],inside&&item.mode==='taxi'?'bus':item.mode)).join('')}</select><span>${clock(depart)} 出发 · ${leg.label} · ${leg.time} 分 · ${won(leg.fee)}</span>${shipOnly?'':'<button class="link" onclick="compareModes('+n+')">交通对比</button>'}</div>${leg.detail?'<p>'+leg.detail+'</p>':''}</div>`
 }
 function compareModes(n){
  const {from,p,end,leg}=report.days[idx].rows[n],island=(onUdo(from)||from.id==='port')&&(onUdo(p)||p.id==='port')
- const choices=(island?['walk','bus']:['taxi','bus','walk']).map(mode=>{
+ const choices=transportChoices(from,p).slice(1).map(mode=>{
  let d=structuredClone(day())
  if(end)d.endMode=mode
  else d.items[n].mode=mode
  let r=calc(d,idx,state),row=r.rows[n]
  let rank=row.leg.time+row.leg.fee/state.rate*.27+row.msgs.length*80
- let why=mode==='walk'?(row.leg.time>35?'路程偏长，冬季不建议长时间步行。':'短途可省去等车时间，路滑或携带行李时优先乘车。'):mode==='taxi'?'两人共乘，方便赶船和放行李。远程按表计费，海边返程可能要等车。':island?'按日票预留，向站务确认环岛方向和回港车次。':row.leg.label.includes('111')?'机场换乘 111 路，按官网班表预留换乘。节假日先查当天班次。':row.leg.label.includes('365')?'机场与酒店附近的 은남동 站往返，适合行李轻的两人。':'两人分开刷卡，候车和换乘时间为预估。请在 Naver 核实实际线路。'
+ let why=mode==='coach'?'打车往返济州巴士总站，按官方普通车表预留换乘时间。':mode==='ring'?'仅对 26 日按双日冬季表试算，普通村巴按次收费，靠港和票种现场确认。':mode==='walk'?(row.leg.time>35?'路程偏长，冬季不建议长时间步行。':'短途可省去等车时间，路滑或携带行李时优先乘车。'):mode==='taxi'?'两人共乘，方便赶船和放行李。远程按表计费，海边返程可能要等车。':island?'按日票预留，向站务确认环岛方向和回港车次。':row.leg.label.includes('111')?'机场换乘 111 路，按官网班表预留换乘。节假日先查当天班次。':row.leg.label.includes('365')?'机场与酒店附近的 은남동 站往返，适合行李轻的两人。':'两人分开刷卡，候车和换乘时间为预估。请在 Naver 核实实际线路。'
  return {mode,rank,row,r,why}
  }).sort((a,b)=>a.rank-b.rank)
- pop('交通对比 · '+p.name,'<p>从 '+from.name+' 出发，综合耗时、双人费用和冲突排序。跨岛自动含轮渡。</p>'+choices.map(({row,r,mode,why},k)=>`<article class="pick"><div class="line"><h3>0${k+1}　${island&&mode==='bus'?'岛上巴士':modes[mode]}</h3><b>${row.leg.time} 分 · ${won(row.leg.fee)}</b></div><p>${why}</p><p class="muted">${clock(row.depart)} → ${clock(row.arr)} · ${row.leg.label}</p><small>${row.leg.detail||''} 当天结束 ${clock(r.t)} · 约 ${yuan(r.total)}</small>${r.alerts.map(m=>'<p class="warn">'+m+'</p>').join('')}<button class="outline full" onclick="setMode(${n},'${mode}')">选择此方式</button></article>`).join('')+'<button class="link" onclick="setMode('+n+',\'auto\')">恢复智能选择</button>')
+ pop('交通对比 · '+p.name,'<p>从 '+from.name+' 出发，综合耗时、双人费用和冲突排序。跨岛自动含轮渡。</p>'+choices.map(({row,r,mode,why},k)=>`<article class="pick"><div class="line"><h3>0${k+1}　${island&&mode==='bus'?'观光巴士':modes[mode]}</h3><b>${row.leg.time} 分 · ${won(row.leg.fee)}</b></div><p>${why}</p><p class="muted">${clock(row.depart)} → ${clock(row.arr)} · ${row.leg.label}</p><small>${row.leg.detail||''} 当天结束 ${clock(r.t)} · 约 ${yuan(r.total)}</small>${r.alerts.map(m=>'<p class="warn">'+m+'</p>').join('')}<button class="outline full" onclick="setMode(${n},'${mode}')">选择此方式</button></article>`).join('')+'<button class="link" onclick="setMode('+n+',\'auto\')">恢复智能选择</button>')
 }
 function setMode(n,mode){change(()=>{if(n===day().items.length)day().endMode=mode;else day().items[n].mode=mode});modal.close()}
 const tool=(icon,label,handler,disabled=false)=>`<button class="mini ${icon==='trash'?'erase':''}" title="${label}" aria-label="${label}" onclick="${handler}" ${disabled?'disabled':''}>${ic(icon)}</button>`
@@ -512,7 +589,7 @@ function backup(){
 async function restore(file){
  if(!file)return
  try{
- let a=JSON.parse(await file.text()),num=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max,tm=s=>typeof s==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s),mode=m=>['auto','walk','bus','taxi'].includes(m)
+ let a=JSON.parse(await file.text()),num=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max,tm=s=>typeof s==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s),mode=m=>['auto','walk','bus','taxi','coach','ring'].includes(m)
  if(!(Object.keys(expense).every(k=>Number.isFinite(a[k])&&a[k]>=0&&a[k]<=1e8)&&a.rate>=1&&num(a.k,3)&&tm(a.home)&&a.sh.length===2&&a.sh.every(x=>num(x,2))&&a.check.every(x=>num(x,5))&&a.plans.length===4&&a.plans.every(p=>p.days.length===4&&p.days.every(d=>tm(d.start)&&mode(d.endMode)&&d.items.every(x=>typeof x.id==='string'&&Object.hasOwn(P,x.id)&&mode(x.mode)&&num(x.stay,1440)&&num(x.cost,1e9)&&typeof x.note==='string'&&(x.after===''||tm(x.after)))))))throw Error('未通过数据检查')
  change(()=>state=a);modal.close();toast('备份已恢复')
  }catch(e){$('error').textContent='导入失败，请检查文件和版本。'+e.message}
@@ -539,7 +616,7 @@ function sheetContent(){
 }
 function sheet(){
  let html=sheetContent();$('print').innerHTML=html
- pop('专属行程单',html+'<div class="grid2 sticky"><button class="outline" onclick="exportSheet()">下载独立行程单</button><button class="primary" onclick="modal.close();window.print()">打印 / 存 PDF</button></div>')
+ pop('专属行程单','<button class="outline full" onclick="sendPic([0,1,2,3])">保存四天专属长图</button>'+html+'<div class="grid2 sticky"><button class="outline" onclick="exportSheet()">下载独立行程单</button><button class="primary" onclick="modal.close();window.print()">打印 / 存 PDF</button></div>')
 }
 function exportSheet(){download('济州岛双人行程单.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>济州岛双人行程单</title><style>'+document.querySelector('style').textContent+' #print{display:block;max-width:800px;margin:auto;padding:4%}</style><body><div id="print">'+sheetContent()+'</div></body></html>','text/html;charset=utf-8')}
 const todo=['两本护照、往返机票及酒店确认单','12 月 23–24 日完成适用的电子入境申报','确认航站楼、托运行李和充电宝要求','上网方案、转换插头、银行卡与韩元现金','复核天气、风浪、牛岛开航及免税提货时间','离店前检查证件、退税单、充电器和行李']
@@ -550,8 +627,8 @@ $('chapters').innerHTML=chapters[0].map(([t,name])=>`<button onclick="$('player'
 $('script').innerHTML='<details><summary>阅读完整旁白</summary>'+chapters[1].map(a=>'<p>'+a.replaceAll('\n','<br>')+'</p>').join('')+'</details>'
 const published=location.protocol==='https:'?new URL('./',location.href).href:siteUrl
 const wxDays=dates.map((v,i)=>'2026-12-'+(25+i))
-const gov='https://www.weather.go.kr/w/forecast/overall/mid-term.do?mIdx=2',seaWx='https://www.weather.go.kr/w/wnuri-sfct/today/short-term.do?btmArea=12B10301&midArea=12B10300&topArea=12B30000',alertWx='https://www.weather.go.kr/w/special-report/list.do?stn=184'
-let forecast=offline,weatherMode='12 月 19 日天气快照',fresh=false
+const gov='https://www.weather.go.kr/w/forecast/overall/mid-term.do?stnId1=184',seaWx='https://www.weather.go.kr/w/wnuri-sfct/today/short-term.do?btmArea=12B10301&midArea=12B10300&topArea=12B30000',alertWx='https://www.weather.go.kr/w/special-report/list.do?stn=184'
+let forecast=offline,weatherMode='12 月 19 日 21:34 韩国时间快照',fresh=false
 const wxWord=n=>n===0?'晴':n<=2?'多云':n===3?'阴':n<=48?'雾':n<=57?'毛毛雨':n<=67?'雨':n<=77?'雪':n<=82?'阵雨':n<=86?'阵雪':'雷暴'
 function atArea(i){let trail=report.days[i].trail;return trail.some(onUdo)?'牛岛':trail.some(x=>x.lng>126.83)?'城山':'济州市'}
 function weatherFor(i,area=atArea(i)){
@@ -566,8 +643,8 @@ function wxIcon(s){
 }
 function showWeather(){
  $('forecast').innerHTML='<div class="line"><h3>四天天气</h3><button class="link" onclick="weatherDetail(idx)">风速与降水　›</button></div><div class="wxrow">'+dates.map((dt,i)=>{let r=weatherFor(i);return `<button onclick="weatherDetail(${i})"><span>${25+i}日 · ${r.area==='济州市'?'市区':r.area}</span>${wxIcon(r.w)}<b>${r.a}~${r.b}°</b><span>${r.w}</span></button>`}).join('')+'</div><small>'+(fresh?'Open-Meteo · '+weatherMode:'Open-Meteo 模型趋势 · '+weatherMode)+'</small>'
- let w=weatherFor(idx)
- $('todayNote').innerHTML=`<div class="line"><b>${w.area}　${w.w}　${w.a}~${w.b}°C</b><button class="link" onclick="weatherDetail(idx)">查看天气</button></div><p>${dayTip(idx,w)}</p><button class="link" onclick="discover('events',${idx})">${['圣诞夜怎么逛','查看沿途活动','市集与购物优惠','退税与提货'][idx]}　›</button>`
+ let w=weatherFor(idx);if(location.hash==='#go')tripView()
+ $('todayNote').innerHTML=`<div class="line"><b>${w.area}　${w.w}　${w.a}~${w.b}°C</b><button class="link" onclick="weatherDetail(idx)">查看天气</button></div><p>${dayTip(idx,w)}</p><button class="link" onclick="discover('events',${idx})">${['圣诞夜怎么逛','查看沿途活动','市集与购物优惠','退税与提货'][idx]}　›</button><div class="dayTools"><a href="#go">按这天走</a><button onclick="${idx===3?'airportCard()':'alternatives()'}">${['晚到换线','临时换线','临时换线','机场动线'][idx]}</button>${w.area==='牛岛'?'<button onclick="ferryCard()">问船与环岛车</button>':'<button onclick="priceTool()">美妆比价</button>'}<button onclick="sendPic([idx])">当天长图</button></div>`
 }
 function dayTip(i,r){
  let s=/雪/.test(r.w)?'有雪的可能，带防滑鞋，预留半小时。':r.rain>=40?'带防风雨外套，备一双干袜。':'海边多加一层防风衣。'
@@ -595,14 +672,16 @@ async function refreshWx(){
 function weatherDetail(i){
  const rows=['济州市','城山','牛岛'].map(area=>weatherFor(i,area))
  pop(dates[i]+' · 天气与穿搭',`<div class="wxnav">${dates.map((d,k)=>'<button class="'+(k===i?'primary':'outline')+'" onclick="weatherDetail('+k+')">'+(25+k)+' 日</button>').join('')}</div>
- <h3>${dayTip(i,weatherFor(i))}</h3><p>下方为模型趋势，临近出发时请查韩国气象厅和当日船务。</p>
+ <h3>${dayTip(i,weatherFor(i))}</h3>${marine(i)}<b>Open-Meteo · 分区模型趋势</b>
+<p>模型可能与气象厅意见不同，出发前看最新短期预报。</p>
  <div class="wxTable">${rows.map(r=>`<div><b>${r.area} · ${r.weather}</b>　${r.low}~${r.high}°C<br>降水概率 ${r.rain}%　最大风速 ${r.wind} km/h</div>`).join('')}</div>
  <small>Open-Meteo · ${weatherMode}。降水为当日最高小时概率，风速为地面上方 10 米最大风速。模型与官方区域预报可能不同。以临近预报和船方通告为准。</small>
  <div class="resources"><a href="${gov}" target="_blank">韩国气象厅</a><a href="${seaWx}" target="_blank">东部风浪</a><a href="${alertWx}" target="_blank">济州预警</a><a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></div>
- <button class="outline full" onclick="this.textContent='查询中…';refreshWx().then(()=>weatherDetail(${i}))">重新获取模型预报</button><button class="primary full" onclick="setDay(${i});modal.close();$('editor').scrollIntoView()">看这天行程</button>`)
+ <button class="outline full" onclick="this.textContent='查询中…';refreshWx().then(()=>weatherDetail(${i}))">重新获取模型预报</button><button class="primary full" onclick="modal.close();chooseTripDay(${i})">看这天行程</button>`)
 }
 
 function addEvent(j,d){
+ if(location.hash!=='#plan')location.hash='plan';
  let a=state.plans[state.k].days[d].items
  let ix=a.length
  if(j===0)ix=Math.max(0,a.findIndex(v=>v.id==='hotel')+1)
@@ -610,9 +689,14 @@ function addEvent(j,d){
  if(j===3){let n=a.findIndex(v=>v.id==='dong');ix=n<0?ix:n}
  if(j===5){let n=a.findIndex(v=>v.id==='uni');if(n>=0)ix=n+1}
  let it=make('event'+j)
- if(j===1)it.after='21:55'
+ if(j===1){
+ let h=structuredClone(state.plans[state.k].days[d]);h.items.splice(ix,0,it)
+ let t=calc(h,d,state).rows[ix].arr
+ let slot=Math.max(1140,Math.ceil((t+5)/60)*60)
+ if(slot<=1320)it.after=clock(slot-5);it.stay=15
+ }
  change(()=>{idx=d;a.splice(ix,0,it)})
- modal.close();$('stop'+ix).scrollIntoView({block:'center'});toast('已加入，时间与预算已重算')
+ modal.close();editInPlan(ix);toast('已加入，时间与预算已重算')
 }
 function discover(kind,i=idx){
  const events=kind==='events'&&i!==3,items=events?festivals:benefits
@@ -623,34 +707,36 @@ function discover(kind,i=idx){
  }).join(''))
 }
 function imageView(){pop('旅行手册长图','<p>微信里长按图片，选择保存或发送给朋友。二维码可打开在线版。</p><a class="outline full" href="./guide.jpg" download>保存原图</a><img style="width:100%;margin-top:14px" alt="济州旅行手册" src="./guide.jpg">')}
-const travelModes=['auto','bus','taxi','walk']
+const travelModes=['auto','bus','taxi','walk','coach','ring']
 function packRoute(){
  let days=state.plans[state.k].days.map(d=>[d.start.replace(':',''),travelModes.indexOf(d.endMode),...d.items.map(x=>[PLACES.findIndex(p=>p.id===x.id).toString(36),x.stay.toString(36),travelModes.indexOf(x.mode),x.after.replace(':','')].join('_').replace(/_$/,''))].join('.'))
- return [state.k,...days].join('~')
+ return [state.k,...days,state.home.replace(':','')+state.sh.join('')].join('~')
 }
 function readRoute(){
  let raw=new URLSearchParams(location.search).get('r')
  if(!raw)return
  try{
- let [v,...days]=raw.split('~'),prior=state
+ let [v,...days]=raw.split('~')
+ let mainland=days.length===5?days.pop():null
+ if(mainland!==null&&!/^(?:[01]\d|2[0-3])[0-5]\d[0-2]{2}$/.test(mainland))throw Error('接送信息无效')
  if(!/^[0-3]$/.test(v)||days.length!==4||raw.length>8000)throw Error('格式错误')
  const toClock=t=>{if(!/^([01]\d|2[0-3])[0-5]\d$/.test(t))throw Error('时间无效');return t.slice(0,2)+':'+t.slice(2)}
- const mode=x=>{if(!/^[0-3]$/.test(x))throw Error('交通无效');return travelModes[x]}
+ const mode=x=>{if(!/^[0-5]$/.test(x))throw Error('交通无效');return travelModes[x]}
  let plans=days.map(d=>{
  let [t,m,...items]=d.split('.')
  return {start:toClock(t),endMode:mode(m),items:items.map(line=>{
- if(!/^[a-z0-9]+_[a-z0-9]+_[0-3](_\d{4})?$/.test(line))throw Error('项目无效')
+ if(!/^[a-z0-9]+_[a-z0-9]+_[0-5](_\d{4})?$/.test(line))throw Error('项目无效')
  let [id,n,k,a]=line.split('_'),p=PLACES[parseInt(id,36)],minutes=parseInt(n,36)
  if(!p||minutes>1440)throw Error('地点或停留时长无效')
  return {...make(p.id,minutes,mode(k)),after:a?toClock(a):''}
  })}
  })
- if(!readStored){state=init();state.k=+v;state.plans[+v].days=plans}
+ if(!readStored){state=init();state.k=+v;state.plans[+v].days=plans;if(mainland){state.home=toClock(mainland.slice(0,4));state.sh=[+mainland[4],+mainland[5]]}}
  }catch(e){toast('分享链接未能读取，请重新复制')}
 }
 function shareBox(){
- pop('微信分享',`<img src="./qr.png" alt="手机攻略二维码" style="display:block;width:185px;margin:auto"><p>分享攻略首页，或把你改过的地点、顺序、停留和交通一起发给朋友。个人备注、手填金额和出发门牌不会写进链接。</p>
- <div class="switch"><button class="outline" onclick="copyUrl(false)">复制首页链接</button><button class="primary" onclick="copyUrl(true)">复制当前路线</button></div><textarea readonly id="shareLink" style="width:100%;margin-top:12px" rows="2" onclick="this.select()">${published}</textarea><p id="copied" role="status">复制后粘贴到微信，或长按二维码保存。</p><button class="link" onclick="imageView()">打开旅行手册长图</button>`)
+ pop('微信分享',`<img src="./qr.png" alt="手机攻略二维码" style="display:block;width:185px;margin:auto"><p>分享攻略首页，或把你改过的地点、顺序、停留和交通（含上海出发时间与接送方式）一起发给朋友。个人备注、手填金额和出发门牌不会写进链接。</p>
+ <div class="switch"><button class="outline" onclick="copyUrl(false)">复制首页链接</button><button class="primary" onclick="copyUrl(true)">复制当前路线</button></div><textarea readonly id="shareLink" style="width:100%;margin-top:12px" rows="2" onclick="this.select()">${published}</textarea><p id="copied" role="status">复制后粘贴到微信，或长按二维码保存。</p><button class="link" onclick="imageView()">打开旅行手册长图</button><button class="outline full" onclick="sendPic([0,1,2,3])">保存所选路线长图</button>`)
 }
 async function copyUrl(route){
  const link=published+(route?'?r='+packRoute():'')
@@ -662,7 +748,290 @@ function quick(){
  $('quick').innerHTML='<button onclick="discover(\'events\',0)">'+ic('cal')+'圣诞活动</button><button onclick="discover(\'deals\')">'+ic('money')+'政策优惠</button><button onclick="imageView()">'+ic('doc')+'手册长图</button><button onclick="shareBox()">'+ic('users')+'微信分享</button>'
  $('guideExtras').innerHTML='<div class="switch"><button class="primary" onclick="imageView()">一张长图看手册</button><button class="outline" onclick="shareBox()">微信分享</button></div><div class="switch"><button class="outline" onclick="discover(\'events\',0)">圣诞活动</button><button class="outline" onclick="discover(\'deals\')">政策与优惠</button></div>'
 }
-readRoute();quick();slide(0);view();render();save();$('simple').remove();refreshWx()
+const marineURL='https://www.weather.go.kr/w/repositary/xml/fct/rpt_wid_week_202612191800_184.pdf'
+const waveReport=['上午 0.5–1 米，下午 1–3.5 米','上午 2–4.5 米，下午 1–3 米','全天 1–4.5 米','全天 1–3.5 米']
+const cityTemps=['7–9°C','4–6°C','4–6°C','3–7°C']
+const opsURL='http://udoboat.smart9.net/m/list.php?bo_table=7_1_1_1'
+const shipURL='http://udoboat.smart9.net/m/pages.php?p=3_1_1_1'
+const sourceLink=(url,name)=>'<a target="_blank" rel="noopener" href="'+url+'">'+name+'</a>'
+const phone=(number,title=number)=>'<a href="tel:+82'+number.slice(1).replaceAll('-','')+'">'+title+'</a>'
+const guidance={
+ hotel:'호텔에어시티제주 · 제주시 삼무로 56',cju:'제주국제공항 국제선 출발층',port:'성산포항 종합여객터미널 · 성산등용로 112-7',event0:'제주성안교회 · 제주시 중앙로 470',event1:'제주 드림타워 그랜드 플라자 · 노연로 12'
+}
+function marine(i){
+ return `<section class="wave"><b>济州海域 · ${waveReport[i]}</b><p>气象厅 12 月 19 日 18 时中期预报。济州市 ${cityTemps[i]}，26 日起降温、风力增强。海域浪高是区域范围，城山港能否往返请问船方。</p><div class="smallLinks">${sourceLink(marineURL,'预报原件')}${sourceLink(seaWx,'东部海浪')}${sourceLink(alertWx,'即时预警')}</div></section>`
+}
+const firstDay=()=>wxDays.indexOf(new Date(Date.now()+9*36e5).toISOString().slice(0,10))
+const progressKey=()=>key+'/progress/'+state.k+'/'+idx
+let inMemory={}
+function getProgress(){
+ const signature=day().items.map(x=>x.id).join(',')+'|'+idx
+ let item=inMemory[progressKey()]
+ if(!item)try{item=JSON.parse(localStorage.getItem(progressKey()))}catch(e){item=null}
+ return {signature,n:item?.signature===signature?item.n:0}
+}
+function mark(n){
+ const entry={signature:getProgress().signature,n}
+ inMemory[progressKey()]=entry
+ try{localStorage.setItem(progressKey(),JSON.stringify(entry))}catch(e){toast('当前浏览器只能在本页记录进度')}
+ tripView();window.scrollTo({top:0,behavior:'instant'})
+}
+function chooseTripDay(i){
+ setDay(i);if(location.hash!=='#go')location.hash='go'
+ else window.scrollTo({top:0,behavior:'instant'})
+}
+function editInPlan(n){
+ location.hash='plan'
+ requestAnimationFrame(()=>requestAnimationFrame(()=>($(n!=null?'stop'+n:'editor')||$('editor')).scrollIntoView({block:n==null?'start':'center'})))
+}
+function tripView(){
+ const d=report.days[idx],current=getProgress().n
+ const row=d.rows[current],hasBoat=d.rows.some(r=>r.leg.ship),isStart=idx===0,isLast=idx===3
+ const w=weatherFor(idx)
+ const hero=hasBoat?'coast':isStart?'market':isLast?'airport':d.trail.some(x=>x.id==='peak')?'sunrise':d.trail.some(x=>x.id==='aewol')?'aewol':'hamdeok'
+ const shortName=p=>p.name.replace(' · 济州总店','').replace(' · 济州店','')
+ const heading=isStart?'上海出发，夜抵莲洞':isLast?'退房、提货与返沪':hasBoat?'城山港与牛岛':d.trail.some(p=>p.id==='aqua')?'城山东线 · 室内游':d.trail.some(p=>p.id==='rain')?'济州市内慢逛':d.trail.some(p=>p.id==='osulloc')?'茶园与西海岸':d.trail.some(p=>p.id==='peak')?'城山东岸':d.trail.some(p=>p.id==='aewol')?'涯月与老城':'市区美食与购物'
+ const alertAction=isStart?'圣诞夜换线':isLast?'退税提货顺序':hasBoat?'停航或改坐公交':'风雨天怎么改'
+
+ const dock=d.rows.find(r=>r.leg.out)
+ const startNote=isStart?`上海 ${state.home} 出发 · ${d.sh[0]} · ${clock(minutes(state.home)+d.sh[1])} 到浦东。15:10 起飞，17:45 到济州，韩国快一小时。`:isLast?`${day().start} 退房，预计 ${clock(d.t)} 到机场。11:35 起飞，上海 12:10 落地。`:hasBoat?`出门前确认两个方向都开。按当前路线 ${dock.leg.ship>1020?'已可能错过冬季末班，需立即调整。':'预计 '+clock(dock.leg.ship)+' 离岛，留意提前收船。'}`:dayTip(idx,w)
+ let focus=row?`<div class="nowHead"><span>下一站　${current+1} / ${d.rows.length}</span><b>${clock(row.arr)} 到达</b></div>
+ <h2>${row.end&&row.p.id==='hotel'?'回到酒店':shortName(row.p)}</h2><p class="ko" lang="ko">${guidance[row.p.id]||row.p.ko}</p>
+ <p class="legDesc">${row.leg.time?clock(row.depart)+' 从'+shortName(row.from)+'出发 · '+row.leg.label+' · '+row.leg.time+' 分 · '+won(row.leg.fee):'就在这里 · '+row.p.tip}</p>
+ ${row.leg.detail?'<p>'+row.leg.detail+'</p>':''}
+ ${row.msgs.map(m=>'<p class="warn">'+m+'</p>').join('')}
+ <div class="tripBtns"><button onclick="driver('${row.p.id}')">${ic('users')} ${row.leg.label.includes('出租车')?'给司机看':'韩文地点'}</button><a target="_blank" rel="noopener" href="${mapLink(row.p)}">${ic('pin')} 打开地图</a></div>
+ <div class="nextActions"><button onclick="mark(${current+1})" class="primary">${ic('check')}${row.end?'已抵达':'逛完了，去下一站'}</button>${current?'<button class="link" onclick="mark('+(current-1)+')">退回一站</button>':''}</div>${row.depart<1440?'<button class="link full" onclick="delayed()">改为实际出发时间</button>':''}`:
+ `<h2>${isLast?'已到机场，记得留时间提货':'今天的路线走完了'}</h2><p>${isLast?'上海落地后入境、取行李、过海关，按已选方式返家。':'进度保存在这台设备上，可以继续看明天的行程。'}</p><div class="line"><button class="outline" onclick="mark(0)">重置进度</button>${isLast?'<button class="primary" onclick="airportCard()">查看机场流程</button>':'<button class="primary" onclick="chooseTripDay('+(idx+1)+')">看明天</button>'}</div>`
+ $('journey').innerHTML=`<div class="goTop"><div><div class="kicker">JEJU　/　${routes[state.k][0]}</div><h1>随身行程</h1></div><div class="tools">${historyStack.length?'<button class="link" onclick="undo()">撤销</button>':''}<button class="outline" onclick="editInPlan()">编辑当天</button></div></div>
+ <div class="travelDays">${dates.map((x,i)=>`<button onclick="chooseTripDay(${i})" aria-pressed="${i===idx}">${x.replace(' ','<br>')}</button>`).join('')}</div>
+ <div class="tripHead" style="background-image:linear-gradient(95deg,#002b32ed,#002b3280 66%,#002b3220),url('${pics[hero]}')"><div><h2>${heading}</h2><p>${day().items.length} 站 · 交通含候车 ${Math.floor(d.road/60)?Math.floor(d.road/60)+' 小时 ':''}${d.road%60?d.road%60+' 分':d.road?'':'0 分'} · 双人约 ${yuan(d.total)}</p></div><button onclick="weatherDetail(idx)">${w.area} ${w.a}~${w.b}°C · ${w.w}　›</button></div>
+ <section class="goBrief"><p>${startNote}</p><div class="line"><button onclick="${isLast?'airportCard()':'alternatives()'}" class="link">${alertAction}　›</button>${hasBoat?'<button onclick="ferryCard()" class="link">船班与环岛车</button>':'<button class="link" onclick="phrases()">常用韩语</button>'}</div></section>
+ <div class="onRoute"><div><article class="nowCard">${focus}</article>
+ <div class="goTools"><button onclick="driver('hotel')">${ic('pin')} 回酒店</button><button onclick="phrases()">中韩对照</button><button onclick="priceTool()">购物比价</button><button onclick="sendPic([idx])">当天长图</button></div>
+ <details class="goHelp"><summary>需要帮助时</summary>韩国报警 <a href="tel:112">112</a>，急救 <a href="tel:119">119</a>，旅游翻译 <a href="tel:1330">1330</a>。<p>酒店 ${phone('064-720-5000')}<br>中国驻济州总领馆 ${phone('064-722-8802')}</p><p lang="ko">중국어 통역 부탁드립니다.</p></details>
+ ${d.alerts.length?'<details class="goHelp" open><summary>行程提醒 · '+d.alerts.length+'</summary>'+d.alerts.map(m=>'<p class="warn">'+m+'</p>').join('')+'</details>':''}
+ </div><div><div class="line"><h3>全天时间线</h3><button class="link" onclick="sendPic([0,1,2,3])">四天长图</button></div>
+ <div class="goList">${d.rows.map((r,i)=>`<article class="way ${i===current?'here':i<current?'done':''}"><div class="line"><button class="placeTitle" onclick="detailsFor('${r.p.id}')"><time>${clock(r.begin)}</time>${shortName(r.p)}</button>${i===current?'<b>下一站</b>':'<button class="link" onclick="mark('+i+')">'+(i<current?'已走过':'设为下一站')+'</button>'}</div>
+ <p>${r.leg.label} ${r.leg.time} 分${r.leg.detail?' · '+r.leg.detail:''}</p>
+ ${r.end?'':'<p>停留 '+r.item.stay+' 分　'+clock(r.leave)+' 离开 · '+won(r.charge)+'</p>'}
+ ${r.item.note?'<p>'+esc(r.item.note)+'</p>':''}
+ <div class="smallLinks"><button onclick="driver('${r.p.id}')">韩文地名</button><a target="_blank" rel="noopener" href="${mapLink(r.p)}">地图</a>${!r.end?'<button onclick="editInPlan('+i+')">调整</button>':''}</div></article>`).join('')}</div>
+ ${isLast?'<p>12:10 回到上海 · 预计 13:15 从到达厅出发，'+shText(1)+'，'+clock(795+d.sh[1])+' 到家。</p>':''}
+ <small>进度手动勾选。时间是计划值，不跟踪定位。韩国境内按当地时间，费用均为双人估算。</small></div></div>`
+}
+async function copyKorean(id){
+ let field=$(id)
+ try{await navigator.clipboard.writeText(field.textContent);$('copyState').textContent='已复制韩文'}
+ catch(e){let r=document.createRange();r.selectNodeContents(field);let s=window.getSelection();s.removeAllRanges();s.addRange(r);$('copyState').textContent='已选中，请长按韩文复制'}
+}
+function driver(id){
+ const p=P[id]
+ pop('出示目的地',`<div class="driver"><p>${p.name}</p><div class="driverKo" lang="ko"><b id="destko">${guidance[id]||p.ko}</b><div>여기로 가 주세요.</div></div><p>请送我们到这里，谢谢。</p><div class="tripBtns"><button onclick="copyKorean('destko')">复制韩文</button><a target="_blank" rel="noopener" href="${mapLink(p)}">打开地图</a></div><p id="copyState" role="status"></p><p>${p.tip}</p><small>上车前请核对地图上的分店和地址。牛岛上的地点请向当地巴士司机或售票员确认。</small></div>`)
+}
+function phrases(){
+ const words=[['问船','今天往返都开吗？最后一班从哪个港口、几点出发？','오늘 우도 왕복 운항하나요? 돌아오는 마지막 배는 어느 항구에서 몇 시에 출발하나요?'],['坐车','去这里的车在哪里坐？','여기로 가는 버스는 어디서 타나요?'],['等位','两个人大概要等多久？','두 명인데 얼마나 기다려야 하나요?'],['点菜','可以少放点辣吗？','덜 맵게 해 주실 수 있나요?'],['试色','可以试一下这个颜色吗？','이 색상 테스트해 봐도 될까요?'],['退税','可以在店里直接退税吗？','여기서 바로 세금 환급을 받을 수 있나요?'],['提货','明天上午 11:35 的济州国际航班，现在买还来得及提货吗？','내일 오전 11시 35분 제주 출발 국제선인데 지금 구매하면 공항에서 인도받을 수 있나요?'],['值机','行李箱里有退税商品，请问要先去海关查验吗？','가방 안에 세금 환급 물품이 있어요. 먼저 세관 확인을 받아야 하나요?'],['求助','我需要中文翻译。','중국어 통역 부탁드립니다.']]
+ pop('给对方看 · 中韩对照','<div id="copyState" role="status"></div>'+words.map(([a,b,c],i)=>`<div class="phrase"><div class="line"><b>${a}</b><button class="link" onclick="copyKorean('talk${i}');this.textContent='已选韩文'">复制</button></div><p>${b}</p><p id="talk${i}" lang="ko">${c}</p></div>`).join(''))
+}
+
+const flightLinks={
+ refund:'https://chinese.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248765',
+ airport:'https://www.airport.co.kr/jeju/cms/frCon/index.do?MENU_ID=300',
+ shilla:'https://www.shilladfs.com/comm/kr/en/shoppingGuideStep3',
+ cutoff:'https://www.shilladfs.com/estore/kr/ko/p/5574484',
+ lotte:'https://kor.lottedfs.com/kr/product/productDetail?adltPrdYn=N&onOff=on&prdNo=20000801432'
+}
+function airportSteps(){
+ return `<div class="travelSteps">
+ <section><b>前一晚 · 把单据放一起</b><p>检查返程订单、护照和提货凭证。新罗网购先打印提货券。普通退税商品保持未使用，放在行李上层。</p></section>
+ <section><b>08:35 前 · 国际出发 3 层</b><p>值机先说明有退税物品，领登机牌，暂不交运需查验的行李。按现场指引到 3 层 5 号门附近海关确认，再交运行李。</p></section>
+ <section><b>安检、出境后 · 分清两件事</b><p>普通退税按单据到 16 号登机口附近办理退款。市内免税店订单另找提货柜台，免税品不用退税。</p></section>
+ <section><b>建议 09:35 开始提货</b><p>新罗在 20 号登机口对面，${phone('064-747-0163')}。乐天在 3 层出境审查后，${phone('064-747-0031')}。以当日提货单标注为准。</p></section>
+ <section><b>10:35 前 · 到登机口</b><p>11:35 计划起飞。先看登机牌和航显，柜台排队时间长时优先登机。</p></section></div>
+ <div class="smallLinks">${sourceLink(flightLinks.refund,'退税位置')}${sourceLink(flightLinks.airport,'机场服务')}${sourceLink(flightLinks.shilla,'新罗提货')}${sourceLink(flightLinks.lotte,'乐天提货')}</div>`
+}
+function airportCard(){
+ const arrival=report.days[3].t
+ pop('返程 · 退税和提货',`<p class="wave">预计 ${clock(arrival)} 到机场。${arrival>515?'建议至少提前 '+(arrival-515)+' 分钟出发，重新查看车次。':'距离起飞还有 '+(695-arrival)+' 分钟。'}时间为规划建议，柜台变动以现场为准。</p>${airportSteps()}<button class="outline full" onclick="driver('cju')">给司机看机场名称</button>`)
+}
+function ferryCard(date=idx){
+ pop('上牛岛前 · 先确认能回来',`<div class="wave alertSea"><b>城山港售票处　${phone('064-782-5671')}</b><p>先询问去程、回程、码头和是否提前收船。缺少停航公告也不能确认通航。</p><p class="ko" lang="ko">오늘 우도 왕복 운항하나요? 돌아오는 배는 어느 항구에서 몇 시에 출발하나요?</p><div class="smallLinks">${sourceLink(opsURL,'船司公告')}${sourceLink(shipURL,'船班与票价')}${sourceLink(seaWx,'海面预报')}</div></div>
+ ${marine(date)}
+ <div class="travelSteps"><section><b>城山港 · 最少留 35 分钟</b><p>两本护照、两份乘船表。成人双人往返参考 ₩22,000。冬季城山方向 08:00 起，离岛末班参考 17:00。半小时是全线间隔，两个码头不保证各自半小时一班。</p></section>
+ <section><b>上岛先拍返航板 · 认准港名</b><p>天津港 천진항 和下牛木洞港 하우목동항 都可能靠泊。确认上车点、方向、票种和回港班次。到港改变需按现场重排。</p></section>
+ <section><b>12 月 26 日 · 环岛车参考</b><p>${date===2?'27 日不能直接使用下列 922 双日班次，先问港口当天的环岛观光车。':''}26 日为双日。仅在天津港靠岸且现场确认 922 运营时使用。10:50 天津港发，11:05 黑沙滩；12:05 再上车，12:13 到下高水洞午餐；13:13 发，13:20 到下牛木洞港。若从此港返航，在这里候船。</p><p>若回天津港，确认能续乘后于 13:40 换车、13:45 到白沙、14:25 上车、14:30 回天津港。若下船就在下牛木洞港，先白沙再黑沙，按现场班表返港。27 日为单日，921 线路不同，不能直接套用。</p><p>村巴成人刷卡 ₩950/次。同线路重复上车按次留钱，游客票种现场确认，观光车通票另计。<br><a href="https://bus.jeju.go.kr/mobile/schedule/listScheduleNew?busType=2" target="_blank">单双日说明</a> · <a href="https://bus.jeju.go.kr/publicTrafficInformation/generalBusSchedule" target="_blank">票价表</a></p></section>
+ <section><b>14:30 前到确认过的回程港</b><p>目标 15:00 离岛。餐厅排队或错过一班车，先取消西滨白沙。若临时收船，立即按船务指引回港。</p></section></div>
+ <div class="smallLinks">${sourceLink('https://bus.jeju.go.kr/mobile/schedule/detailSchedule?scheduleId=2270','922 班表')}${sourceLink('https://bus.jeju.go.kr/mobile/schedule/detailSchedule?scheduleId=2302','211/212 去程')}${sourceLink('https://bus.jeju.go.kr/mobile/schedule/detailSchedule?scheduleId=2303','211/212 返程')}${sourceLink('https://bus.jeju.go.kr/mobile/schedule/detailSchedule?scheduleId=1975','111 去程')}${sourceLink('https://bus.jeju.go.kr/mobile/schedule/detailSchedule?scheduleId=1976','111 返程')}</div>
+ ${[1,2].includes(date)?'<button class="primary full" onclick="setDay('+date+');alternatives()">停航或误船，换一条路线</button>':''}`)
+}
+function proposed(i){
+ const d=state.plans[state.k].days[i],makeList=(start,s,endMode='auto')=>({start,items:buildList(s),endMode})
+ if(i===0){
+ let village=makeList(d.start,'hotel/20 event0/40 noodle/45 olive/30')
+ let late=makeList(d.start,'hotel/20 noodle/45 olive/45')
+ let lateNote='先吃面，再逛 Olive Young。末单与圣诞营业先确认。'
+ const left=calc(late,0,state)
+ if(left.rows[2].leave>1380){late.items.pop();lateNote='取消购物，先确认三无面馆还接单，吃完就回酒店。'}
+ if(left.rows[1].leave>1365){late=makeList(d.start,'hotel/20 market/15');lateNote='已接近餐厅收店时间，抵达前联系酒店确认晚入住和楼内便利店营业。'}
+ let plaza=makeList(d.start,'hotel/20 black/65 olive/30 event1/15')
+ const t=calc(plaza,0,state).rows[3].arr,slot=Math.max(1140,Math.ceil((t+5)/60)*60)
+ plaza.items[3].after=slot<=1320?clock(slot-5):''
+ return [['赶上圣诞村','20:30 末场导览可到问讯亭问名额。按自由看灯计算，参加导览要把停留延长至 20:50。若晚于 20:15 到场，改选就近路线。',village],['烤肉、美妆和灯光秀','从莲洞去悦广场，按能赶上的下个整点预留 5 分钟。若烤肉等位太久，换三无面馆。',plaza],['晚到就近安排',lateNote,late]]
+ }
+ const inside=makeList('08:45',rainy)
+ const old=makeList('09:10','noodle/45 shilla/95 sea/60 lotte/70 event3/40 dong/65 olive/45')
+ let options=[]
+ const firstPort=d.items.findIndex(x=>x.id==='port')
+ if(d.items.some(x=>onUdo(P[x.id]))){
+ let atPort=firstPort>=0?structuredClone(d.items.slice(0,firstPort+1)):buildList('market/15 port/0')
+ let east={start:d.start,items:[...atPort,...buildList('aqua/145 gas/60 olive/60 pork/70')],endMode:'auto'}
+ east.items[atPort.length+2].after='15:00'
+ let short=makeList('06:50','market/15 port/0 udo/10 jeol/30 ice/25 udon/50 port/0 olive/70 pork/70')
+ let saver=makeList('06:50','market/15 port/0/bus udo/10 jeol/25 ice/15 udon/50 port/0 olive/50/bus pork/70')
+ if(i===1){
+ const precise=makeList('06:50','market/15 port/0/coach udo/25 jeol/25/ring ice/20/walk udon/50/ring beach/32/ring port/0/ring olive/60/coach pork/65')
+ options.push(['只在 26 日通航时 · 212 接 922','打车至济州巴士总站，07:45 发车，09:05 抵港。只适用于天津港往返并确认 922 开行。班表接驳与普通村巴票价试算，现场要再确认。',precise])
+ }
+ options.unshift(['还没出发 · 市内避风','不去港口，改去博物馆、东门、免税店。若另一日海况好，可直接对调。',inside],['已到城山港 · 改去水族馆','保留到港前的安排，之后去水族馆、吃猪肉面。含两人门票预留，交通异常时先回城。',east],['通航但想早回 · 少一站','只在确认回程可靠后采用。省去白沙滩，黑沙滩拍照、吃饭后直接返港。',short],['通航且想省车费 · 搭 111','打车接驳机场，乘 111 路去城山港。含等车及换船时间。比直达更早收尾岛上游览。',saver])
+ }else options.push(['减少户外 · 购物和摄影展','保留免税购物，摄影展安排在东门市场之前。',old],['市内避风 · 博物馆和美妆','减少长途打车。室外短距离也要注意防滑。',inside])
+ return options
+}
+function alternatives(){
+ if(idx===3){airportCard();return}
+ const r=report.days[idx],p=proposed(idx),hasBoat=r.rows.some(x=>x.leg.ship)
+ const swaps=idx===1||idx===2
+ pop(idx===0?'按出机场时间选圣诞夜':'临时换线 · '+dates[idx],`<p>费用含双人交通和已列项目，按当前汇率估算。选择后替换这一天，原安排可撤销。</p>
+ ${idx===0?'<div class="line"><label for="exitTime">预计离开济州机场</label><input id="exitTime" type="time" value="'+day().start+'" onchange="if(this.value){change(()=>day().start=this.value);alternatives()}"></div><small>按韩国时间填写，更改会直接同步到当天计划。</small>':''}
+ ${hasBoat?'<p class="warn">如果船停了，请选前两条陆路方案。不要只根据风速决定上岛。</p>':''}
+ ${swaps?'<button class="outline full" onclick="swapDays()">交换 26 日与 27 日整天行程</button>':''}
+ ${p.map(([name,why,d],k)=>{
+ let a=calc(d,idx,state),diff=Math.round(a.total)-Math.round(r.total)
+ let ships=a.rows.filter(x=>x.leg.ship).map(x=>clock(x.leg.ship)+(x.leg.out?' 返航':' 上岛')).join(' · ')
+ let start=clock(a.rows[0].depart)
+ const conflict=a.alerts.some(m=>/闭店|晚于建议|可能已过|无法完成|完整覆盖|时间较紧|已无可衔接/.test(m))
+ return `<article class="pick scenario"><h3>${name}</h3><p>${why}</p><p class="priceLine">${start} 出发 · ${clock(a.t)} 到酒店 · 约 ${yuan(a.total)}　${diff<0?'省 '+yuan(-diff):diff>0?'多 '+yuan(diff):'同价'}</p>
+ ${ships?'<b>参考船班　'+ships+'</b>':''}
+ <p class="muted">${a.rows.filter(x=>!x.end).map(x=>clock(x.begin)+' '+x.p.name.split(' · ')[0]).join(' / ')}</p>
+ ${a.alerts.map(s=>'<p class="warn">'+s+'</p>').join('')}
+ <button class="outline full" onclick="useRoute(${k})">${conflict?'有冲突，仍要使用':'换成这条路线'}</button></article>`
+ }).join('')}`)
+}
+function useRoute(n){
+ let d=proposed(idx)[n][2]
+ change(()=>state.plans[state.k].days[idx]=d)
+ modal.close();if(location.hash!=='#go')location.hash='go'
+ mark(d.items.some(x=>x.id==='aqua')?d.items.findIndex(x=>x.id==='aqua'):0)
+ toast('已替换当天，可以撤销')
+}
+function priceTool(){
+ const pairs=['A','B'].map((s,i)=>`<div class="offer"><b>${s} · ${i?'第二家':'第一家'}</b><div class="fields"><label>实付金额<input aria-label="${s} 实付" inputmode="decimal" type="number" min="0.01" step="any" required id="sum${s}"></label><label>币种<select id="currency${s}"><option value="krw">韩元 ₩</option><option value="cny">人民币 ¥</option><option value="usd">美元 $</option></select></label><label>每件毫升数<input type="number" inputmode="decimal" min="0.01" step="any" required id="size${s}"></label><label>件数<input type="number" inputmode="numeric" min="1" step="1" value="1" required id="units${s}"></label></div></div>`).join('')
+ pop('美妆比价 · 折算每 10 mL',`<p>输入同款商品扣券、退税后的实付金额。只把确定会用的正装或同款赠品算进容量。</p><form id="comparePrice" oninput="priceChange()" onsubmit="event.preventDefault();quotePrice()">
+ ${pairs}<p>当前 ¥1 ≈ ₩${state.rate}　<button type="button" class="link" style="display:inline" onclick="settings()">调整汇率</button></p>
+ <label id="usdLine" hidden>1 美元折合人民币 <input id="usdRate" type="number" inputmode="decimal" min="0.01" step="any" placeholder="按支付渠道实际汇率"></label>
+ <button class="primary full">算算哪家更划算</button></form><div id="comparison" role="status"></div>
+ <details><summary>提货和退税提示</summary><p>新罗网店济州店商品，28 日 11:35 航班对应的参考截单为 27 日 19:00，建议 17:00 前下单。不同库存、线下柜台和乐天的截单要求单独核对。</p><p>普通商户先递护照问是否支持即退；市内免税店请核对机场提货信息。</p><div class="smallLinks">${sourceLink(flightLinks.cutoff,'新罗订购时间')}<button onclick="discover('deals')">查优惠</button><button onclick="airportCard()">机场提货</button></div></details>`)
+}
+function priceChange(){
+ const usd=['A','B'].some(s=>$('currency'+s).value==='usd')
+ $('usdLine').hidden=!usd;$('usdRate').required=usd;$('usdRate').disabled=!usd
+ $('comparison').innerHTML=''
+}
+function quotePrice(){
+ const quotes=['A','B'].map(s=>{
+ let amount=+$('sum'+s).value*({cny:1,krw:1/state.rate,usd:+$('usdRate').value})[$('currency'+s).value],qty=+$('size'+s).value*+$('units'+s).value
+ return {amount,qty,per:amount/qty*10}
+ })
+ let [a,b]=quotes,diff=a.per-b.per
+ $('comparison').innerHTML='<div class="wave"><b>'+(Math.abs(diff)<.005?'两家单价相同':(diff<0?'A':'B')+' 每 10 mL 便宜 ¥'+Math.abs(diff).toFixed(2))+'</b>'+quotes.map((q,i)=>'<p>'+('AB'[i])+'　共 '+q.qty+' mL · ¥'+q.amount.toFixed(2)+' · 每 10 mL ¥'+q.per.toFixed(2)+'</p>').join('')+'<small>仅用于比价，未改变旅行预算。</small></div>'
+}
+
+function sendPic(indices){
+ // Export a text-only itinerary directly in the browser, without photos or network calls.
+ const width=490,ratio=2,measure=document.createElement('canvas').getContext('2d')
+ const font=' "PingFang SC","Microsoft YaHei","Malgun Gothic",sans-serif'
+ const maxH=3860,plots=[]
+ let y=0,page=[]
+ function box(color,h){page.push({color,y,h})}
+ function words(text,size=16,color='#173f3e',weight=400,x=24,max=width-2*x){
+   measure.font=weight+' '+size+'px'+font
+   let line=''
+   const add=()=>{page.push({text:line,x,y,size,color,weight});y+=Math.round(size*1.46);line=''}
+   for(const c of text){if(measure.measureText(line+c).width>max)add();line+=c}
+   if(line)add()
+ }
+ function header(i,more){
+  box('#094b49',98);y+=15
+  words('JEJU   /   FOR TWO        2026.12.25 — 28',13,'#ffdc92',700);y+=5
+  words((i===null?'四天三晚 · 两人同行':dates[i]+'　两人同行')+(more?' · 续':''),26,'#fff9ec',700)
+  y=116
+ }
+ function finish(){
+  words('时间为计划值 · 各地当地时间 · 营业、天气和船班须当天确认',13,'#446962')
+  y+=18;plots.push({h:y,ops:page});page=[];y=0
+ }
+ header(indices.length===1?indices[0]:null,false)
+ words('济州航空城酒店   064-720-5000',19,'#104d48',700)
+ words('호텔에어시티제주 · 제주시 삼무로 56',17)
+ y+=14
+ for(let i of indices){
+  let d=report.days[i]
+  if(y>maxH-460){finish();header(i,true)}
+  box('#e2f0e8',46);y+=9;words(dates[i]+'　·　'+dayTitle(d,i),19,'#0a655b',700);y+=20
+  if(i===0){words(state.home+' 上海出发 · '+shText(0),16);words('15:10 浦东起飞  /  17:45 抵济州（韩国快一小时）',16,'#97511d',600);y+=8}
+  if(d.rows.some(r=>r.leg.ship)){words('带护照。先拨 064-782-5671 问清往返和码头。',16,'#97511d',600);y+=6}
+  if(i===3){words(state.plans[state.k].days[i].start+' 退房 · 建议 08:35 前到机场',16,'#97511d',600)}
+  for(const r of d.rows){
+   if(y>maxH-330){finish();header(i,true)}
+   if(r.leg.time)words(clock(r.depart)+' 出发 · '+r.leg.label+' · '+r.leg.time+' 分钟',14,'#56706a')
+   if(r.leg.ship)words(r.leg.detail,14,'#915321',500)
+   y+=2
+   words(clock(r.arr)+' 到　'+r.p.name,19,'#133f3c',700)
+   words(r.p.ko+(r.end?'':'　·　'+clock(r.begin)+'–'+clock(r.leave)),15,'#145d53')
+   y+=10;box('#c9ded6',1);y+=10
+  }
+  if(i===3){words('退税查验后托运 · 出境后提货 · 10:35 前到登机口',15);words('11:35 济州 → 12:10 浦东　'+shText(1),16,'#97511d',700);y+=10}
+  for(const m of d.alerts){if(y>maxH-180){finish();header(i,true)}words('提醒 · '+m,14,'#954711');y+=3}
+  y+=11
+ }
+ finish()
+ const photos=plots.map(({h,ops},k)=>{
+  const cv=document.createElement('canvas');cv.width=width*ratio;cv.height=h*ratio
+  const g=cv.getContext('2d');g.scale(ratio,ratio);g.fillStyle='#fffdf8';g.fillRect(0,0,width,h);g.textBaseline='top'
+  for(const o of ops){g.fillStyle=o.color;if(o.h)g.fillRect(0,o.y,width,o.h);else{g.font=o.weight+' '+o.size+'px'+font;g.fillText(o.text,o.x,o.y)}}
+  return '<a class="outline full" download="济州行程-'+(indices.length===1?idx+25:'四天')+'-'+(k+1)+'.jpg" id="picDownload'+k+'">下载图片'+(plots.length>1?' '+(k+1)+' / '+plots.length:'')+'</a><img class="routePic" alt="所选行程图片" src="'+cv.toDataURL('image/jpeg',.94)+'">'
+ }).join('')
+ pop('保存所选行程','<p>微信里长按图片保存或转发。图片只列所选路线与必要提醒，不含个人备注或金额。</p>'+photos)
+ document.querySelectorAll('.routePic').forEach((img,i)=>$('picDownload'+i).href=img.src)
+}
+function dayTitle(d,i){
+ return i===0?'抵达济州':i===3?'启程回家':d.rows.some(r=>r.leg.ship)?'牛岛往返':d.trail.some(p=>p.lng>126.83)?'东线':d.trail.some(p=>p.lng<126.36)?'西线':'市区与周边'
+}
+
+function delayed(){
+ const count=getProgress().n,d=report.days[idx],row=d.rows[count]
+ const example=clock(Math.min(1439,row.depart+20))
+ pop('按实际出发时间重算',`<form onsubmit="event.preventDefault();applyDelay()"><p>计划 ${clock(row.depart)} 离开${row.from.name}。改动后会重算后面的车、船和到达时间。</p><label>实际离开时间 · 韩国时间　<input id="delay" type="time" min="${clock(count?d.rows[count-1].begin:idx===0?1065:0)}" value="${example}" required></label><p id="impact" class="wave"></p><small>${count?'将调整上一站的停留时长。':'将调整这一天的出发时间。'}可以撤销。</small><button class="primary full">应用新时间</button></form>`)
+ $('delay').oninput=delayImpact;delayImpact()
+}
+function delayDraft(){
+ const n=getProgress().n,r=report.days[idx],d=structuredClone(day()),s=$('delay').value
+ if(n)d.items[n-1].stay=minutes(s)-r.rows[n-1].begin
+ else d.start=s
+ return d
+}
+function delayImpact(){
+ const el=$('delay')
+ if(!el.validity.valid){$('impact').textContent='请填写不早于上一站开始的有效时间。';return}
+ const d=calc(delayDraft(),idx,state),n=getProgress().n
+ $('impact').innerHTML='预计 '+clock(d.rows[n].arr)+' 到下一站，'+clock(d.t)+(idx===3?' 到机场':' 回到酒店')+'。'+d.rows.slice(n).filter(x=>x.leg.ship).map(x=>clock(x.leg.ship)+(x.leg.out?' 参考回船':' 参考去船')).join(' · ')+d.alerts.map(m=>'<br>'+esc(m)).join('')
+}
+function applyDelay(){
+ const d=delayDraft()
+ change(()=>state.plans[state.k].days[idx]=d)
+ modal.close()
+}
+
+idx=firstDay();if(idx<0){idx=0;try{const last=localStorage.getItem(key+'/lastDay');if(last&&/^[0-3]$/.test(last))idx=+last}catch(e){$('saved').textContent='无法自动保存'}}readRoute();quick();slide(0);view();render();save();$('simple').remove();refreshWx()
 function switchFilm(silent){
  playingId++;$('videoStatus').textContent=''
  const player=$('player');player.pause()
