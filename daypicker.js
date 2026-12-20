@@ -20,16 +20,16 @@ const dayPicker=(()=>{
 
  const dur=m=>Math.floor(m/60)+'小时'+(m%60?m%60+'分':'')
  const stopName=p=>p.id==='halla'?'汉拿医院站':p.id==='port'?'城山港':p.name.replace('牛岛 · ','')
+ const tooLate=r=>r.alerts.some(m=>/无法完成|回港，已晚|返程已晚|晚于建议|已无可衔接|超过参考闭店/.test(m))
  function options(){
   const wake=wakeByDate[date],start=clock(minutes(wake)+45)
-  const early=wake==='06:15',late=wake>='08:15',veryLate=wake==='09:30'
+  const early=wake==='06:15',late=wake>='08:15'
   const build=(id,title,photo,why,trade,items,tag,from=start)=>{
    const d={items:buildList(items),start:from,endMode:'auto'}
    const r=calc(d,date,state)
    const boats=r.rows.filter(x=>x.leg.ship)
-   const unsafe=r.alerts.some(m=>/无法完成|回港，已晚|返程已晚|晚于建议|已无可衔接|超过参考闭店/.test(m))
-   const first=r.rows.find(x=>!['交通','早餐'].includes(x.p.cat))
-   return {id,title,photo,why,trade,d,r,tag,boats,unsafe,first}
+   const unsafe=tooLate(r)
+   return {id,title,photo,why,trade,d,r,tag,boats,unsafe}
   }
   const udo=early?'port/0 udo/10 jeol/25 ice/20 udon/50 beach/25 port/0':late?'port/0 udo/10 jeol/30 ice/20 port/0 gas/45':'port/0 udo/10 jeol/25 ice/20 udon/50 port/0'
   return [
@@ -51,40 +51,76 @@ const dayPicker=(()=>{
     <div class="wake">${['06:15','07:30','08:15','09:30'].map(t=>`<button aria-pressed="${t===wake}" onclick="dayPicker.wake('${t}')">${t}</button>`).join('')}</div>
     <p class="dayNote">${wake==='06:15'?'早起能在牛岛多看一处白沙滩。':wake==='07:30'?'牛岛可玩黑沙滩、吃岛上午餐，不必赶首班船。':wake==='08:15'?'牛岛只留黑沙滩一带，想轻松一点可选西岸。':'晚起更适合西岸和购物。牛岛返程余量小，建议放弃。'} 时间均为韩国时间。</p>
     <div class="dayOptions">${ordered.map(i=>{
-     const x=opts[i],boat=x.boats[0],first=boat||x.first
+     const x=opts[i],a=fares.approach(x)
      const extra=i===0?(x.unsafe||wake==='09:30'?'不建议赶船':'先确认通航'):i===1?'有雪再去':i===3&&date===1?'想休息选这条':''
      return `<button class="dayOpt" onclick="dayPicker.open(${i})"><div><img loading="lazy" src="${pics[x.photo]}" alt=""></div>
        <div><strong>${x.title}</strong>${extra?`<em>${extra}</em>`:''}
        <p>${x.why.split('。')[0]}。</p>
-       <b>${clock(minutes(x.d.start)-45)} 起 · ${x.d.start} 走 · ${clock(first.arr)} ${boat?'上岛':'到'+(i===1?'高地':i===2?'城山':i===3?'涯月':'首站')}</b>
-       <small>${x.tag}　全程在途 ${dur(x.r.road)}　约 ${yuan(x.r.total)}</small></div></button>`
+       <b>${clock(minutes(x.d.start)-45)} 起 · ${x.d.start} 从酒店出发</b>
+       ${i===0?`<div class="toFirst">到牛岛码头 ${fares.duration(x.boats[0].arr-minutes(x.d.start))} · ${clock(x.boats[0].arr)} 下船</div>`:''}
+       <div class="toFirst">到${a.name}　${a.time} · ${a.fee}</div>
+       <small>${x.tag} · ${a.arr} 抵达${a.pause?'，含途中停留 '+a.pause+' 分钟':''}</small>
+       <div class="routeCost">双人全天 ${fares.rmb(x.r.total)}　含交通 ${fares.money(x.r.costs[0])}</div></div></button>`
     }).join('')}</div>
-    <small>点路线看取舍、交通和具体时间。金额为两人当日估算，不含额外购物。只有点“用这条路线”才会换掉当天安排。</small>`
+    <small>点路线看每段车费和消费明细。金额均为双人估算，酒店出发的单程费用已算进全天交通。只有点“用这条路线”才会换掉当天安排。</small>`
  }
- function open(i){
-  const x=options()[i],r=x.r,boat=x.boats[0],back=x.boats[1]
+ function quote(i,saver){
+  const x=options()[i]
+  if(saver){
+   const k=x.d.items.map(t=>t.id).lastIndexOf('port')+1
+   x.d.items[x.d.items[k].id==='olive'?k:0].mode='coach'
+   x.r=calc(x.d,date,state)
+   x.boats=x.r.rows.filter(y=>y.leg.ship)
+   x.unsafe=tooLate(x.r)
+  }
+  return x
+ }
+ function open(i,saver=false){
+  const compareTop=modal.open&&i===0?modal.querySelector('.tripCompare')?.getBoundingClientRect().top:null
+  const x=quote(i,saver),r=x.r,boat=x.boats[0],back=x.boats[1],a=fares.approach(x)
+  let switcher=''
+  if(i===0&&wakeByDate[date]!=='09:30'){
+   const standard=saver?quote(0,false):x,alternative=saver?x:quote(0,true)
+   const leg=alternative.r.rows.find(y=>y.item.mode==='coach')
+   const later=alternative.r.t-standard.r.t
+   const saving=(standard.r.costs[0]-alternative.r.costs[0])/state.rate
+   const caption=leg.from.id==='port'?'回程换公交':'去程换公交'
+   switcher=`<section class="tripCompare"><h3>往返城山港怎么走？</h3>
+    <div><button aria-pressed="${!saver}" onclick="dayPicker.open(0,false)">默认打车<b>交通 ${fares.money(standard.r.costs[0])}</b>${clock(standard.r.t)} 回酒店</button>
+    <button aria-pressed="${saver}" onclick="dayPicker.open(0,true)">${caption}<b>交通 ${fares.money(alternative.r.costs[0])}</b>${clock(alternative.r.t)} 回酒店</button></div>
+    <p>${caption}省 ${fares.rmb(saving)}，${later?'回酒店'+(later>0?'晚 ':'早 ')+fares.duration(Math.abs(later)):'预计回酒店时间相同'}。<br>${leg.leg.label}，含换乘共 ${leg.leg.time} 分钟。</p>
+    </section>`
+  }
   const extra=i===0?`<section class="decisionTip"><b>要不要为牛岛早起？</b>
    <p>城山出发冬季首班参考 08:00，回城山末班参考 17:00。按打车 90 分钟和提前 45 分钟到港估算，赶首班得 05:00 起床、05:45 出门。建议争取 10:00–10:30 上船，14:30 前回到岛上码头。</p>
    <p>这次估算 ${clock(boat.leg.ship)} 上船，${clock(boat.arr)} 下船，${clock(back.leg.ship)} 返航。船期按半小时估算，靠港、班次和停航以现场为准。</p>
-   <p>想省车费，约 07:05 从酒店打车去济州总站，参考 07:45 的 212 路，09:05 到港。回程也会多等车。</p>
+
    <button onclick="ferryCard(${date})" class="link">问船、班次和备用路线</button></section>`:i===1?`<section class="decisionTip">
     <b>先看有没有雪，再看车通不通</b><p>汉拿医院站首班参考 08:02。上山看 영실지소 方向，下山坐往 제주버스터미널 方向。先查 1100 道路监控，再确认双向公交。结冰、停驶或不能确认回程时改市区线。</p>
     <div class="smallLinks">${sourceLink(roadCam,'济州交通实况')}${sourceLink(snowNotice,'本季雪花巴士班表')}${sourceLink(P.snow.source,'湿地照片')}</div></section>`:''
   const blocked=x.unsafe||i===0&&wakeByDate[date]==='09:30'
   pop(dates[date]+' · '+x.title,`<figure class="scene"><img src="${pics[x.photo]}" alt=""><figcaption>${i===1?'1100 高地湿地冬季实拍 · 2016 年 12 月 24 日 · Aleksandr Tsarev':'景点实拍，非当天画面'}</figcaption></figure>
    <h3>${clock(minutes(x.d.start)-45)} 起床 · ${x.d.start} 出门 · ${clock(r.t)} 回酒店</h3>
-   <p>${x.why}</p><p><b>需要取舍</b>　${x.trade}</p>
-   <div class="decisionTip">在途与候车 ${dur(r.road)} · 交通约 ${yuan(r.costs[0]/state.rate)} · 双人全天约 ${yuan(r.total)}</div>
+   <p>${x.why}</p>
+   <section class="journeyLead"><div class="line"><b>酒店 → ${a.name}</b><strong>${a.time}</strong></div>
+   <p>双人去程 ${a.fee} · 已含在全天交通里</p>
+   ${a.legs.map(y=>`<div class="accessLine"><time>${clock(y.arr)}</time><span>到${fares.short(y.p)}<small>${fares.describe(y.leg)}</small></span><b>${fares.money(y.leg.fee)}</b></div>`).join('')}
+   ${a.pause?`<small>去程总耗时含途中停留 ${a.pause} 分钟。</small>`:''}</section>
+   ${fares.summary(r)}
+   ${switcher}
+   ${fares.receipt(r)}
+   <p><b>需要取舍</b>　${x.trade}</p>
    ${extra}
-   <div class="dayRoute">${r.rows.map(y=>`<div><time>${clock(y.depart)}</time><span>${y.leg.label} · ${y.leg.time} 分<br><b>${clock(y.arr)} 到${stopName(y.p)}</b>${y.end?'':y.begin>y.arr?' · 等到 '+clock(y.begin):y.item.stay?' · 停 '+y.item.stay+' 分':' · 换乘'}</span></div>`).join('')}</div>
+   <div class="dayRoute"><h3>全天行程 · 在途与候车 ${dur(r.road)}</h3>${r.rows.map(y=>`<div><time>${clock(y.depart)}</time><span>${y.leg.label} · ${y.leg.time} 分 · ${fares.money(y.leg.fee)}<br><b>${clock(y.arr)} 到${stopName(y.p)}</b>${y.end?'':y.begin>y.arr?' · 等到 '+clock(y.begin):y.item.stay?' · 停 '+y.item.stay+' 分':' · 换乘'}${y.charge?' · 消费 '+fares.money(y.charge):''}</span></div>`).join('')}</div>
    ${r.alerts.map(m=>`<p class="warn">${m}</p>`).join('')}
    <p>${blocked?'这个起床时间太赶，建议选早一点或换一条。':'采用后仅替换 '+dates[date]+'，可以撤销。'}</p>
-   <button class="primary full" onclick="dayPicker.use(${i})" ${blocked?'disabled':''}>用这条路线</button>
+   <button class="primary full" onclick="dayPicker.use(${i},${saver})" ${blocked?'disabled':''}>用这条路线</button>
    <button class="outline full" onclick="modal.close()">返回比较</button>`)
+  if(compareTop!=null)modal.scrollTop=modal.querySelector('.tripCompare').getBoundingClientRect().top-compareTop
  }
  function stops(){$('stationPlan').scrollIntoView()}
- function use(i){
-  const x=options()[i]
+ function use(i,saver=false){
+  const x=quote(i,saver)
   modal.close()
   change(()=>state.plans[state.k].days[date]=x.d)
   setDay(date);stops();toast('已选 '+x.title+'，可撤销')

@@ -59,3 +59,49 @@ body.mapOpen{overflow:hidden}
  .dayOpt img{object-position:50% 50%}
 }
 @media(max-width:380px){.dayOpt{grid-template-columns:72px 1fr}.dayOpt strong{font-size:15px}#dayBoard .dayOpt b{font-size:12px}}
+#dayBoard .dayOpt .toFirst{margin:4px 0;color:#0b5c52;font-weight:650;font-size:15px;line-height:1.5}
+#dayBoard .dayOpt .routeCost{padding-top:6px;margin-top:6px;border-top:1px solid #e3ebe7;font-size:14px;color:#294e48;font-weight:600}
+.hotelFare,.journeyLead,.priceRecap{padding:14px;border:1px solid #d8e7de;background:#eef6f1;color:#163f38;margin:12px 0 16px;border-radius:14px}
+.hotelFare{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.hotelFare strong,.journeyLead strong{color:#08665a}
+.hotelFare small{flex-basis:100%;line-height:1.55}
+#home .hotelFare small{font-size:14px}
+.journeyLead p{margin:4px 0 10px}
+.accessLine,.receiptRow{display:flex;gap:12px;align-items:start;border-top:1px solid #dce8e1;padding:10px 0;font-size:15px;line-height:1.55}
+.accessLine time{color:#11665d;font-weight:bold}
+.accessLine>span,.receiptRow>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.accessLine small,.receiptRow small{display:block;margin:2px 0;font-size:14px;color:#526c65}
+.accessLine>b,.receiptRow>:last-child{text-align:right;white-space:nowrap;flex:none}
+.priceRecap{background:#fffbf0;border-color:#eee3c3}
+.priceRecap strong{font-size:18px}
+.priceParts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.priceParts span{font-size:15px}
+.priceRecap p,#home .priceRecap p{font-size:15px;color:#894618;margin:5px 0}
+.receipt h3{font-size:17px}.receipt>.line{margin-bottom:8px}
+.receipt>small,.priceRecap small{color:#5d6c64;display:block;line-height:1.55;font-size:14px}
+.receipt>details,#home .receipt>details{margin:9px 0 0;background:transparent;padding:0;border-radius:0;border:0;border-top:1px solid #dce8e1;box-shadow:none}
+.receipt>details>summary{font-size:15px;padding:10px 0}
+.receipt>details p,.receipt>details a{font-size:14px}
+.receipt>details a{font-weight:600;text-decoration:underline;color:#12665d}
+.tripCompare{margin:18px 0;padding:14px 0;border-block:1px solid #dce8e1}
+.tripCompare>div{display:flex;gap:7px;margin:9px 0}
+.tripCompare button{flex:1;padding:10px 2px;border:1px solid #b9d3ca;color:#195952;border-radius:12px;font-size:14px}
+.tripCompare button[aria-pressed=true]{color:white;background:#0a655d}
+.tripCompare button b{display:block;font-size:16px;margin:3px 0}
+.tripCompare p{font-size:15px}
+.dayBudget{display:block;width:100%;text-align:left;margin:3px 0 10px;font-size:14px;color:#276961;line-height:1.65}
+.fareWarning{color:#964116}
+#home .draftBill{margin-top:5px}
+@media(max-width:700px){
+ #dayBoard .dayOpt .toFirst{font-size:14px}
+ #dayBoard .dayOpt .routeCost{font-size:13px}
+ .journeyLead,.priceRecap,.hotelFare{padding:11px}
+ .journeyLead .line{flex-wrap:wrap;gap:4px}
+ .accessLine,.receiptRow{gap:8px;font-size:14px}
+ .accessLine small,.receiptRow small,#home .receiptRow small,#home .hotelFare small{font-size:13px}
+ .receiptRow>:last-child b,.accessLine>b{font-size:15px}
+ .priceParts{gap:4px 12px}
+ .priceParts span,.dayBudget{font-size:14px}
+ .tripCosts{flex-wrap:wrap}
+ .tripCompare button b{font-size:15px}
+}

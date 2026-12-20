@@ -33,8 +33,9 @@ const homeUI=(()=>{
   const d=dayData(),boat=d.trail.some(onUdo)
   const tips=['17:45 落地。放好行李先吃饭，免税店留到白天。',boat?'26 日上午海域预报浪高 2.5–6 米。先问船，备好陆路。':'选同一侧海岸，把户外行程留在日落前。',boat?'27 日可能有雨雪，下午海域预报浪高 1.5–4.5 米。先问返航。':'先比免税价格，再补美妆。今天确认明早提货。','11:35 起飞。建议 08:35 前到机场，预留退税和提货时间。']
   $('homeTrip').innerHTML=`<div class="dayPrompt"><p>${idx===1||idx===2?"当前草案 · "+dayTitle(d,idx)+"。":""}${d.trail.some(p=>p.id==="snow")?"上山前看道路和返程车实况。":tips[idx]} ${boat?`<button onclick="ferryCard()">查船况 ›</button>`:''}</p><button onclick="${idx===3?'airportCard()':'homeUI.themes()'}">${['晚到怎么办','选当天路线','选当天路线','退税提货'][idx]} ›</button></div>
-  <div class="line tripCosts"><label>${['出机场','出酒店','出酒店','退房'][idx]} <input type="time" aria-label="首页出发时间" value="${day().start}" onchange="if(this.value)change(()=>day().start=this.value);else this.value=day().start"></label><button onclick="settings()">当天双人约 ${yuan(d.total)} ›</button>
+  <div class="line tripCosts"><label>${['出机场','出酒店','出酒店','退房'][idx]} <input type="time" aria-label="首页出发时间" value="${day().start}" onchange="if(this.value)change(()=>day().start=this.value);else this.value=day().start"></label><button onclick="fares.showDay(idx)">双人 ${fares.rmb(d.total)} · 明细</button>
   <button onclick="editInPlan()">调顺序 ›</button></div>
+  <button class="dayBudget" onclick="fares.showDay(idx)">${fares.categories(d)}</button>
   <div class="rail" aria-label="点一站比较替换">${d.rows.slice(0,-1).map((r,n)=>`<button aria-pressed="${n===focus&&!adding}" onclick="homeUI.chooseSlot(${n})"><span>${clock(r.begin)}${r.msgs.length?' · !':''}</span>${shortName(r.p)}</button>`).join('')}<button aria-pressed="${adding&&focus===day().items.length}" onclick="homeUI.chooseSlot(${day().items.length},true)">＋ 加一站</button></div>
   <div class="underRail"><small>点上方站点比较或替换</small>${d.alerts.length?`<button class="issue" onclick="homeUI.alerts()">${d.alerts.length} 条提醒 ›</button>`:''}<button onclick="undo()" ${historyStack.length?'':'disabled'}>撤销</button><a href="#go">按这天走 ›</a></div>`
   const rail=$('homeTrip').querySelector('.rail'),active=rail.querySelector('[aria-pressed=true]')
@@ -74,7 +75,7 @@ const homeUI=(()=>{
   <div class="line compareBar"><span>从 <b>${shortName(base.from)}</b> · ${clock(base.depart)} 出发</span>
   <select aria-label="排序" onchange="homeUI.order(this.value)">${['推荐','最近','省钱'].map((k,i)=>option(k,['推荐顺序','直线最近','全天省钱'][i],sort)).join('')}</select></div>
   <div class="explore"><div class="mapPane"><div class="mapTools"><button onclick="islandMap.fit()">看全部</button><button class="wideButton" onclick="islandMap.full()">放大地图</button></div><div id="realMap" aria-label="可缩放的地点地图"></div><button class="mapName" onclick="islandMap.close();$('recommend').scrollIntoView()"></button><small class="mapHint">方位示意 · 拖动查看</small></div><div id="shortlist"></div></div>
-  <div class="line mapFoot"><small>双人消费估算，交通另算</small><div><button aria-label="上一组" onclick="homeUI.flip(-1)" ${page?'':'disabled'}>‹</button> ${page+1} / ${count} <button aria-label="下一组" onclick="homeUI.flip(1)" ${page+1<count?'':'disabled'}>›</button></div></div>
+  <div class="line mapFoot"><small>交通与消费均按两人估算</small><div><button aria-label="上一组" onclick="homeUI.flip(-1)" ${page?'':'disabled'}>‹</button> ${page+1} / ${count} <button aria-label="下一组" onclick="homeUI.flip(1)" ${page+1<count?'':'disabled'}>›</button></div></div>
   <div id="recommend"></div>`
   select(selected)
  }
@@ -82,10 +83,10 @@ const homeUI=(()=>{
  function order(t){sort=t;filter(tab)}
  function flip(step){page+=step;selected=0;rank()}
  const legName=l=>l.ship?'含船':l.label.includes('922 路')?'922 路':l.label.includes('111 路')?'111 路':l.label.split(' · ')[0]
- const costText=x=>x.p.cat==='购物'&&!x.r.charge?'购物另计':x.r.charge?yuan(x.r.charge/state.rate):'¥0'
+ const costText=x=>x.p.cat==='购物'&&!x.r.charge?'购物另计':x.r.charge?fares.money(x.r.charge):'¥0'
  function select(n){
   selected=n;mode=items[n].same?'keep':'auto'
-  $('shortlist').innerHTML=items.map((x,i)=>`<button aria-pressed="${i===n}" onclick="homeUI.select(${i})"><span>${i+1}</span><div><b>${shortName(x.p)} ${x.same?'<em>已选</em>':x.issues.length?'<em class="issue">留意</em>':''}</b><small class="tinyWhy">${esc(reasons[x.p.id].hook)}</small><small>${legName(x.r.leg)} ${x.r.leg.time}分 · ${costText(x)}</small></div></button>`).join('')
+  $('shortlist').innerHTML=items.map((x,i)=>`<button aria-pressed="${i===n}" onclick="homeUI.select(${i})"><span>${i+1}</span><div><b>${shortName(x.p)} ${x.same?'<em>已选</em>':x.issues.length?'<em class="issue">留意</em>':''}</b><small class="tinyWhy">${esc(reasons[x.p.id].hook)}</small><small>${legName(x.r.leg)} ${x.r.leg.time}分 · 交通 ${fares.money(x.r.leg.fee)}</small><small>${x.p.cat==='购物'&&!x.r.charge?'购物另计':'本站消费 '+costText(x)}</small></div></button>`).join('')
   islandMap.show([items[0].r.from,...items.map(x=>x.p)],n);details()
  }
  function story(p){
@@ -105,13 +106,14 @@ const homeUI=(()=>{
   const legs=transportChoices(r.from,p)
   $('recommend').innerHTML=`<article class="recCard">
    <h3>${p.name}</h3>
+   ${fares.hotelLine(p,r,idx,result)}
    ${story(p)}
-   <div class="recModes"><span>直线 ${distance<1?Math.round(distance*1000)+' 米':distance.toFixed(1)+' 公里'}</span>
+   <div class="recModes"><span>从${shortName(r.from)} · 直线 ${distance<1?Math.round(distance*1000)+' 米':distance.toFixed(1)+' 公里'}</span>
     <select aria-label="预览到这站的交通" onchange="homeUI.transport(this.value)">${(same?['keep',...legs]:legs).map(v=>option(v,v==='keep'?'当前交通':modes[v],mode)).join('')}</select>
-    <span>${r.leg.label} ${r.leg.time} 分钟 · 车船 ${yuan(r.leg.fee/state.rate)}</span></div>
+    <span>${r.leg.label} ${r.leg.time} 分钟 · 本段交通 ${fares.money(r.leg.fee)}</span></div>
    <details class="compareLegs"><summary>比较到这站的交通费用</summary>${legs.slice(1).map(v=>{
     const alt=preview(p,v)
-    return `<button onclick="homeUI.transport('${v}')"><b>${modes[v]}</b><span>${alt.r.leg.time} 分钟 · 两人 ${yuan(alt.r.leg.fee/state.rate)}</span><span>${alt.issues.length?'有提醒':'试选'} ›</span></button>`
+    return `<button onclick="homeUI.transport('${v}')"><b>${modes[v]}</b><span>${alt.r.leg.time} 分钟 · 两人 ${fares.money(alt.r.leg.fee)}</span><span>${alt.issues.length?'有提醒':'试选'} ›</span></button>`
    }).join('')}</details>
    <div class="recNums"><div>预计到达<b>${clock(r.arr)}</b></div><div>停留<b>${r.item.stay} 分钟</b></div><div>双人消费<b>${cost}</b></div><div>${idx===3?'到机场':'回酒店'}<b>${clock(result.t)}</b></div></div>
    <p>${r.begin>r.arr?'等到 '+clock(r.begin)+' 开始。':''}${clock(r.leave)} 离开，${next.leg.time} 分钟后到${shortName(next.p)}。</p>
@@ -125,7 +127,8 @@ const homeUI=(()=>{
     <div class="smallLinks">${link(p.source,'查看地点资料')}<button onclick="driver('${p.id}')">给司机看</button><button onclick="settings()">改汇率</button></div>
     <small>推荐顺序考虑用餐时段、前后站路程和冲突。请核对分店和发帖日期。地图点位近似，连线只表示方向。</small>
    </details>
-   <div class="recFooter"><div><b>当天约 ${yuan(result.total)}</b><small>${delta?(delta>0?'多花 ':'减少 ')+yuan(Math.abs(delta)):'费用不变'} · ${shift?(shift>0?'晚 ':'早 ')+Math.abs(shift)+' 分钟':'结束时间不变'}</small></div>
+   <details class="draftBill"><summary>预览当天花费 · 交通 ${fares.money(result.costs[0])}</summary>${fares.summary(result)}${fares.receipt(result)}</details>
+   <div class="recFooter"><div><b>当天约 ${fares.rmb(result.total)}</b><small>${delta?(delta>0?'多花 ':'减少 ')+yuan(Math.abs(delta)):'费用不变'} · ${shift?(shift>0?'晚 ':'早 ')+Math.abs(shift)+' 分钟':'结束时间不变'}</small></div>
    ${current?`<button class="primary" onclick="homeUI.nextStop()">${focus+1<day().items.length?'保留，选下一站':'查看行程单'}</button>`:`<button class="primary" onclick="homeUI.apply()">${issues.length?'查看提醒再选':adding?'加入行程':same?'改变交通':'换成这站'}</button>`}</div>
    </article>`
  }

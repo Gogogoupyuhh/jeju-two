@@ -47,7 +47,7 @@ body{font-size:16px}.brand small{font-size:12px}.preset small,.link,.fields labe
 @media(max-width:850px){nav{justify-content:space-around;gap:4px}#go .goWrap{padding-top:16px}.onRoute{grid-template-columns:1fr;gap:15px}.goTop h1{font-size:27px}.tripHead h2{font-size:20px}.goList{margin-bottom:12px}.goTop .kicker{font-size:12px}.tripHead{flex-wrap:wrap;padding:16px;gap:10px}.tripHead button{font-size:13px;padding:3px 9px}.travelDays{margin:10px 0}.travelDays button{padding:7px 1px;font-size:14px}.tripHead p{font-size:14px}.goBrief{padding:11px 14px;margin:10px 0 12px}.goBrief p{font-size:14px}.nowCard{padding:15px}.goTools{gap:7px}.goTools button{font-size:14px;padding:6px 10px}.goWrap{width:92%}.urgent{display:block;padding:10px 13px;margin-bottom:10px}.urgent button{margin-top:4px}.dayTools button,.dayTools a{font-size:13px;padding:6px 9px}.driverKo b{font-size:26px}.driverKo{padding:20px 15px}.way .line .placeTitle{font-size:15px}.hero{height:215px}.hero .facts{gap:7px}}
 @media(max-width:360px){nav a{font-size:13px}.goWrap{width:94%}.goTop h1{font-size:24px}.tripBtns>*{font-size:14px}.goTop .outline{font-size:13px}.dayTools{gap:5px}.travelDays button{font-size:13px}.way .line{flex-wrap:wrap}.hero .facts{font-size:11px}}
 @media print{#go{display:none!important}.routePic{display:none}}
-</style><link rel="stylesheet" href="./home.css?v=swipe1"><link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./discover.css?v=trip3"></head>
+</style><link rel="stylesheet" href="./home.css?v=swipe1"><link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./discover.css?v=cost1"></head>
 <body><div id="simple" style="padding:12px;text-align:center;background:#fff2ce">若页面未加载，<a href="./read.html" style="text-decoration:underline">打开免脚本阅读版</a> · <a href="./guide.pdf">手机 PDF</a></div>
 <header><div class="wrap bar"><a class="brand" href="#home"><svg width="45" height="42" viewBox="0 0 56 50" aria-hidden="true"><circle cx="31" cy="23" r="16" fill="#ffa335"/><path d="M30 9Q30 0 44 2Q41 11 30 9M29 9Q26 2 20 3Q20 9 29 9" fill="#237f65"/><path d="M2 32Q15 29 23 17Q25 14 29 20L38 30Q42 34 54 35Q40 45 21 40Z" fill="#007e76" stroke="#fff" stroke-width="2"/><path d="M4 40Q13 36 26 42T51 40" fill="none" stroke="#18a59c" stroke-width="3" stroke-linecap="round"/></svg><div>屿见济州<small>JEJU FOR TWO</small></div></a>
 <nav id="nav"><a href="#home">首页</a><a href="#plan">排日程</a><a href="#go">在路上</a><a href="#guide">手册</a><a href="#film">短片</a></nav>
@@ -204,9 +204,10 @@ body{font-size:16px}.brand small{font-size:12px}.preset small,.link,.fields labe
 <script src="./personal.js?v=swipe1"></script>
 <script src="./vendor/leaflet.js"></script>
 <script src="./stories.js?v=trip3"></script>
-<script src="./daypicker.js?v=trip3"></script>
+<script src="./fares.js?v=cost1"></script>
+<script src="./daypicker.js?v=cost1"></script>
 <script src="./islandmap.js?v=trip3"></script>
-<script src="./home.js?v=trip3"></script>
+<script src="./home.js?v=cost1"></script>
 <script>// Costs are planning estimates in KRW per person. Empty hours mean no fixed or verified window.
 window.PLACES = [
   {"id":"hotel","name":"济州航空城酒店","ko":"호텔에어시티제주","cat":"住宿","lat":33.489588,"lng":126.492595,"area":"莲洞","mins":25,"cost":0,"open":"","close":"","why":"住在三无路，步行就能逛莲洞商圈。","tip":"给司机看 제주시 삼무로 56。寄存行李时先问好取件时间。","source":"https://www.hotelaircityjeju.com/","status":"房费另计。参考入住 15:00、退房 11:00，以订单为准。"},
@@ -290,7 +291,9 @@ function coachLeg(a,b,t){
  if(!run)return null
  const [num,start,finish]=run,station='济州巴士总站'
  let label=(back?'城山港':'打车 '+cab+' 分 → '+station)+' '+num+' 路 '+clock(start)+'–'+clock(finish)+(back?' → '+station+'转出租车':' → 城山港')
- return {time:finish-t+(back?cab:0),fee:2300+(cab===20?9500:12000),label,detail:'总站搜 제주버스터미널。去程预留换乘 10 分、返程 15 分，普通车按双人刷卡 ₩2,300 计，接驳车费预估。',msgs:[]}
+ const connection={label:'出租车接驳',fee:cab===20?9500:12000}
+ const bus={label:num+' 路 · 两人',fee:2300}
+ return {time:finish-t+(back?cab:0),fee:bus.fee+connection.fee,parts:back?[bus,connection]:[connection,bus],label,detail:'总站搜 제주버스터미널。去程预留换乘 10 分、返程 15 分，普通车按双人刷卡 ₩2,300 计，接驳车费预估。',msgs:[]}
 }
 function islandLeg(a,b,t){
  const start=stops922[a.id],end=stops922[b.id],back=end<start
@@ -347,7 +350,7 @@ function land(a,b,m,t,ctx){
  let pick=m==='auto'?(island?(km<1.1?'walk':'isle'):((km<1.25&&!airport)?'walk':'taxi')):m
  if(island&&pick==='bus')pick='isle'
  if(island&&pick==='taxi'){pick='isle';msgs.push('岛内不预设可叫出租车，已按巴士计。')}
- let time,fee,label=modes[pick]
+ let time,fee,parts,label=modes[pick]
  if(pick==='isle'){time=ceil(24+km*4);fee=ctx.pass?0:16000;label+=ctx.pass?' · 已计票':' · 预留日票';ctx.pass=true}
  if(pick==='taxi'){
  time=ceil(7+Math.min(km,5)*2.5+Math.max(0,km-5)*1.4)
@@ -368,7 +371,10 @@ function land(a,b,m,t,ctx){
    time=minutes(run[1])-t+(back?shuttle.time:0)
    let cab=shuttle.time?'打车 '+shuttle.time+' 分钟 · ':''
    label=(back?'城山港':cab+'济州机场')+' 111 路 '+run[0]+' → '+run[1]+(back?' 济州机场'+(shuttle.time?' · 打车 '+shuttle.time+' 分钟':''):' 城山港')
-   fee=6000+shuttle.fee
+   const bus={label:'111 路 · 两人',fee:6000}
+   const cabFare={label:'机场出租车接驳',fee:shuttle.fee}
+   parts=back?[bus,cabFare]:[cabFare,bus]
+   fee=bus.fee+shuttle.fee
   }else msgs.push('已无衔接的 111 路班次，请改打车，当前仅保留时间估算。')
  }
 }
@@ -376,7 +382,7 @@ if([a.id,b.id].includes('cju')&&dist(a.id==='cju'?b:a,P.hotel)<.03){
  if(pick==='bus'){time=40;fee=2300;label='365 路 · 은남동'}
  if(pick==='taxi'){time=20;fee=8500}
  }
- return {time,fee,label,msgs}
+ return {time,fee,label,msgs,parts,kind:pick,km}
 }
 function trip(a,b,mode,t,ctx){
  if(onUdo(a)===onUdo(b))return land(a,b,mode,t,ctx)
@@ -388,7 +394,9 @@ function trip(a,b,mode,t,ctx){
  else if(out&&ship>930)msgs.push('返程已晚于建议的 15:30，提前回港，勿押末班。')
  else if(!out&&ship>780)msgs.push('上岛较晚，可能没有足够时间赶返程船。')
  const label=[l.time?l.label+' '+l.time+'分':'',out?'牛岛 → 城山港':'城山港 → 牛岛',r.time?r.label+' '+r.time+'分':''].filter(Boolean).join(' / ')
- return {time:ship+15+r.time-t,fee:l.fee+r.fee+(out?10000:12000),label,msgs,ship,out,via:[h,j],detail:clock(t+l.time)+' 到港 · '+clock(ship)+' 参考开船 · '+clock(ship+15)+' 下船，已含候船。按天津港估，核对当班码头。'}
+ const ferry={label:out?'返程船票 · 两人':'去程船票 · 两人',fee:out?10000:12000}
+ const parts=[...(l.parts||[l]),ferry,...(r.parts||[r])].filter(x=>x.fee)
+ return {time:ship+15+r.time-t,fee:l.fee+r.fee+ferry.fee,parts,label,msgs,ship,out,landTime:l.time+r.time,via:[h,j],detail:clock(t+l.time)+' 到港 · '+clock(ship)+' 参考开船 · '+clock(ship+15)+' 下船，已含候船。按天津港估，核对当班码头。'}
 }
 function calc(day,i,state,k=state.k){
  let t=minutes(day.start),prev=P[i===0?'cju':'hotel'],rows=[],costs=[0,0,0,0],ctx={pass:false,date:i},road=0,alerts=[],trail=[prev]
@@ -509,7 +517,7 @@ function linkLeg(row,n){
  if(leg.label==='同一地点')return '<div class="connector">'+clock(depart)+' · 同一地点</div>'
  let opts=transportChoices(from,p);if(!opts.includes(item.mode))opts.push(item.mode)
  let shipOnly=leg.ship&&[p.id,from.id].every(x=>['udo','port'].includes(x))
- return `<div class="connector"><div class="mode"><select ${shipOnly?'hidden':''} aria-label="前往${p.name}的交通" onchange="${end?'change(()=>day().endMode=this.value)':'edit('+n+',\'mode\',this.value)'}">${opts.map(x=>option(x,inside&&x==='bus'?'观光巴士':modes[x],inside&&item.mode==='taxi'?'bus':item.mode)).join('')}</select><span>${clock(depart)} 出发 · ${leg.label} · ${leg.time} 分 · ${won(leg.fee)}</span>${shipOnly?'':'<button class="link" onclick="compareModes('+n+')">交通对比</button>'}</div>${leg.detail?'<p>'+leg.detail+'</p>':''}</div>`
+ return `<div class="connector"><div class="mode"><select ${shipOnly?'hidden':''} aria-label="前往${p.name}的交通" onchange="${end?'change(()=>day().endMode=this.value)':'edit('+n+',\'mode\',this.value)'}">${opts.map(x=>option(x,inside&&x==='bus'?'观光巴士':modes[x],inside&&item.mode==='taxi'?'bus':item.mode)).join('')}</select><span>${clock(depart)} 出发 · ${leg.label} · ${leg.time} 分 · ${fares.money(leg.fee)}（${won(leg.fee)}）</span>${shipOnly?'':'<button class="link" onclick="compareModes('+n+')">交通对比</button>'}</div>${leg.detail?'<p>'+leg.detail+'</p>':''}</div>`
 }
 function compareModes(n){
  const {from,p,end,leg}=report.days[idx].rows[n],island=(onUdo(from)||from.id==='port')&&(onUdo(p)||p.id==='port')
@@ -537,7 +545,7 @@ function stop(row,n){
  if(end)return `<div class="end"><b>${clock(arr)} &nbsp; ${idx===3?'抵达济州机场 · 国际出发厅':'回到济州航空城酒店'}</b>${idx===3?'<p>值机 → 退税查验与托运 → 安检出境 → 免税提货 → 登机</p>':''}</div>`
  let sorted=ranking(n)
  return `<article class="stop" id="stop${n}"><div class="itemtop"><span class="stopTime">${clock(begin)}</span><span class="tag">${p.cat}</span><select aria-label="第${n+1}站地点" onchange="replace(${n},this.value)">${cats.map(c=>'<optgroup label="'+c+' · 按前后衔接排序">'+sorted.filter(x=>x.cat===c).map((x,k)=>option(x.id,(k+1)+'. '+x.name,p.id)).join('')+'</optgroup>').join('')}</select><div class="tools">${tool('up','上移',`move(${n},-1)`,!n)}${tool('down','下移',`move(${n},1)`,n===day().items.length-1)}${tool('plus','在此后插入',`choose(${n+1})`)}${tool('trash','删除',`del(${n})`)}</div></div>
- <p><b>${esc(reasons[p.id].hook)}</b>　${esc(reasons[p.id].why)}</p><small>${p.area} · ${clock(arr)} 到达${begin>arr?' · 等待 '+(begin-arr)+' 分':''} · ${clock(leave)} 离开 · ${p.open?p.open+'–'+p.close+' 参考':'时段详见说明'}</small>
+ <p><b>${esc(reasons[p.id].hook)}</b>　${esc(reasons[p.id].why)}</p>${p.cat==='景点'?fares.hotelLine(p,row,idx,report.days[idx]):''}<small>${p.area} · ${clock(arr)} 到达${begin>arr?' · 等待 '+(begin-arr)+' 分':''} · ${clock(leave)} 离开 · ${p.open?p.open+'–'+p.close+' 参考':'时段详见说明'}</small>
  ${item.note?'<p>'+esc(item.note)+'</p>':''}${msgs.map(m=>'<div class="warn">'+m+'</div>').join('')}
  <div class="line stopBottom"><div class="editable"><label>停留 <input aria-label="停留分钟" type="number" min="0" max="1440" required value="${item.stay}" onchange="if(this.reportValidity())edit(${n},'stay',+this.value);else render()"> 分</label><span>双人 ${won(charge)}</span></div><div class="tools"><button class="link" onclick="choose(${n},true)">换一处</button><button class="link" onclick="detailsFor('${p.id}',${n})">详情与编辑</button></div></div></article>`
 }
@@ -573,7 +581,7 @@ function renderAside(){
  $('routeMap').innerHTML=`<div class="line"><h3>${ic('map')}${mapAll?'全程路线图':'Day '+(idx+1)+' 路线图'}</h3><button class="link" onclick="mapAll=!mapAll;renderAside()">${mapAll?'查看当天':'查看全程'}</button></div>`+routeGraphic()
  let colors=['#198879','#f0ad59','#77afc8','#c08777','#b7c890'],pos=0
  const stops=report.parts.map(({v},j)=>{let last=pos;pos+=100*v/report.total;return colors[j]+' '+last+'% '+pos+'%'}).join(',')
- $('cash').innerHTML=`<div class="line"><h3>${ic('money')}双人预算</h3><button class="link" onclick="settings()">调整费用</button></div><div class="chart"><div class="ring" style="background:conic-gradient(${stops})"><span>${yuan(report.total)}<small>四天合计</small></span></div><div class="fill">${report.parts.map(({name,v},i)=>'<div class="costline"><span><i style="background:'+colors[i]+'"></i>'+name+'</span><b>'+yuan(v)+'</b></div>').join('')}</div></div><small>¥1 ≈ ₩${state.rate} · 含上海接送及已列项目。未填机酒和额外购物不计入。</small><button class="primary full" onclick="sheet()">${ic('doc')}生成专属行程单</button>`
+ $('cash').innerHTML=`<div class="line"><h3>${ic('money')}双人预算</h3><button class="link" onclick="settings()">调整费用</button></div><div class="chart"><div class="ring" style="background:conic-gradient(${stops})"><span>${yuan(report.total)}<small>四天合计</small></span></div><div class="fill">${report.parts.map(({name,v},i)=>'<div class="costline"><span><i style="background:'+colors[i]+'"></i>'+name+'</span><b>'+yuan(v)+'</b></div>').join('')}</div></div><small>¥1 ≈ ₩${state.rate} · 含上海接送及已列项目。未填机酒和额外购物不计入。</small><button class="outline full" onclick="fares.showDay(idx)">看当天每一笔费用</button><button class="primary full" onclick="sheet()">${ic('doc')}生成专属行程单</button>`
  let alerts=report.days.flatMap((d,i)=>d.alerts.map(m=>`<button class="warn" style="text-align:left;width:100%" onclick="setDay(${i});$('editor').scrollIntoView()">Day ${i+1}　${m}</button>`))
  $('caution').innerHTML='<div class="panel"><h3>行程提醒 · '+alerts.length+'</h3>'+alerts.join('')+'<p>交通为估算，未计实时路况。机场 365 路、城山港 111 路见手册。临时休业、天气与船班需当天复核。</p><a class="link" href="#guide">查看交通与行前指南</a></div>'
 }
@@ -646,13 +654,13 @@ function sheetContent(){
  <p>${report.parts.map(p=>p.name+' '+yuan(p.v)).join('　')}</p><small>各地当地时间。¥1 ≈ ₩${state.rate}，已选各站与双人交通计入，未填机酒及额外购物不计。时间及费用为估算，请复核开门与发车时间。</small>
  ${report.days.map((d,i)=>{
  let sh=d.sh
- return `<h3>DAY ${i+1}　${dates[i]}　约 ${yuan(d.total)}</h3>
+ return `<h3>DAY ${i+1}　${dates[i]}　约 ${fares.rmb(d.total)}</h3><p>${fares.categories(d)}</p>
  ${i===0?'<p>'+state.home+' 上海出发 → '+shText(0)+' '+yuan(sh[2])+' → '+clock(minutes(state.home)+sh[1])+' 浦东机场 · 值机托运、边检及安检</p><b>上海 PVG 15:10 → 济州 CJU 17:45</b><p>韩国时间快一小时，入境、取行李、海关。</p>':''}
  ${d.alerts.map(x=>'<p class="warn">'+x+'</p>').join('')}
  ${d.rows.some(row=>row.leg.ship)?'<p><b>出门先核通航 · 064-782-5671</b>　携两本护照，现场填表买票，确认返程码头和班次。按当日调度提前返港。</p>':''}
- ${d.rows.map(({p,item,depart,begin,arr,leave,leg,charge,end,from})=>`<section class="entry"><small>${clock(depart)} 从${from.name}出发　${leg.label} · ${leg.time} 分钟 · ${won(leg.fee)} ${leg.detail||''}</small>
+ ${d.rows.map(({p,item,depart,begin,arr,leave,leg,charge,end,from})=>`<section class="entry"><small>${clock(depart)} 从${from.name}出发　${leg.label} · ${leg.time} 分钟 · ${fares.money(leg.fee)}（${won(leg.fee)}） ${leg.detail||''}</small>
  <div><b>${clock(arr)} 到达　<a href="${mapLink(p)}" target="_blank">${p.name}</a></b>　${p.ko}</div>
- ${end?'':`<div>${clock(begin)}–${clock(leave)} · ${item.stay} 分钟 · 双人 ${won(charge)}　${p.tip}</div>${item.note?'<b>'+esc(item.note)+'</b>':''}`}</section>`).join('')}
+ ${end?'':`<div>${clock(begin)}–${clock(leave)} · ${item.stay} 分钟 · 双人 ${fares.money(charge)}（${won(charge)}）　${p.tip}</div>${item.note?'<b>'+esc(item.note)+'</b>':''}`}</section>`).join('')}
  ${i===3?'<p>值机 → 退税与托运 → 安检出境 → 提货登机</p><b>济州 CJU 11:35 → 上海 PVG 12:10</b><p>入境、取行李、海关 → 约 13:15 '+shText(1)+' '+yuan(sh[2])+' → '+clock(795+sh[1])+' 回到住处</p>':''}`
  }).join('')}</article>`
 }
