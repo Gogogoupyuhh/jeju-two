@@ -47,7 +47,7 @@ body{font-size:16px}.brand small{font-size:12px}.preset small,.link,.fields labe
 @media(max-width:850px){nav{justify-content:space-around;gap:4px}#go .goWrap{padding-top:16px}.onRoute{grid-template-columns:1fr;gap:15px}.goTop h1{font-size:27px}.tripHead h2{font-size:20px}.goList{margin-bottom:12px}.goTop .kicker{font-size:12px}.tripHead{flex-wrap:wrap;padding:16px;gap:10px}.tripHead button{font-size:13px;padding:3px 9px}.travelDays{margin:10px 0}.travelDays button{padding:7px 1px;font-size:14px}.tripHead p{font-size:14px}.goBrief{padding:11px 14px;margin:10px 0 12px}.goBrief p{font-size:14px}.nowCard{padding:15px}.goTools{gap:7px}.goTools button{font-size:14px;padding:6px 10px}.goWrap{width:92%}.urgent{display:block;padding:10px 13px;margin-bottom:10px}.urgent button{margin-top:4px}.dayTools button,.dayTools a{font-size:13px;padding:6px 9px}.driverKo b{font-size:26px}.driverKo{padding:20px 15px}.way .line .placeTitle{font-size:15px}.hero{height:215px}.hero .facts{gap:7px}}
 @media(max-width:360px){nav a{font-size:13px}.goWrap{width:94%}.goTop h1{font-size:24px}.tripBtns>*{font-size:14px}.goTop .outline{font-size:13px}.dayTools{gap:5px}.travelDays button{font-size:13px}.way .line{flex-wrap:wrap}.hero .facts{font-size:11px}}
 @media print{#go{display:none!important}.routePic{display:none}}
-</style><link rel="stylesheet" href="./home.css?v=list1"></head>
+</style><link rel="stylesheet" href="./home.css?v=pair2"></head>
 <body><div id="simple" style="padding:12px;text-align:center;background:#fff2ce">若页面未加载，<a href="./read.html" style="text-decoration:underline">打开免脚本阅读版</a> · <a href="./guide.pdf">手机 PDF</a></div>
 <header><div class="wrap bar"><a class="brand" href="#home"><svg width="45" height="42" viewBox="0 0 56 50" aria-hidden="true"><circle cx="31" cy="23" r="16" fill="#ffa335"/><path d="M30 9Q30 0 44 2Q41 11 30 9M29 9Q26 2 20 3Q20 9 29 9" fill="#237f65"/><path d="M2 32Q15 29 23 17Q25 14 29 20L38 30Q42 34 54 35Q40 45 21 40Z" fill="#007e76" stroke="#fff" stroke-width="2"/><path d="M4 40Q13 36 26 42T51 40" fill="none" stroke="#18a59c" stroke-width="3" stroke-linecap="round"/></svg><div>屿见济州<small>JEJU FOR TWO</small></div></a>
 <nav id="nav"><a href="#home">首页</a><a href="#plan">排日程</a><a href="#go">在路上</a><a href="#guide">手册</a><a href="#film">短片</a></nav>
@@ -64,10 +64,11 @@ body{font-size:16px}.brand small{font-size:12px}.preset small,.link,.fields labe
    <div id="prepHead">
     <div class="line"><h2>出发清单</h2><b id="prepCount" aria-live="polite"></b></div>
     <progress id="prepProgress" aria-label="出发准备进度"></progress>
-    <div class="line"><small id="prepLeft"></small><button class="link" id="onlyUrgent" aria-pressed="false" aria-controls="prepList" onclick="homeUI.tasks()">先看重点</button></div>
+    <div class="line"><small id="prepLeft"></small><button class="link" id="onlyUrgent" aria-pressed="false" aria-controls="prepList" onclick="personal.toggle()">先看重点</button></div>
    </div>
-   <ul id="prepList" aria-label="出发事项"></ul>
-   <div class="listEnd"><button onclick="$('prepHead').scrollIntoView()">回到清单顶部</button><button onclick="$('decide').scrollIntoView()">去定行程</button></div>
+   <div class="prepTools"><button onclick="personal.edit()">＋ 新增</button><button id="manageTasks" onclick="personal.manage()">编辑清单</button><button onclick="personal.backup()">备份</button></div>
+   <div id="prepList" aria-label="出发事项"></div><p id="prepEmpty" hidden>这里暂时没有事项。</p>
+   <div class="listEnd"><button id="prepTrash" onclick="personal.trash()"></button><button id="prepStatus" onclick="personal.sync()">正在同步…</button></div>
    <div class="prepActions"><button onclick="homeUI.offers()">购物优惠</button><button onclick="ferryCard(idx===2?2:1)">牛岛船况</button><button onclick="airportCard()">返程流程</button><a href="./guide.pdf">随身 PDF</a></div>
   </section>
   <section class="chooseCol" id="decide">
@@ -197,10 +198,11 @@ body{font-size:16px}.brand small{font-size:12px}.preset small,.link,.fields labe
 <div class="switch"><button class="primary" onclick="switchFilm(false)">中文旁白版</button><button class="outline" onclick="switchFilm(true)">海浪字幕版</button></div><div id="chapters"></div><div class="resources"><a href="./Jeju.mp4" download>下载旁白版</a><a href="./narration.txt" download>解说稿</a><a href="./story.html">分镜表</a><a href="./Jeju.srt" download>中文字幕</a></div><p class="small">中文旁白使用 Qwen3-TTS · Serena 合成。无旁白版保留海浪环境声，字幕、解说稿与分镜附件对应旁白版。</p><div id="script"></div></section></main>
 <footer><div class="wrap line"><span>屿见济州 &nbsp; / &nbsp; JEJU FOR TWO</span><a href="#guide">资料核验与旅行手册</a></div></footer>
 <dialog id="modal"><div class="line mhead"><h2 id="mt"></h2><button class="circle" aria-label="关闭" onclick="modal.close()">×</button></div><div id="mb"></div></dialog><section id="print"></section><div id="toast" role="status"></div>
-<script src="./prep.js"></script>
+<script src="./prep.js?v=pair2"></script>
 <script src="./refs.js"></script>
 <script src="./roads.js"></script>
-<script src="./home.js?v=list1"></script>
+<script src="./personal.js?v=pair2"></script>
+<script src="./home.js?v=pair2"></script>
 <script>// Costs are planning estimates in KRW per person. Empty hours mean no fixed or verified window.
 window.PLACES = [
   {"id":"hotel","name":"济州航空城酒店","ko":"호텔에어시티제주","cat":"住宿","lat":33.489588,"lng":126.492595,"area":"莲洞","mins":25,"cost":0,"open":"","close":"","why":"住在三无路，步行就能逛莲洞商圈。","tip":"给司机看 제주시 삼무로 56。寄存行李时先问好取件时间。","source":"https://www.hotelaircityjeju.com/","status":"房费另计。参考入住 15:00、退房 11:00，以订单为准。"},
@@ -614,7 +616,7 @@ function download(name,content,type){
  const u=URL.createObjectURL(new Blob([content],{type}));let a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),10000)
 }
 function backup(){
- save();pop('保存与备份',`<p>改动自动保存在当前浏览器和文件路径下。换设备、换文件名或清理浏览器前，请先下载备份。</p><button class="primary full" onclick="download('济州岛行程备份.json',JSON.stringify(state),'application/json')">下载路线、行前清单与费用设置</button><p>导入同版本备份会替换当前选择，可撤销。</p><input type="file" accept=".json" onchange="restore(this.files[0])"><p role="alert" id="error"></p>`)
+ save();pop('保存与备份',`<p>改动自动保存在当前浏览器和文件路径下。换设备、换文件名或清理浏览器前，请先下载备份。</p><button class="primary full" onclick="download('济州岛行程备份.json',JSON.stringify(state),'application/json')">下载路线与费用设置</button><p>行程备份不包含共享清单。导入同版本备份会替换当前路线，可撤销。</p><input type="file" accept=".json" onchange="restore(this.files[0])"><p role="alert" id="error"></p>`)
 }
 async function restore(file){
  if(!file)return
@@ -1061,7 +1063,7 @@ function applyDelay(){
  modal.close()
 }
 
-idx=firstDay();if(idx<0){idx=0;try{const last=localStorage.getItem(key+'/lastDay');if(last&&/^[0-3]$/.test(last))idx=+last}catch(e){$('saved').textContent='无法自动保存'}}homeUI.setup();readRoute();quick();slide(0);view();render();save();$('simple').remove();refreshWx()
+idx=firstDay();if(idx<0){idx=0;try{const last=localStorage.getItem(key+'/lastDay');if(last&&/^[0-3]$/.test(last))idx=+last}catch(e){$('saved').textContent='无法自动保存'}}readRoute();personal.setup();quick();slide(0);view();render();save();$('simple').remove();refreshWx()
 function switchFilm(silent){
  playingId++;$('videoStatus').textContent=''
  const player=$('player');player.pause()

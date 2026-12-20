@@ -1,36 +1,6 @@
 const homeUI=(()=>{
  const shortName=p=>({hotel:'航空城酒店',cju:'济州机场',market:'楼下便利店',port:'城山港',udo:'牛岛天津港',ice:'花生冰淇淋',olive:'Olive Young',dodu:'彩虹海岸路',black:'熟成到',noodle:'三无面馆',hotpot:'三姓穴海鲜锅',fish:'Yurine',nuwemaru:'宝健路',pork:'豚似豚',jeol:'黑沙滩',beach:'西滨白沙',gwang:'下高水洞',udon:'Seom Sonai',dong:'东门市场',buffet:'酒店早餐',aqua:'水族馆',osulloc:'雪绿茶博物馆'}[p.id]||p.name.split(' · ')[0])
  const link=(url,label)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
- const list=tripPrep.flatMap(g=>g.items)
- const root=document.getElementById('prepList')
- function setup(){
-  root.innerHTML=list.map(t=>`<li class="taskRow${t.urgent?' important':''}">
-  <input type="checkbox" aria-label="${esc(t.title)}" value="${t.id}" onchange="homeUI.tick(this)">
-  <details><summary>${t.urgent?'<em>重点</em>':''}<span>${esc(t.title)}</span></summary><p>${esc(t.detail)}</p>
-   ${t.url?link(t.url,t.source):''}
-   ${t.id==='paper'||t.id==='hotel'?'<button class="link" onclick="driver(&quot;hotel&quot;)">查看酒店韩文地址</button>':''}
-  </details></li>`).join('')
- }
- function progress(){
-  const checked=new Set(state.prepared)
-  const left=list.filter(t=>t.urgent&&!checked.has(t.id)).length
-  $('prepCount').textContent=checked.size+' / '+list.length
-  $('prepProgress').max=list.length
-  $('prepProgress').value=checked.size
-  $('prepLeft').textContent=left?'还有 '+left+' 项重点待办':'重点已完成'
-  for(const box of root.querySelectorAll('input'))box.checked=checked.has(box.value)
- }
- function tasks(){
-  const on=root.classList.toggle('urgentOnly')
-  $('onlyUrgent').setAttribute('aria-pressed',String(on))
-  $('onlyUrgent').textContent=on?'查看全部':'先看重点'
- }
- function tick(box){
-  const checked=new Set(state.prepared)
-  if(box.checked)checked.add(box.value)
-  else checked.delete(box.value)
-  state.prepared=[...checked];save();progress()
- }
  function offers(){
   pop('购物优惠与比价',`<p>先核门店、日期、支付方式和名额。折扣按结账结果算，预算暂按原价。</p>`+shopOffers.map(o=>`<article class="pick info"><h3>${esc(o.title)}</h3><p>${esc(o.detail)}</p>${link(o.url,o.source)}${o.title.includes("Olive Young")?"　"+link("https://www.kdocs.cn/l/crSwxKiK6jQX","银联门店表"):""}</article>`).join('')+
    `<button class="primary full" onclick="priceTool()">同款美妆算单价</button><button class="outline full" onclick="discover('deals')">其他活动与退税提醒</button>`)
@@ -49,7 +19,7 @@ const homeUI=(()=>{
   sort='推荐';page=0;selected=0;mode='auto'
  }
  function draw(){
-  progress();weather()
+  weather()
   const sig=[state.k,idx,...day().items.map(t=>t.id)].join('/')
   if(sig!==signature){
    signature=sig
@@ -219,5 +189,5 @@ function paintMap(){
    modal.close();change(()=>state.plans[state.k].days[idx]=choices[b.dataset.theme][2]);toast('已更新当天，可撤销')
   })
  }
- return {setup,draw,weather,tasks,tick,offers,chooseSlot,alerts,filter,order,flip,select,apply,nextStop,themes,transport:m=>{mode=m;details()}}
+ return {draw,weather,offers,chooseSlot,alerts,filter,order,flip,select,apply,nextStop,themes,transport:m=>{mode=m;details()}}
 })()
