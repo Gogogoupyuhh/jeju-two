@@ -2,7 +2,7 @@ const personal=(()=>{
  const storageKey='jeju-together-personal-prep'
  const defaults=tripPrep.flatMap(g=>g.items)
  const base=new Map(defaults.map(t=>[t.id,t]))
- let records,visible,editing=false
+ let records,visible
  const task=id=>({...base.get(id),...records[id],id})
  const ids=()=>[...new Set([...Object.keys(records).filter(id=>!base.has(id)),...base.keys()])]
  const removed=()=>ids().filter(id=>records[id]?.deleted)
@@ -15,7 +15,7 @@ const personal=(()=>{
   try{raw=localStorage.getItem(storageKey)}catch(e){storageError(e)}
   const cache=raw?JSON.parse(raw):{records:Object.fromEntries((state.prepared||[]).map(id=>[id,{checked:true}])),pending:{}}
   records=cache.records;pending=cache.pending
-  persist();renderList()
+  persist();renderList();setupSwipe()
   if(!online){$('prepStatus').textContent='离线版 · 仅保存在本机';return}
   if(location.hash.startsWith('#prep=')){
    const snapshot=location.hash.slice(6)
@@ -89,19 +89,75 @@ const personal=(()=>{
   $('prepProgress').value=count
   $('prepLeft').textContent=left?'还有 '+left+' 项重点待办':'重点已完成'
  }
+ function setupSwipe(){
+  const list=$('prepList')
+  let drag,swiped
+  function close(){
+   list.querySelector('.revealed')?.classList.remove('revealed')
+  }
+  document.addEventListener('pointerdown',e=>{
+   swiped=null
+   if(!e.target.closest('.taskRow.revealed'))close()
+  },true)
+  list.addEventListener('pointerdown',e=>{
+   const face=e.target.closest('.taskFace')
+   if(!face||!e.isPrimary||e.button!==0)return
+   const row=face.parentElement
+   const width=row.querySelector('.swipeDelete').offsetWidth
+   drag={row,face,width,id:e.pointerId,x:e.clientX,y:e.clientY,start:row.classList.contains('revealed')?width:0}
+  })
+  list.addEventListener('pointermove',e=>{
+   if(drag?.id!==e.pointerId)return
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+   if(!swiped){
+    if(Math.max(Math.abs(dx),Math.abs(dy))<8)return
+    if(Math.abs(dx)<=Math.abs(dy)){drag=null;return}
+    swiped=drag.row
+    swiped.classList.add('dragging')
+    drag.face.setPointerCapture(e.pointerId)
+   }
+   drag.offset=Math.min(drag.width,Math.max(0,drag.start+dx))
+   drag.face.style.transform='translateX('+drag.offset+'px)'
+  })
+  function finish(e){
+   if(drag?.id!==e.pointerId)return
+   if(swiped){
+    if(e.type==='pointerup')swiped.classList.toggle('revealed',drag.offset>=drag.width/2)
+    swiped.classList.remove('dragging')
+    drag.face.style.removeProperty('transform')
+   }
+   drag=null
+  }
+  list.addEventListener('pointerup',finish)
+  list.addEventListener('pointercancel',finish)
+  list.addEventListener('click',e=>{
+   const row=e.target.closest('.taskRow')
+   if(!row||e.target.closest('.swipeDelete'))return
+   if(row===swiped&&e.detail||row.classList.contains('revealed')){
+    e.preventDefault()
+    e.stopPropagation()
+    if(row!==swiped)close()
+    swiped=null
+   }
+  },true)
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
+ }
  function renderList(){
   visible=ids().filter(id=>!records[id]?.deleted)
-  const list=$('prepList'),opened=new Set([...list.querySelectorAll('details[open]')].map(node=>node.parentElement.dataset.task))
+  const list=$('prepList'),opened=new Set([...list.querySelectorAll('.taskRow details[open]')].map(node=>node.closest('.taskRow').dataset.task))
   const openGroups=new Set([...list.querySelectorAll('.prepGroup[open]')].map(g=>g.dataset.num))
   const row=id=>{
    const t=task(id)
    return `<li class="taskRow${t.urgent?' important':''}" data-task="${id}">
+    <button type="button" class="swipeDelete" aria-label="删除 ${esc(t.title)}" onclick="personal.remove('${id}')">删除</button>
+    <div class="taskFace">
     <input type="checkbox" aria-label="${esc(t.title)}" value="${id}" ${t.checked?'checked':''} onchange="personal.tick(this)">
     <details ${opened.has(id)?'open':''}><summary>${t.urgent?'<em>重点</em>':''}<span>${esc(t.title)}</span></summary>
     <p>${esc(t.detail)}</p>${t.url?sourceLink(t.url,t.source):''}
     ${id==='paper'||id==='hotel'?'<button class="link" onclick="driver(&quot;hotel&quot;)">查看酒店韩文地址</button>':''}
-    <button class="link" onclick="personal.edit('${id}')">修改这项</button></details>
+    </details>
     <button class="pen" aria-label="编辑 ${esc(t.title)}" onclick="personal.edit('${id}')">编辑</button>
+    </div>
    </li>`
   }
   const groups=[{name:'我们新增的事项',items:visible.filter(id=>!base.has(id)).map(id=>({id}))},...tripPrep]
@@ -128,16 +184,11 @@ const personal=(()=>{
   $('onlyUrgent').textContent=on?'查看全部':'先看重点'
   renderList()
  }
- function manage(){
-  editing=!editing
-  $('prepList').classList.toggle('editing',editing)
-  $('manageTasks').textContent=editing?'完成编辑':'编辑清单'
- }
  function edit(id){
   const old=id?task(id):{title:'',detail:'',urgent:false}
   pop(id?'编辑事项':'新增事项',`<form id="prepForm">
-   <small>扫码的人都能看到修改，请勿填写隐私信息。</small><label>事项名称<input id="taskName" maxlength="90" required value="${esc(old.title)}"></label>
-   <label>详细说明<textarea id="taskDetail" maxlength="1500" rows="5">${esc(old.detail)}</textarea></label>
+   <small>扫码的人都能看到修改，请勿填写隐私信息。</small><label>标题<input id="taskName" maxlength="90" required value="${esc(old.title)}"></label>
+   <label>详情<textarea id="taskDetail" maxlength="1500" rows="5">${esc(old.detail)}</textarea></label>
    <label class="priority"><input type="checkbox" id="taskFlag" ${old.urgent?'checked':''}>标记为重点</label>
    <button class="primary full">保存</button>
    ${id?`<div class="line"><button type="button" class="issue" onclick="personal.remove('${id}')">删除这项</button>${base.has(id)?`<button type="button" onclick="personal.reset('${id}')">恢复原文</button>`:''}</div>`:''}
@@ -151,7 +202,10 @@ const personal=(()=>{
    records[key]=row
    if(!row.urgent&&$('prepList').classList.contains('urgentOnly'))toggle()
    saveList();renderList();modal.close()
-   $('prepList').querySelector('[data-task="'+key+'"]').scrollIntoView({block:'center'})
+   const rowEl=$('prepList').querySelector('[data-task="'+key+'"]')
+   const group=rowEl.closest('.prepGroup')
+   if(group)group.open=true
+   rowEl.scrollIntoView({block:'nearest'})
   }
  }
  function remove(id){
@@ -202,5 +256,5 @@ const personal=(()=>{
    saveList();renderList();modal.close();toast('备份已导入')
   }catch(e){$('taskError').textContent='无法导入。'+e.message}
  }
- return {setup,sync,copyList,tick,toggle,manage,edit,remove,reset,recover,trash,backup,exportFile,restore}
+ return {setup,sync,copyList,tick,toggle,edit,remove,reset,recover,trash,backup,exportFile,restore}
 })()
