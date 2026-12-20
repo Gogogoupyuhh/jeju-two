@@ -33,8 +33,8 @@ const homeUI=(()=>{
   const d=dayData(),boat=d.trail.some(onUdo)
   const tips=['17:45 落地。放好行李先吃饭，免税店留到白天。',boat?'26 日上午海域预报浪高 2.5–6 米。先问船，备好陆路。':'选同一侧海岸，把户外行程留在日落前。',boat?'27 日可能有雨雪，下午海域预报浪高 1.5–4.5 米。先问返航。':'先比免税价格，再补美妆。今天确认明早提货。','11:35 起飞。建议 08:35 前到机场，预留退税和提货时间。']
   $('homeTrip').innerHTML=`<div class="dayPrompt"><p>${idx===1||idx===2?"当前草案 · "+dayTitle(d,idx)+"。":""}${d.trail.some(p=>p.id==="snow")?"上山前看道路和返程车实况。":tips[idx]} ${boat?`<button onclick="ferryCard()">查船况 ›</button>`:''}</p><button onclick="${idx===3?'airportCard()':'homeUI.themes()'}">${['晚到怎么办','选当天路线','选当天路线','退税提货'][idx]} ›</button></div>
-  <div class="line tripCosts"><label>${['出机场','出酒店','出酒店','退房'][idx]} <input type="time" aria-label="首页出发时间" value="${day().start}" onchange="if(this.value)change(()=>day().start=this.value);else this.value=day().start"></label><button onclick="fares.showDay(idx)">双人 ${fares.rmb(d.total)} · 明细</button>
-  <button onclick="editInPlan()">调顺序 ›</button></div>
+  <div class="line tripCosts"><label>${['出机场','出酒店','出酒店','退房'][idx]} <input type="time" aria-label="首页出发时间" value="${day().start}" onchange="if(this.value)change(()=>day().start=this.value);else this.value=day().start"></label><button class="billLink" onclick="fares.showDay(idx)">双人 ${fares.rmb(d.total)} · 看费用明细</button>
+  </div>
   <button class="dayBudget" onclick="fares.showDay(idx)">${fares.categories(d)}</button>
   <div class="rail" aria-label="点一站比较替换">${d.rows.slice(0,-1).map((r,n)=>`<button aria-pressed="${n===focus&&!adding}" onclick="homeUI.chooseSlot(${n})"><span>${clock(r.begin)}${r.msgs.length?' · !':''}</span>${shortName(r.p)}</button>`).join('')}<button aria-pressed="${adding&&focus===day().items.length}" onclick="homeUI.chooseSlot(${day().items.length},true)">＋ 加一站</button></div>
   <div class="underRail"><small>点上方站点比较或替换</small>${d.alerts.length?`<button class="issue" onclick="homeUI.alerts()">${d.alerts.length} 条提醒 ›</button>`:''}<button onclick="undo()" ${historyStack.length?'':'disabled'}>撤销</button><a href="#go">按这天走 ›</a></div>`

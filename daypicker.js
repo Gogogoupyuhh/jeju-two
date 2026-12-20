@@ -53,16 +53,18 @@ const dayPicker=(()=>{
     <div class="dayOptions">${ordered.map(i=>{
      const x=opts[i],a=fares.approach(x)
      const extra=i===0?(x.unsafe||wake==='09:30'?'不建议赶船':'先确认通航'):i===1?'有雪再去':i===3&&date===1?'想休息选这条':''
-     return `<button class="dayOpt" onclick="dayPicker.open(${i})"><div><img loading="lazy" src="${pics[x.photo]}" alt=""></div>
+     return `<article class="routeChoice"><button class="dayOpt" onclick="dayPicker.open(${i})"><div><img loading="lazy" src="${pics[x.photo]}" alt=""></div>
        <div><strong>${x.title}</strong>${extra?`<em>${extra}</em>`:''}
        <p>${x.why.split('。')[0]}。</p>
        <b>${clock(minutes(x.d.start)-45)} 起 · ${x.d.start} 从酒店出发</b>
        ${i===0?`<div class="toFirst">到牛岛码头 ${fares.duration(x.boats[0].arr-minutes(x.d.start))} · ${clock(x.boats[0].arr)} 下船</div>`:''}
        <div class="toFirst">到${a.name}　${a.time} · ${a.fee}</div>
        <small>${x.tag} · ${a.arr} 抵达${a.pause?'，含途中停留 '+a.pause+' 分钟':''}</small>
-       <div class="routeCost">双人全天 ${fares.rmb(x.r.total)}　含交通 ${fares.money(x.r.costs[0])}</div></div></button>`
+       </div></button>
+       <div class="routeBill"><div><b>双人全天 ${fares.rmb(x.r.total)}</b><small>${fares.categories(x.r)}</small></div><button type="button" onclick="dayPicker.open(${i},false,true)" aria-label="看费用明细 · ${x.title}">看费用明细</button></div>
+      </article>`
     }).join('')}</div>
-    <small>点路线看每段车费和消费明细。金额均为双人估算，酒店出发的单程费用已算进全天交通。只有点“用这条路线”才会换掉当天安排。</small>`
+    <small>费用为双人估算，已含去程。选定路线后再点“用这条路线”，当天安排才会更改。</small>`
  }
  function quote(i,saver){
   const x=options()[i]
@@ -75,8 +77,8 @@ const dayPicker=(()=>{
   }
   return x
  }
- function open(i,saver=false){
-  const compareTop=modal.open&&i===0?modal.querySelector('.tripCompare')?.getBoundingClientRect().top:null
+ function open(i,saver=false,billOnly=false){
+  const compareTop=modal.open&&i===0&&!!modal.querySelector('.priceRecap:first-child')===billOnly?modal.querySelector('.tripCompare')?.getBoundingClientRect().top:null
   const x=quote(i,saver),r=x.r,boat=x.boats[0],back=x.boats[1],a=fares.approach(x)
   let switcher=''
   if(i===0&&wakeByDate[date]!=='09:30'){
@@ -86,10 +88,17 @@ const dayPicker=(()=>{
    const saving=(standard.r.costs[0]-alternative.r.costs[0])/state.rate
    const caption=leg.from.id==='port'?'回程换公交':'去程换公交'
    switcher=`<section class="tripCompare"><h3>往返城山港怎么走？</h3>
-    <div><button aria-pressed="${!saver}" onclick="dayPicker.open(0,false)">默认打车<b>交通 ${fares.money(standard.r.costs[0])}</b>${clock(standard.r.t)} 回酒店</button>
-    <button aria-pressed="${saver}" onclick="dayPicker.open(0,true)">${caption}<b>交通 ${fares.money(alternative.r.costs[0])}</b>${clock(alternative.r.t)} 回酒店</button></div>
+    <div><button aria-pressed="${!saver}" onclick="dayPicker.open(0,false,${billOnly})">默认打车<b>交通 ${fares.money(standard.r.costs[0])}</b>${clock(standard.r.t)} 回酒店</button>
+    <button aria-pressed="${saver}" onclick="dayPicker.open(0,true,${billOnly})">${caption}<b>交通 ${fares.money(alternative.r.costs[0])}</b>${clock(alternative.r.t)} 回酒店</button></div>
     <p>${caption}省 ${fares.rmb(saving)}，${later?'回酒店'+(later>0?'晚 ':'早 ')+fares.duration(Math.abs(later)):'预计回酒店时间相同'}。<br>${leg.leg.label}，含换乘共 ${leg.leg.time} 分钟。</p>
     </section>`
+  }
+  if(billOnly){
+   pop(dates[date]+' · '+x.title.split(' · ')[0]+'费用明细',`${fares.summary(r)}${fares.receipt(r)}${switcher}
+    <button class="primary full" onclick="dayPicker.open(${i},${saver})">查看这条路线与时间</button>
+    <button class="outline full" onclick="modal.close()">返回比较</button>`)
+   if(compareTop!=null)modal.scrollTop=modal.querySelector('.tripCompare').getBoundingClientRect().top-compareTop
+   return
   }
   const extra=i===0?`<section class="decisionTip"><b>要不要为牛岛早起？</b>
    <p>城山出发冬季首班参考 08:00，回城山末班参考 17:00。按打车 90 分钟和提前 45 分钟到港估算，赶首班得 05:00 起床、05:45 出门。建议争取 10:00–10:30 上船，14:30 前回到岛上码头。</p>
@@ -125,5 +134,10 @@ const dayPicker=(()=>{
   change(()=>state.plans[state.k].days[date]=x.d)
   setDay(date);stops();toast('已选 '+x.title+'，可撤销')
  }
- return {render,open,use,stops,wake:t=>{wakeByDate[date]=t;render()},date:i=>{date=i;render()}}
+ function udoBill(){
+  date=1
+  render()
+  open(0,false,true)
+ }
+ return {render,open,use,stops,udoBill,wake:t=>{wakeByDate[date]=t;render()},date:i=>{date=i;render()}}
 })()

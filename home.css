@@ -178,3 +178,71 @@
 .trashItem .outline{flex:none}
 #prepForm .issue{color:#a64721}
 #home .listEnd button{font-size:13px;text-align:left}
+/* Planning, travel references and media share the same navigation. */
+.planHead,.planButtons,.transitNav{display:flex;align-items:center;gap:10px}
+.planHead{justify-content:space-between;flex-wrap:wrap;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid #dce6df}
+.planHead h1{font-size:27px;letter-spacing:.04em;line-height:1.35}
+#activePlan{display:block;margin-top:5px;font-size:14px;color:#456660}
+.planButtons button{padding:9px 14px;font-size:15px}
+#tabs button{display:grid;gap:4px;line-height:1.4}
+#tabs button b{font:600 15px "Microsoft YaHei",sans-serif}
+#tabs button span{font-size:14px}
+#todayNote small{color:#4a6964;font-size:13px}
+#home .billLink{border-radius:9px;background:#e4f3ec;padding:7px 10px}
+#home .dayBudget{font-size:14px}
+#go .tripHead .dayTools{margin:0}
+#go .tripHead .dayTools button{background:#072e30b8;color:white;border:1px solid #ffffff70;font-weight:600}
+#go .goTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#go .goTools button{min-height:41px}
+#mb .reference .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#mb .reference .grid2 button{min-height:44px}
+#mb .reference>.link{margin-top:12px}
+#plan .daymeta{flex-wrap:wrap}
+#activePlan:hover{text-decoration:underline}
+.reference{font-size:16px;line-height:1.75}
+.reference section,.reference h3{border-top:1px solid #e0e9e3;margin-top:15px;padding-top:15px}
+.reference h3:first-child{border:0;margin-top:0;padding-top:0}
+.reference a,.reference .link{color:#00695e;text-decoration:underline;text-underline-offset:3px}
+.reference .dayTools a,.reference .callGrid a{text-decoration:none}
+.reference .smallLinks{margin:10px 0 14px}
+.reference details>summary{font-size:16px}
+.transitNav{margin-bottom:14px;gap:6px}
+.transitNav button{flex:1;min-height:44px;background:#eaf3ee;color:#145c54;border-radius:10px;font-size:14px;font-weight:600;white-space:nowrap}
+.transitNav [aria-pressed=true]{background:#105553;color:white}
+.callGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.callGrid a{padding:12px;background:#edf6f1;border-radius:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:15px}
+.callGrid b{font-size:20px}
+#film .prose{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;max-width:1020px;align-items:start}
+#film h1,#film h2{font-size:26px;line-height:1.5;margin:0}
+#film .prose video{max-width:100%;max-height:65vh;margin:16px auto 12px;background:#072c31}
+#film #promoIntro{margin:0;text-align:center}
+#film .routeFilm{text-align:center}
+.movieFiles{text-align:left;margin-top:18px}
+.movieFiles .resources{margin-top:5px}
+footer button{font-size:14px;font-weight:600;color:#126960}
+footer .line{flex-wrap:wrap}
+footer .line span{margin-right:auto}
+@media(max-width:750px){
+ #film .prose{display:block}
+ #film .routeFilm{border-top:1px solid var(--line);margin-top:25px;padding-top:25px}
+ #film h1,#film h2{font-size:23px}
+ .planHead{gap:12px;margin-bottom:14px;padding-bottom:16px}
+ .planHead h1{font-size:23px}
+ .planButtons{justify-content:space-between;gap:8px}
+ .planButtons button{font-size:14px;padding:8px 12px}
+ #plan .body{padding-top:16px}
+ #tabs button b{font-size:14px}
+ #tabs button span{font-size:12px}
+ .reference{font-size:15px}
+ #home .tripCosts{flex-wrap:wrap}
+ .transitNav button{font-size:13px}
+ footer .line span{flex-basis:100%}
+}
+@media(max-width:420px){
+ .planHead{display:block}
+ .planHead>div:first-child{display:flex;gap:10px;align-items:center;justify-content:space-between}
+ .planButtons{margin-top:10px}
+ .planButtons button{flex:1}
+ #home .billLink{padding:6px;font-size:13px}
+}
+@media(max-width:360px){#tabs button b{font-size:13px}#tabs button span{font-size:11px}.transitNav button{font-size:12px}}

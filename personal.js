@@ -154,7 +154,7 @@ const personal=(()=>{
     <input type="checkbox" aria-label="${esc(t.title)}" value="${id}" ${t.checked?'checked':''} onchange="personal.tick(this)">
     <details ${opened.has(id)?'open':''}><summary>${t.urgent?'<em>重点</em>':''}<span>${esc(t.title)}</span></summary>
     <p>${esc(t.detail)}</p>${t.url?sourceLink(t.url,t.source):''}
-    ${id==='paper'||id==='hotel'?'<button class="link" onclick="driver(&quot;hotel&quot;)">查看酒店韩文地址</button>':''}
+    ${pocket.linkFor(id)}
     </details>
     <button class="pen" aria-label="编辑 ${esc(t.title)}" onclick="personal.edit('${id}')">编辑</button>
     </div>
