@@ -1,0 +1,144 @@
+#home{padding:24px 0 68px;--pale:#e5f2ec;--accent:#c85d21;--deep:#105553;color:#163934}
+.postcard{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;min-height:208px;padding:28px 4%;border-radius:25px;color:white;background:#083f46}
+.postcard img,.postcard:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 47%;z-index:-2}
+.postcard:before{content:'';background:linear-gradient(90deg,#062e38ed,#063e45a8 34%,#033e4020 75%);z-index:-1}
+.postcard span{color:#ffe9b4;font:bold 13px Arial;letter-spacing:2.2px}
+.postcard h1{font:800 clamp(32px,3.55vw,52px)/1.4 "Source Han Serif SC Heavy","Songti SC",serif;letter-spacing:.06em;margin:7px 0}
+.postcard p{margin:0;letter-spacing:1px}
+.postcard button{position:absolute;right:20px;top:20px;display:flex;align-items:center;gap:6px;padding:7px 15px;border-radius:22px;background:#0c353db0;border:1px solid #ffffff6b;color:white;font-size:14px}
+.homeGrid{display:grid;grid-template-columns:minmax(270px,30%) minmax(0,1fr);gap:3%;margin-top:28px;align-items:start}
+.prepCol,.recCard{padding:21px;border-radius:20px;background:white;border:1px solid #dce6df}
+#home h2{font-size:23px;letter-spacing:.02em}
+#home small,.taskRow{font-size:14px}
+#home button:not(.primary):hover,.taskRow a,.review a{color:#08766c}
+#prepHead b{font:700 18px Arial;color:var(--sea)}
+#prepHead progress{width:100%;height:7px;display:block;border:0;border-radius:6px;overflow:hidden;background:#e7eee9;margin:15px 0 7px;accent-color:var(--sea)}
+#prepHead progress::-webkit-progress-bar{background:#e7eee9}
+#prepHead progress::-webkit-progress-value{background:var(--sea);border-radius:6px}
+#home details,.taskRow details{padding:0;border:0;box-shadow:none;margin:0;border-radius:0;background:none}
+#home summary,.taskRow summary{font-size:15px;padding:10px 0;font-weight:600;line-height:1.6;list-style:none;display:flex;align-items:center;gap:7px}
+#home summary:after,.taskRow summary:after{content:'+';margin-left:auto;font:20px Arial;flex:none}
+#home details[open]>summary:after,.taskRow details[open]>summary:after{content:'−'}
+#home .paperNotice{border-radius:11px;padding:3px 13px;margin:16px 0 9px;background:#fff0dc;color:#814010}
+#home .paperNotice summary{font-size:14px}
+.paperNotice p,.paperNotice button{font-size:14px;margin:0 0 10px}
+.paperNotice a,.paperNotice button{text-decoration:underline}
+#prepGroups button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:13px 1px;gap:6px;font-size:15px;font-weight:600;border-bottom:1px solid #e5ece7}
+#prepGroups small{flex:none;font-weight:400}
+.prepActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.prepActions>*{font-size:14px;font-weight:bold;color:var(--deep);text-align:center;padding:9px 2px;background:#ecf5f1;border-radius:10px}
+.taskFilters,.filters{display:flex;gap:7px;flex-wrap:wrap}
+.taskFilters button,.filters button{color:#45655f;font-size:14px;padding:6px 13px;border-radius:20px;border:1px solid #d2e0da;background:white}
+.taskFilters button[aria-pressed=true],#home .filters button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
+.taskRow{display:flex;gap:10px;padding:3px 0;border-top:1px solid var(--line);align-items:start}
+.taskRow input{width:21px;height:21px;flex:none;margin:12px 0 0;accent-color:var(--sea);cursor:pointer}
+.taskRow details{flex:1}
+.taskRow em,#shortlist em{font:600 12px/1.5 "Microsoft YaHei",sans-serif;border-radius:4px;padding:2px 5px;color:#aa4f17;background:#ffeed6;flex:none}
+.taskRow input:checked+details summary{text-decoration:line-through;color:#6a7f79}
+.taskRow p{margin:0 0 6px;font-size:15px}
+.taskRow a{display:inline-block;margin:0 0 9px;text-decoration:underline}
+#homeDays{display:flex;gap:8px;margin:16px 0 0}
+#homeDays button{flex:1;border-radius:13px;background:#e7eeea;color:#415e58;font-size:15px;padding:10px 0}
+#homeDays span{display:block;font-size:14px}
+#home #homeDays button[aria-pressed=true]{background:var(--deep);color:white}
+#homeWeather button,.dayPrompt,.underRail,.decisionHeading,.recLead,.recFooter,.compareBar,.recModes{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#homeWeather button{width:100%;justify-content:start;font-size:15px;min-height:44px;gap:6px;flex-wrap:wrap}
+#homeWeather small{margin-left:auto}
+#homeWeather svg{width:26px}
+.dayPrompt{padding:11px 15px;background:var(--pale);border-radius:12px;font-size:15px}
+.dayPrompt p{margin:0}
+.dayPrompt button,.tripCosts button,.underRail>*:not(small){font-size:14px;color:#0d6c61;font-weight:600;flex:none}
+.tripCosts{margin:12px 0 8px;font-size:14px}
+.tripCosts input,#home select{font-size:14px;font-weight:600;background:white;color:var(--deep);padding:5px 8px;border-radius:8px;width:auto;border:1px solid #d5e1db;min-height:34px}
+.rail{display:flex;gap:8px;overflow:auto;scrollbar-width:thin;position:relative;padding:1px 0 5px}
+.rail button{min-width:108px;flex:none;padding:7px 14px;text-align:left;background:white;border:1px solid #dce4de;border-radius:12px;font-size:15px;font-weight:600;line-height:1.5}
+.rail button[aria-pressed=true]{border-color:#0e7c72;box-shadow:inset 0 0 0 1px #0e7c72;background:#ecf9f4;color:#075a53}
+.rail span{display:block;color:#5d766f;font:600 13px/1.5 Arial}
+.underRail{justify-content:flex-end;gap:14px}
+.underRail small{margin-right:auto}
+#home .issue,.unsure{color:#a74b20}
+#homeChoices{margin-top:18px;border-top:1px solid #dbe4de;padding-top:18px}
+.decisionHeading h3{font-size:20px}
+.decisionHeading button{flex:none}
+.filters{margin:12px 0}
+.compareBar{font-size:14px;margin:10px 0}
+.explore{display:grid;grid-template-columns:1.3fr 1fr;gap:13px}
+#nearMap{height:100%;min-height:258px;position:relative;isolation:isolate;border-radius:16px;overflow:hidden;border:1px solid #d3e4da}
+#nearMap svg{position:absolute;inset:0;z-index:-1}
+#nearMap b,#home #nearMap small{position:absolute;font-size:11px;background:#ffffffdc;right:5px;padding:1px 6px;border-radius:4px}
+#nearMap b{top:6px}#nearMap small{bottom:4px}
+#nearMap button,#nearMap span,#shortlist button>span{border-radius:50%;display:grid;place-items:center;color:white;background:#087b71;flex:none;font:bold 15px Arial;width:29px;height:29px}
+#nearMap button,#nearMap span{position:absolute;transform:translate(-50%,-50%);width:35px;height:35px;border:2px solid white;box-shadow:0 2px 8px #0c423e40}
+#nearMap span{font:600 12px "Microsoft YaHei",sans-serif;background:#183e42;width:40px;border-radius:12px}
+#nearMap button[aria-pressed=true],#shortlist [aria-pressed=true]>span{background:var(--accent);box-shadow:0 0 0 5px #e27b362d}
+#home #nearMap button:hover,#home .postcard button:hover{color:white;background:#c45117}
+#shortlist{display:grid;gap:7px;grid-template-rows:repeat(4,1fr)}
+#shortlist button{display:flex;gap:10px;padding:9px 12px;border-radius:13px;align-items:center;text-align:left;line-height:1.5;font-size:15px;background:white;border:1px solid #dce5df}
+#shortlist button[aria-pressed=true]{background:#fff7ec;border-color:#df8b53}
+#shortlist em{background:#e0f1ea;color:#0a6154}
+#shortlist small{display:block}
+.mapFoot{margin:4px 0 10px;font-size:14px}
+.mapFoot button{width:34px;height:34px;background:white;border-radius:50%;font:bold 23px Arial}
+.recLead{align-items:start}
+.recLead h3{font-size:19px}
+.recLead img{width:31%;height:106px;border-radius:12px;object-fit:cover}
+.recCard p{font-size:15px}
+.recNums{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;padding:14px 5px;background:#edf5ef;text-align:center;border-radius:11px;gap:4px}
+.recNums b{display:block;font-size:17px}
+.recModes{flex-wrap:wrap;font-size:14px;margin:5px 0 12px;justify-content:start}
+.review{padding:11px 13px;background:#f7f7f1;border-radius:10px}
+.review a{font-weight:bold}
+#home .recCard details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.recFooter{margin-top:15px}
+.recFooter small{display:block}
+.recFooter button{font-size:15px}
+@media(max-width:1100px){
+ .wrap.bar{width:95%}#nav{gap:17px}#home{width:94%}.homeGrid{gap:2%}.prepCol{padding:15px}#prepGroups button{font-size:14px}
+}
+@media(max-width:900px){
+ .homeGrid{display:block}.prepCol{margin-bottom:24px}.postcard{min-height:170px}
+ #prepGroups{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+ .prepActions{grid-template-columns:repeat(4,1fr)}#nav{gap:8px}
+}
+@media(max-width:700px){
+ #home{padding-top:12px;width:92%}.postcard{border-radius:16px;min-height:148px;padding:19px 15px;align-items:end}
+ .postcard img{object-position:60% 50%}.postcard h1{font-size:29px;margin:5px 0}.postcard p{font-size:13px;letter-spacing:0}.postcard span{font-size:11px;letter-spacing:1px}.postcard button{font-size:12px;right:10px;top:10px;padding:5px 9px}
+ .homeGrid{margin-top:13px}#home h2{font-size:20px}.prepCol,.recCard{padding:14px;border-radius:16px}
+ #home small{font-size:12px}#home .paperNotice{margin:9px 0 3px;padding:0 9px}
+ #prepGroups{column-gap:12px}#prepGroups button{font-size:13px;padding:10px 0;gap:2px}#prepGroups small{font-size:11px;white-space:nowrap}
+ .prepActions{gap:4px;margin-top:12px}.prepActions>*{font-size:12px;padding:9px 0}
+ #homeDays{gap:4px;margin:11px 0 0}#homeDays button{font-size:13px;padding:8px 0;border-radius:10px}#homeDays span,.filters button{font-size:13px}
+ #homeWeather button{font-size:13px;gap:4px;padding:5px 0;line-height:1.4}#homeWeather svg{width:21px;height:25px}
+ .dayPrompt{font-size:14px;padding:10px;gap:8px}
+ .dayPrompt button,.tripCosts button,.underRail>*:not(small),.tripCosts,.compareBar{font-size:13px}
+ #home .tripCosts input{width:90px;font-size:13px;padding:3px}
+ .underRail{gap:10px}.decisionHeading h3{font-size:18px}
+ .filters{gap:5px}.filters button{flex:1;padding:7px 0;white-space:nowrap}
+ .explore{display:block}#nearMap{height:207px;min-height:0}
+ #shortlist{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:6px;margin-top:8px}
+ #shortlist button{padding:8px;gap:7px;font-size:14px}
+ #shortlist button>span{height:22px;width:22px;font-size:13px}
+ #shortlist em{padding:1px 3px;font-size:11px}
+ #shortlist small{font-size:12px;letter-spacing:-.2px}
+ .mapFoot button{width:32px;height:32px}.recNums b{font-size:14px}.recNums{font-size:12px;padding:9px 2px}
+ .recModes{gap:5px 10px}.recLead img{height:86px}.recLead h3{font-size:17px}.recCard p{font-size:14px}.recFooter button{font-size:14px;padding:10px 12px}
+ html{scroll-padding-top:110px}
+}
+@media(max-width:380px){
+ #prepGroups button,#homeDays button,.tripCosts,.tripCosts button,.filters button{font-size:12px}#prepGroups small{font-size:10px}
+ .underRail{gap:6px}.tripCosts{gap:3px}.taskFilters button{padding:5px 9px}
+ #shortlist button{padding:6px 4px;gap:5px;font-size:13px}#shortlist small{font-size:11px}
+ .recNums{grid-template-columns:repeat(2,1fr)}.recFooter{flex-wrap:wrap}
+}
+.postcard .skip{display:none}
+#home .compareLegs{margin:0 0 12px}
+#home .compareLegs summary{font-size:14px;color:var(--sea)}
+.compareLegs button{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:9px 0;font-size:14px;gap:5px}
+.compareLegs button span:last-child{color:var(--sea)}
+@media(max-width:900px){
+ .postcard .skip{display:block;top:auto;bottom:15px;border:0;right:10px;font-size:12px;padding:4px 8px}
+ .postcard p{letter-spacing:0}
+}
+@media(max-width:390px){.postcard p{font-size:12px}.postcard .skip{bottom:42px}}
+@media(max-width:355px){.postcard .skip{display:none}}
+.angle{color:#0a7368}
