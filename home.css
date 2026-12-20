@@ -19,22 +19,28 @@
 #home summary,.taskRow summary{font-size:15px;padding:10px 0;font-weight:600;line-height:1.6;list-style:none;display:flex;align-items:center;gap:7px}
 #home summary:after,.taskRow summary:after{content:'+';margin-left:auto;font:20px Arial;flex:none}
 #home details[open]>summary:after,.taskRow details[open]>summary:after{content:'−'}
-#home .paperNotice{border-radius:11px;padding:3px 13px;margin:16px 0 9px;background:#fff0dc;color:#814010}
-#home .paperNotice summary{font-size:14px}
-.paperNotice p,.paperNotice button{font-size:14px;margin:0 0 10px}
-.paperNotice a,.paperNotice button{text-decoration:underline}
-#prepGroups button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:13px 1px;gap:6px;font-size:15px;font-weight:600;border-bottom:1px solid #e5ece7}
-#prepGroups small{flex:none;font-weight:400}
+#prepList{padding:0;margin:9px 0 0;list-style:none}
+#prepList.urgentOnly .taskRow:not(.important){display:none}
+#prepHead #onlyUrgent{padding:6px 12px;background:#e5f3ee;border-radius:16px}
+#prepHead #onlyUrgent[aria-pressed=true]{background:#105553;color:white}
+#home .taskRow summary{font-size:16px;font-weight:500;line-height:24px;padding:10px 0}
+#home .taskRow summary:after{color:#63837b}
+#home .taskRow summary::-webkit-details-marker{display:none}
+.taskRow .link{margin-bottom:10px}
+#home .taskRow input:checked+details summary span{text-decoration:line-through;color:#647875}
+.taskRow input:checked+details em{color:#426e62;background:#e6f2eb}
+.listEnd{border-top:1px solid var(--line);display:flex;justify-content:space-between;padding-top:12px}
+.listEnd button{font-size:14px;font-weight:bold;color:#087b71;padding:6px}
 .prepActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
 .prepActions>*{font-size:14px;font-weight:bold;color:var(--deep);text-align:center;padding:9px 2px;background:#ecf5f1;border-radius:10px}
-.taskFilters,.filters{display:flex;gap:7px;flex-wrap:wrap}
-.taskFilters button,.filters button{color:#45655f;font-size:14px;padding:6px 13px;border-radius:20px;border:1px solid #d2e0da;background:white}
-.taskFilters button[aria-pressed=true],#home .filters button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filters button{color:#45655f;font-size:14px;padding:6px 13px;border-radius:20px;border:1px solid #d2e0da;background:white}
+#home .filters button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
 .taskRow{display:flex;gap:10px;padding:3px 0;border-top:1px solid var(--line);align-items:start}
-.taskRow input{width:21px;height:21px;flex:none;margin:12px 0 0;accent-color:var(--sea);cursor:pointer}
+.taskRow input{width:22px;height:22px;flex:none;margin:11px 0 0;accent-color:var(--sea);cursor:pointer}
 .taskRow details{flex:1}
 .taskRow em,#shortlist em{font:600 12px/1.5 "Microsoft YaHei",sans-serif;border-radius:4px;padding:2px 5px;color:#aa4f17;background:#ffeed6;flex:none}
-.taskRow input:checked+details summary{text-decoration:line-through;color:#6a7f79}
+
 .taskRow p{margin:0 0 6px;font-size:15px}
 .taskRow a{display:inline-block;margin:0 0 9px;text-decoration:underline}
 #homeDays{display:flex;gap:8px;margin:16px 0 0}
@@ -93,19 +99,19 @@
 .recFooter small{display:block}
 .recFooter button{font-size:15px}
 @media(max-width:1100px){
- .wrap.bar{width:95%}#nav{gap:17px}#home{width:94%}.homeGrid{gap:2%}.prepCol{padding:15px}#prepGroups button{font-size:14px}
+ .wrap.bar{width:95%}#nav{gap:17px}#home{width:94%}.homeGrid{gap:2%}.prepCol{padding:15px}
 }
 @media(max-width:900px){
  .homeGrid{display:block}.prepCol{margin-bottom:24px}.postcard{min-height:170px}
- #prepGroups{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+
  .prepActions{grid-template-columns:repeat(4,1fr)}#nav{gap:8px}
 }
 @media(max-width:700px){
  #home{padding-top:12px;width:92%}.postcard{border-radius:16px;min-height:148px;padding:19px 15px;align-items:end}
  .postcard img{object-position:60% 50%}.postcard h1{font-size:29px;margin:5px 0}.postcard p{font-size:13px;letter-spacing:0}.postcard span{font-size:11px;letter-spacing:1px}.postcard button{font-size:12px;right:10px;top:10px;padding:5px 9px}
  .homeGrid{margin-top:13px}#home h2{font-size:20px}.prepCol,.recCard{padding:14px;border-radius:16px}
- #home small{font-size:12px}#home .paperNotice{margin:9px 0 3px;padding:0 9px}
- #prepGroups{column-gap:12px}#prepGroups button{font-size:13px;padding:10px 0;gap:2px}#prepGroups small{font-size:11px;white-space:nowrap}
+ #home small{font-size:12px}
+
  .prepActions{gap:4px;margin-top:12px}.prepActions>*{font-size:12px;padding:9px 0}
  #homeDays{gap:4px;margin:11px 0 0}#homeDays button{font-size:13px;padding:8px 0;border-radius:10px}#homeDays span,.filters button{font-size:13px}
  #homeWeather button{font-size:13px;gap:4px;padding:5px 0;line-height:1.4}#homeWeather svg{width:21px;height:25px}
@@ -125,8 +131,8 @@
  html{scroll-padding-top:110px}
 }
 @media(max-width:380px){
- #prepGroups button,#homeDays button,.tripCosts,.tripCosts button,.filters button{font-size:12px}#prepGroups small{font-size:10px}
- .underRail{gap:6px}.tripCosts{gap:3px}.taskFilters button{padding:5px 9px}
+ #homeDays button,.tripCosts,.tripCosts button,.filters button{font-size:12px}
+ .underRail{gap:6px}.tripCosts{gap:3px}
  #shortlist button{padding:6px 4px;gap:5px;font-size:13px}#shortlist small{font-size:11px}
  .recNums{grid-template-columns:repeat(2,1fr)}.recFooter{flex-wrap:wrap}
 }
@@ -140,5 +146,5 @@
  .postcard p{letter-spacing:0}
 }
 @media(max-width:390px){.postcard p{font-size:12px}.postcard .skip{bottom:42px}}
-@media(max-width:355px){.postcard .skip{display:none}}
+@media(max-width:355px){.postcard h1{font-size:24px}.postcard .skip{bottom:13px}.postcard p{font-size:11px;max-width:55%}}
 .angle{color:#0a7368}
