@@ -42,7 +42,7 @@ body{font-size:16px}.brand small{font-size:12px}.link,.fields label,.editable,.m
 @media(max-width:850px){nav{justify-content:space-around;gap:4px}#go .goWrap{padding-top:16px}.onRoute{grid-template-columns:1fr;gap:15px}.goTop h1{font-size:27px}.tripHead h2{font-size:20px}.goList{margin-bottom:12px}.goTop .kicker{font-size:12px}.tripHead{flex-wrap:wrap;padding:16px;gap:10px}.tripHead button{font-size:13px;padding:3px 9px}.travelDays{margin:10px 0}.travelDays button{padding:7px 1px;font-size:14px}.tripHead p{font-size:14px}.goBrief{padding:11px 14px;margin:10px 0 12px}.goBrief p{font-size:14px}.nowCard{padding:15px}.goTools{gap:7px}.goTools button{font-size:14px;padding:6px 10px}.goWrap{width:92%}.dayTools button,.dayTools a{font-size:13px;padding:6px 9px}.driverKo b{font-size:26px}.driverKo{padding:20px 15px}.way .line .placeTitle{font-size:15px}}
 @media(max-width:360px){nav a{font-size:13px}.goWrap{width:94%}.goTop h1{font-size:24px}.tripBtns>*{font-size:14px}.goTop .outline{font-size:13px}.dayTools{gap:5px}.travelDays button{font-size:13px}.way .line{flex-wrap:wrap}}
 @media print{#go{display:none!important}.routePic{display:none}}
-</style><link rel="stylesheet" href="./home.css?v=merge1"><link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./discover.css?v=merge1"></head>
+</style><link rel="stylesheet" href="./home.css?v=trip4"><link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./discover.css?v=trip4"><link rel="stylesheet" href="./couple.css?v=trip4"></head>
 <body><div id="simple" style="padding:12px;text-align:center;background:#fff2ce">若页面未加载，<a href="./read.html" style="text-decoration:underline">打开免脚本阅读版</a> · <a href="./guide.pdf">手机 PDF</a></div>
 <header><div class="wrap bar"><a class="brand" href="#home"><svg width="45" height="42" viewBox="0 0 56 50" aria-hidden="true"><circle cx="31" cy="23" r="16" fill="#ffa335"/><path d="M30 9Q30 0 44 2Q41 11 30 9M29 9Q26 2 20 3Q20 9 29 9" fill="#237f65"/><path d="M2 32Q15 29 23 17Q25 14 29 20L38 30Q42 34 54 35Q40 45 21 40Z" fill="#007e76" stroke="#fff" stroke-width="2"/><path d="M4 40Q13 36 26 42T51 40" fill="none" stroke="#18a59c" stroke-width="3" stroke-linecap="round"/></svg><div>屿见济州<small>JEJU FOR TWO</small></div></a>
 <nav id="nav"><a href="#home">首页</a><a href="#plan">排日程</a><a href="#go">在路上</a><a href="#film">短片</a></nav>
@@ -51,7 +51,7 @@ body{font-size:16px}.brand small{font-size:12px}.link,.fields label,.editable,.m
  <section class="postcard">
   <img src="./images/peak.jpg" alt="城山日出峰与济州东岸">
   <div><span>JEJU &nbsp; / &nbsp; 2026.12.25 — 28</span><h1>一起去济州看海</h1>
-  <p>上海 ⇄ 济州　·　四天三晚　·　两人同行</p><button class="skip" onclick="$('decide').scrollIntoView()">先选去哪 ↓</button></div>
+  <p>上海 ⇄ 济州　·　四天三晚　·　两人同行</p><button class="skip" onclick="$('week').scrollIntoView()">看四天总览 ↓</button></div>
   <button onclick="shareBox()"><i data-i="users"></i> 分享</button>
  </section>
  <div class="homeGrid">
@@ -67,8 +67,14 @@ body{font-size:16px}.brand small{font-size:12px}.link,.fields label,.editable,.m
    <div class="prepActions"><button onclick="pocket.transfer(idx===3?2:0)">机场交通</button><button onclick="pocket.ferry()">牛岛船况</button><button onclick="homeUI.offers()">购物优惠</button><button onclick="pocket.library()">随身资料</button></div>
   </section>
   <section class="chooseCol" id="decide">
-   <section id="dayBoard"></section><div id="stationPlan" class="line"><h2>逐站选吃喝玩乐</h2><button class="link" onclick="editInPlan()">调整顺序</button></div>
-   <div id="homeDays"></div><div id="homeWeather"></div><div id="homeTrip"></div><div id="homeChoices"></div>
+   <section id="week" aria-label="四天行程总览"></section>
+   <div id="stationPlan" class="line"><h2>今天怎么逛</h2><button class="link" onclick="editInPlan()">调整顺序</button></div>
+   <div id="homeDays"></div><div id="homeWeather"></div><div id="homeTrip"></div>
+   <div id="placeFind"><input type="search" id="placeSearch" placeholder="搜索挟才、涯月、礼物、咖啡…" aria-label="搜索备选地点" oninput="homeUI.search(this.value)"><select id="placeArea" aria-label="按区域筛选" onchange="homeUI.region(this.value)"><option>全岛</option><option>市区</option><option>西线</option><option>东线</option><option>南线</option><option>山线</option><option>牛岛</option></select></div>
+   <div id="homeChoices"></div>
+   <div class="jumpBar"><button onclick="$('week').scrollIntoView()">回到四天总览</button><button onclick="itinerary.routes(idx===2?2:1)">比较整日路线 ↓</button></div>
+   <section id="dayBoard"></section>
+   <div class="jumpBar"><button onclick="$('week').scrollIntoView()">回到四天总览</button><button onclick="dayPicker.stops()">返回当天选地点</button></div>
   </section>
  </div>
 </main>
@@ -85,7 +91,7 @@ body{font-size:16px}.brand small{font-size:12px}.link,.fields label,.editable,.m
 <video onplay="$('trailer').pause()" webkit-playsinline x5-playsinline controls playsinline preload="none" id="player" src="./Jeju.mp4"></video>
 <div class="switch"><button class="primary" onclick="switchFilm(false)">中文旁白版</button><button class="outline" onclick="switchFilm(true)">海浪字幕版</button></div><div id="chapters"></div><details class="movieFiles"><summary>旁白、字幕与制作资料</summary><div class="resources"><a href="./Jeju.mp4" download>下载旁白版</a><a href="./narration.txt" download>解说稿</a><a href="./story.html">分镜表</a><a href="./Jeju.srt" download>中文字幕</a></div><p class="small">中文旁白使用 Qwen3-TTS · Serena 合成。无旁白版保留海浪环境声，字幕、解说稿与分镜附件对应旁白版。</p><div id="script"></div></details></section></section></main>
 <footer><div class="wrap line"><span>屿见济州 &nbsp; / &nbsp; JEJU FOR TWO</span><button onclick="pocket.library()">随身资料</button><button onclick="pocket.sources()">来源与授权</button></div></footer>
-<dialog id="modal"><div class="line mhead"><h2 id="mt"></h2><button class="circle" aria-label="关闭" onclick="modal.close()">×</button></div><div id="mb"></div></dialog><section id="print"></section><div id="toast" role="status"></div>
+<dialog id="placesMap" aria-label="查看地点与路线"></dialog><dialog id="modal"><div class="line mhead"><h2 id="mt"></h2><button class="circle" aria-label="关闭" onclick="modal.close()">×</button></div><div id="mb"></div></dialog><section id="print"></section><div id="toast" role="status"></div>
 <script src="./prep.js?v=merge1"></script>
 <script src="./refs.js"></script>
 <script src="./roads.js"></script>
@@ -93,10 +99,13 @@ body{font-size:16px}.brand small{font-size:12px}.link,.fields label,.editable,.m
 <script src="./personal.js?v=merge1"></script>
 <script src="./vendor/leaflet.js"></script>
 <script src="./stories.js?v=trip3"></script>
-<script src="./fares.js?v=cost1"></script>
-<script src="./daypicker.js?v=merge1"></script>
-<script src="./islandmap.js?v=trip3"></script>
-<script src="./home.js?v=merge1"></script>
+<script src="./fares.js?v=trip4"></script>
+<script src="./more.js?v=trip4"></script>
+<script src="./itinerary.js?v=trip4"></script>
+<script src="./next.js?v=trip4"></script>
+<script src="./daypicker.js?v=trip4"></script>
+<script src="./islandmap.js?v=trip4"></script>
+<script src="./home.js?v=trip4"></script>
 <script>// Costs are planning estimates in KRW per person. Empty hours mean no fixed or verified window.
 window.PLACES = [
   {"id":"hotel","name":"济州航空城酒店","ko":"호텔에어시티제주","cat":"住宿","lat":33.489588,"lng":126.492595,"area":"莲洞","mins":25,"cost":0,"open":"","close":"","why":"住在三无路，步行就能逛莲洞商圈。","tip":"给司机看 제주시 삼무로 56。寄存行李时先问好取件时间。","source":"https://www.hotelaircityjeju.com/","status":"房费另计。参考入住 15:00、退房 11:00，以订单为准。"},
@@ -208,6 +217,7 @@ const express111=[[["06:50", "08:16"], ["08:00", "09:26"], ["09:00", "10:26"], [
 // Append only. Shared routes use the original array indices.
 PLACES.push({id:'hotpot',name:'三姓穴海鲜锅 · 莲洞本店',ko:'원조삼성혈해물탕본점',area:'莲洞',lat:33.487989,lng:126.4997695,cat:'晚餐',mins:75,cost:35000,open:'10:00',close:'22:00',why:'两人分一锅热汤，吃完贝类再加面。比吃猪肉面费时，先问排队。',tip:'선덕로5길 20。问小锅 해물탕 소 和末单，电话 064-742-1231。',status:'济州旅游局列 21:00 末单。双人小锅暂按 ₩70,000 预留，以菜单为准。',source:'https://m.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000022696'})
 PLACES.push(...highland)
+installStops()
 pics.snow=photographs.snow.file
 const P=Object.fromEntries(PLACES.map(p=>[p.id,p]))
 const pad=n=>String(n).padStart(2,'0'), clock=t=>(t>=1440?'+'+Math.floor(t/1440)+'天 ':'')+pad(Math.floor(t/60)%24)+':'+pad(t%60), minutes=s=>Number(s.split(':')[0])*60+Number(s.split(':')[1])
@@ -233,6 +243,8 @@ function land(a,b,m,t,ctx){
  if(isWinterBus(a,b))return winterLeg(a,t,ctx.date)
  let island=onUdo(a)&&onUdo(b),d=dist(a,b),km=d*(d>12?1.31:1.39)
  let airport=[a,b].some(p=>p.id==='cju'),msgs=[]
+ if(a!==b&&['han','deli','event1'].includes(a.id)&&['han','deli','event1'].includes(b.id))
+  return {time:8,fee:0,label:'天城内步行与换楼层',msgs}
  if(a.id===b.id||d<.02)return {time:0,fee:0,label:'同一地点',msgs}
  if(m==='coach'||m==='ring')return specialLeg(a,b,m,t,ctx)
  if(a.id==='snow'||b.id==='snow')msgs.push('山路需确认通行。此段仅按距离估算，使用雪花巴士请在高地前后各加汉拿医院站。')
@@ -303,14 +315,21 @@ function calc(day,i,state,k=state.k){
  let begin=Math.max(arr,item.after?minutes(item.after):0,!end&&p.open?minutes(p.open):0)
  let leave=begin+item.stay
  if(!end){
- if(p.close&&leave>minutes(p.close)+(p.open&&minutes(p.close)<minutes(p.open)?1440:0))msgs.push('超过参考闭店时间 '+p.close+'，请缩短或换时段。')
+ const closing=p.id==='event5'&&i===0?'20:00':p.id==='event1'?'22:10':p.close
+ if(closing&&leave>minutes(closing)+(p.open&&minutes(closing)<minutes(p.open)?1440:0))msgs.push('超过参考闭店时间 '+closing+'，请缩短或换时段。')
+ const lastEntry={hallim:990,cheonjeyeon:1010,column:1030,waterfall:1030,snoopy:1020,camellia:1020,museum:1140,nexon:1050,myeongjin:1200}[p.id]
+ if(lastEntry&&begin>lastEntry)msgs.push('已过 '+clock(lastEntry)+' 末次入场或点单时间。')
+ if(p.id==='nexon'&&i===3)msgs.push('周一闭馆，请换项目。')
+ if(p.id==='moiso'&&i===2)msgs.push('周日店休，改到 26 日或换一家。')
+ if(p.id==='moiso'&&i===0)msgs.push('圣诞节可能调整营业，请先致电 064-745-6454。')
  if(p.id==='hotpot'&&begin>1260||p.id==='gas'&&begin>1190||p.id==='cafe'&&begin>1100||p.id==='uni'&&begin>1080||p.id==='sea'&&begin>1170||['forest','aqua'].includes(p.id)&&begin>1020||p.id==='buffet'&&begin>570||p.id==='black'&&begin>1270||p.id==='udon'&&begin>990)msgs.push('可能已过末次入场或点餐时间。');if((p.id==='uni'&&begin<960&&leave>900)||(p.id==='sea'&&begin<1020&&leave>930))msgs.push('与午休时段相交，请核实营业。');if(p.id==='peak'&&begin>960)msgs.push('冬季登峰售票可能已结束，请核验末次入场。')
  if(p.id==='event0'&&i!==0)msgs.push('圣诞村仅开放至 25 日，请移到首晚。')
  if(p.id==='event0'&&begin>1215)msgs.push('20:15 后到场时间较紧，建议换悦广场。')
  if(p.id==='event1'&&Math.ceil(begin/60)*60+10>leave)msgs.push('未完整覆盖整点灯光秀。请调整最早开始时间和停留。')
- if(p.id==='event3'&&(i===3||begin>1020))msgs.push('周一或 17:00 之后请勿安排画廊。')
- if(p.id==='event5'&&![1,2].includes(i))msgs.push('本攻略仅核对了 26–27 日市集安排。')
- if(p.cat==='景点'&&!['rain','aqua','osulloc','innis'].includes(p.id)&&(leave>1050||begin<450))msgs.push('冬季日照约 07:36–17:33，户外游览可能遇到天黑。')
+ if(p.id==='event1'&&begin>=1315)msgs.push('22:00 末场需现场确认，遇大风可能停演。')
+ if(p.id==='event3'&&([0,3].includes(i)||begin>1050))msgs.push('画廊节假日及周一闭馆，26–27 日 17:30 停止入场。')
+ if(p.id==='event5'&&i===0)msgs.push('25 日市集 20:00 结束，落地当晚不建议赶。')
+ if(p.cat==='景点'&&!['rain','aqua','osulloc','innis','museum','nexon'].includes(p.id)&&(leave>1050||begin<450))msgs.push('冬季日照约 07:36–17:33，户外游览可能遇到天黑。')
  if(begin-arr>45)msgs.push('预计需等待 '+(begin-arr)+' 分钟，考虑调整上一站。')
  if(prev.id===p.id)msgs.push('与上一站重复，请确认。')
  if(n<items.length-1){let next=P[items[n+1].id];if(dist(prev,p)+dist(p,next)-dist(prev,next)>38&&!onUdo(p)&&prev.id!==next.id&&dist(prev,next)<15)msgs.push('与前后两站相比绕行较远，建议换到同区域的一天。')}
@@ -318,7 +337,7 @@ function calc(day,i,state,k=state.k){
  }
  const charge=item.cost*2
  let cat=['早餐','午餐','晚餐','咖啡'].includes(p.cat)?1:p.cat==='购物'?3:2
- if(p.id==='dong')cat=1;costs[cat]+=charge;costs[0]+=leg.fee;road+=leg.time
+ if(p.id==='dong'||p.id==='olle')cat=1;costs[cat]+=charge;costs[0]+=leg.fee;road+=leg.time
  rows.push({p,item,end,leg,msgs,arr,begin,leave,charge,from:prev,depart:t})
  msgs.forEach(m=>alerts.push(p.name+' · '+m))
  t=leave;prev=p
@@ -382,9 +401,13 @@ function view(){
  if(id!=='film'){$('player').pause();document.getElementById('trailer')?.pause()}
  drawActive()
  window.scrollTo({top:0,behavior:'instant'})
- if(target==='guide'||target==='udo-cost'){
-  history.replaceState(null,'',location.pathname+location.search+'#home')
+ if(['guide','udo-cost','week','christmas','west'].includes(target)){
+  const anchor={guide:'home','udo-cost':'dayBoard',week:'week',christmas:'stationPlan',west:'dayBoard'}[target]
+  history.replaceState(null,'',location.pathname+location.search+'#'+anchor)
   if(target==='guide')pocket.library()
+  else if(target==='week')$('week').scrollIntoView({behavior:'instant'})
+  else if(target==='christmas')itinerary.shortcut(0)
+  else if(target==='west'){itinerary.routes(1);dayPicker.open(5)}
   else {
    $('dayBoard').scrollIntoView({behavior:'instant'})
    dayPicker.udoBill()
@@ -393,7 +416,8 @@ function view(){
 }
 window.onhashchange=view;document.querySelectorAll('header a').forEach(a=>a.onclick=()=>{if(a.hash===location.hash)view()})
 function pickPlan(k){change(()=>state.k=k);modal.close();toast('已切换至'+routes[k][0]+'，各版本分别保存')}
-function setDay(i){idx=i;render();try{localStorage.setItem(key+'/lastDay',String(i))}catch(e){toast('当前日期仅在本次浏览保留')}}
+function selectDate(i){idx=i;try{localStorage.setItem(key+'/lastDay',String(i))}catch(e){toast('当前日期仅在本次浏览保留')}}
+function setDay(i){selectDate(i);render()}
 function move(n,d){change(()=>{let a=day().items;a.splice(n+d,0,...a.splice(n,1))})}
 function del(n){change(()=>day().items.splice(n,1));toast('已删除，可在行程工具中撤销')}
 function replace(n,id){change(()=>day().items[n]=make(id))}
@@ -491,12 +515,12 @@ let chooseAt,swapping
 function choose(n,swap=false){
  chooseAt=n<0?day().items.length:n;swapping=swap
  let c=swap?P[day().items[n].id].cat:'全部'
- pop((swap?'更换第 '+(n+1)+' 站':'在第 '+(chooseAt+1)+' 位添加')+' · Day '+(idx+1),`<div class="fields"><select aria-label="项目类别" id="category" onchange="results()">${['全部',...cats].map(x=>option(x,x,c)).join('')}</select><input type="search" id="query" placeholder="搜索地点、区域、菜品" oninput="results()"></div><small>按与前后站的距离和跨岛次数排序。下方时间、费用为选定后当天的预计变化，价格为双人合计。</small><section id="results"></section>`)
+ pop((swap?'更换第 '+(n+1)+' 站':'在第 '+(chooseAt+1)+' 位添加')+' · Day '+(idx+1),`<div class="fields"><select aria-label="项目类别" id="category" onchange="results()">${['全部',...cats].map(x=>option(x,x,c)).join('')}</select><input type="search" id="query" placeholder="搜索地点、区域、菜品" oninput="if(this.value)$('category').value='全部';results()"></div><small>按与前后站的距离和跨岛次数排序。下方时间、费用为选定后当天的预计变化，价格为双人合计。</small><section id="results"></section>`)
  results()
 }
 function results(){
  let q=$('query').value.trim().toLowerCase(),c=$('category').value
- let list=ranking(chooseAt,!swapping).filter(p=>(c==='全部'||c===p.cat)&&[p.name,p.ko,p.area,p.why,p.tip].join(' ').toLowerCase().includes(q))
+ let list=ranking(chooseAt,!swapping).filter(p=>(c==='全部'||c===p.cat)&&itinerary.matches(p,q))
  if(q)list.sort((a,b)=>Number(b.name.toLowerCase().includes(q))-Number(a.name.toLowerCase().includes(q)))
  $('results').innerHTML=list.map((p,k)=>{
  let d=structuredClone(day());d.items.splice(chooseAt,+swapping,make(p.id))
@@ -660,8 +684,8 @@ function addEvent(j,d){
 function discover(kind,i=idx){
  const events=kind==='events'&&i!==3,items=events?festivals:benefits
  let order=events?[[0,1,4,2,3,5],[2,5,1,4,3,0],[3,4,5,2,1,0]][i]:[4,3,5,1,2,0]
- pop(events?'圣诞与冬日约会':'优惠与入境政策',`<div class="switch"><button class="${events?'primary':'outline'}" onclick="discover('events',idx===3?0:idx)">节日活动</button><button class="${!events?'primary':'outline'}" onclick="discover('deals')">政策优惠</button></div><p class="muted">12 月 17 日核对 · ${events?'加入后请看当天冲突提醒，市集营业以现场为准。':'优惠实际以适用门店、报名和结算结果为准，未提前从预算扣减。'}</p>`+order.map(j=>{
- const o=items[j],d=events?([0,0,1,2,2,2][j]):0
+ pop(events?'圣诞与冬日约会':'优惠与入境政策',`<div class="switch"><button class="${events?'primary':'outline'}" onclick="discover('events',idx===3?0:idx)">节日活动</button><button class="${!events?'primary':'outline'}" onclick="discover('deals')">政策优惠</button></div><p class="muted">${events?'12 月 21 日':'12 月 17 日'}核对 · ${events?'加入后请看当天冲突提醒，市集营业以现场为准。':'优惠实际以适用门店、报名和结算结果为准，未提前从预算扣减。'}</p>`+order.map(j=>{
+ const o=items[j],d=events?(j===0?0:[3,5].includes(j)?(i===1?1:2):j===2&&i===0?1:i):0
  return `<article class="pick info"><h3>${o.title}</h3>${events?'<p class="evtime">'+o.when+'</p><p>'+o.price+'</p>':''}<p>${o.why}</p><p>${o.action}</p>${events?'<p class="muted">'+o.where+'</p>':''}<small>${o.status}</small><div class="resources"><a target="_blank" href="${esc(o.url)}">去官方页面</a>${events?'<a target="_blank" href="'+mapLink(P['event'+j])+'">地图定位</a>':j===3?'<a target="_blank" href="https://store.emart.com/branch/view.do?id=1048">门店休息日</a>':''}</div>${events?'<button class="outline full" onclick="addEvent('+j+','+d+')">＋ 加入 '+dates[d]+'</button>':''}</article>`
  }).join(''))
 }
@@ -746,7 +770,7 @@ function tripView(){
  const hasSnow=d.trail.includes(P.snow)
  const hero=hasSnow?'snow':hasBoat?'coast':isStart?'market':isLast?'airport':d.trail.some(x=>x.id==='peak')?'sunrise':d.trail.some(x=>x.id==='aewol')?'aewol':'hamdeok'
  const shortName=p=>p.name.replace(' · 济州总店','').replace(' · 济州店','')
- const heading=isStart?'上海出发，夜抵莲洞':isLast?'退房、提货与返沪':hasSnow?'1100 高地与市区':hasBoat?'城山港与牛岛':d.trail.some(p=>p.id==='aqua')?'城山东线 · 室内游':d.trail.some(p=>p.id==='rain')?'济州市内慢逛':d.trail.some(p=>p.id==='osulloc')?'茶园与西海岸':d.trail.some(p=>p.id==='peak')?'城山东岸':d.trail.some(p=>p.id==='aewol')?'涯月与老城':'市区美食与购物'
+ const heading=isStart?'上海出发，夜抵莲洞':isLast?'退房、提货与返沪':hasSnow?'1100 高地与市区':hasBoat?'城山港与牛岛':d.trail.some(p=>p.id==='aqua')?'城山东线 · 室内游':d.trail.some(p=>p.id==='rain')?'济州市内慢逛':d.trail.some(p=>p.id==='osulloc')?'茶园与西海岸':d.trail.some(p=>p.id==='peak')?'城山东岸':itinerary.summary(d,idx)
  const alertAction=isStart?'圣诞夜换线':isLast?'退税提货顺序':hasBoat?'停航或改坐公交':'风雨天怎么改'
 
  const dock=d.rows.find(r=>r.leg.out)
@@ -762,7 +786,7 @@ function tripView(){
  `<h2>${isLast?'已到机场，记得留时间提货':'今天的路线走完了'}</h2><p>${isLast?'上海落地后入境、取行李、过海关，按已选方式返家。':'进度保存在这台设备上，可以继续看明天的行程。'}</p><div class="line"><button class="outline" onclick="mark(0)">重置进度</button>${isLast?'<button class="primary" onclick="airportCard()">查看机场流程</button>':'<button class="primary" onclick="chooseTripDay('+(idx+1)+')">看明天</button>'}</div>`
  $('journey').innerHTML=`<div class="goTop"><div><div class="kicker">JEJU　/　${routes[state.k][0]}</div><h1>随身行程</h1></div><div class="tools">${historyStack.length?'<button class="link" onclick="undo()">撤销</button>':''}<button class="outline" onclick="editInPlan()">编辑当天</button></div></div>
  <div class="travelDays">${dates.map((x,i)=>`<button onclick="chooseTripDay(${i})" aria-pressed="${i===idx}">${x.replace(' ','<br>')}</button>`).join('')}</div>
- <div class="tripHead" style="background-image:linear-gradient(95deg,#002b32ed,#002b3280 66%,#002b3220),url('${pics[hero]}')"><div><h2>${heading}</h2><p>${day().items.length} 站 · 交通含候车 ${Math.floor(d.road/60)?Math.floor(d.road/60)+' 小时 ':''}${d.road%60?d.road%60+' 分':d.road?'':'0 分'}</p></div><div class="dayTools"><button onclick="fares.showDay(idx)">${fares.rmb(d.total)} · 费用明细</button><button onclick="weatherDetail(idx)">${w.area} ${w.a}~${w.b}°C · ${w.w}</button></div></div>
+ <div class="tripHead" style="background-image:linear-gradient(95deg,#002b32ed,#002b3280 66%,#002b3220),url('${isStart||isLast||hasBoat?pics[hero]:itinerary.cover(d,idx)}')"><div><h2>${heading}</h2><p>${day().items.length} 站 · 交通含候车 ${Math.floor(d.road/60)?Math.floor(d.road/60)+' 小时 ':''}${d.road%60?d.road%60+' 分':d.road?'':'0 分'}</p></div><div class="dayTools"><button onclick="fares.showDay(idx)">${fares.rmb(d.total)} · 费用明细</button><button onclick="weatherDetail(idx)">${w.area} ${w.a}~${w.b}°C · ${w.w}</button></div></div>
  <section class="goBrief"><p>${startNote}</p><div class="line"><button onclick="${isLast?'airportCard()':'alternatives()'}" class="link">${alertAction}　›</button>${reference}</div></section>
  <div class="onRoute"><div><article class="nowCard">${focus}</article>
  <div class="goTools"><button onclick="driver('hotel')">${ic('pin')} 回酒店</button><button onclick="phrases()">中韩对照</button><button onclick="priceTool()">购物比价</button><button onclick="pocket.help()">紧急求助</button></div>
@@ -963,7 +987,7 @@ function sendPic(indices){
  document.querySelectorAll('.routePic').forEach((img,i)=>$('picDownload'+i).href=img.src)
 }
 function dayTitle(d,i){
- return i===0?'抵达济州':i===3?'启程回家':d.rows.some(r=>r.p.id==='snow')?'高地看雪':d.rows.some(r=>r.leg.ship)?'牛岛往返':d.trail.some(p=>p.lng>126.83)?'东线':d.trail.some(p=>p.lng<126.36)?'西线':'市区与周边'
+ return i===0?'抵达济州':i===3?'启程回家':d.rows.some(r=>r.p.id==='snow')?'高地看雪':d.rows.some(r=>r.leg.ship)?'牛岛往返':d.trail.some(p=>p.lat<33.28)?'西归浦南岸':d.trail.some(p=>p.id==='camellia'||p.id==='event5')?'西南花园':d.trail.some(p=>p.lng>126.70)?'东线':d.trail.some(p=>p.lng<126.36)?'西线':'市区与周边'
 }
 
 function delayed(){

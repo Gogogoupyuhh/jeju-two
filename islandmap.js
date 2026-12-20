@@ -1,43 +1,60 @@
 const islandMap=(()=>{
- let map,box,points,markers=[],line,observer
- const coords=p=>[p.lat,p.lng]
- function fit(){
-  map.fitBounds(points.map(coords),{paddingTopLeft:[55,55],paddingBottomRight:[58,65],maxZoom:16,animate:false})
+ let map,pins,entries,selected,observer,settings,mode,focusLine
+ const pos=p=>[p.lat,p.lng]
+ const sheet=()=>document.getElementById('placesMap')
+ function close(){
+  if(sheet().open)sheet().close()
  }
- function full(){
-  const root=box.parentElement
-  root.classList.toggle('wideMap')
-  const open=root.classList.contains('wideMap')
-  document.body.classList.toggle('mapOpen',open)
-  root.querySelector('.wideButton').textContent=open?'退出大图':'放大地图'
-  map.invalidateSize();fit()
+ function cleanup(){
+  observer.disconnect()
+  map.remove()
+  map=null
+  sheet().replaceChildren()
  }
- function close(){if(document.body.classList.contains('mapOpen'))full()}
- document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
+ function all(){
+  map.fitBounds(entries.map(x=>pos(x.p)),{paddingTopLeft:[50,76],paddingBottomRight:[50,50],maxZoom:16,animate:false})
+ }
+ function segment(){
+  if(selected===0){all();return}
+  const origin=mode==='near'?0:selected-1
+  map.fitBounds([pos(entries[origin].p),pos(entries[selected].p)],{paddingTopLeft:[54,80],paddingBottomRight:[56,62],maxZoom:17,animate:false})
+ }
  function place(){
   const occupied=[]
-  // Keep each original pin anchored when two nearby places share a pixel.
-  markers.forEach(({button,leader},i)=>{
-   const xy=map.latLngToLayerPoint(coords(points[i]))
-   let pin=xy
-   for(let n=0;n<60&&occupied.some(p=>p.distanceTo(pin)<39);n++){
-    const a=n*Math.PI/4,r=43+Math.floor(n/8)*19
-    pin=xy.add([Math.cos(a)*r,Math.sin(a)*r])
+  pins.forEach(({pin,leader},i)=>{
+   const coords=pos(entries[i].p),xy=map.latLngToLayerPoint(coords)
+   let at=xy
+   for(let n=0;n<96&&occupied.some(pt=>pt.distanceTo(at)<39);n++){
+    const a=n*Math.PI/4,r=43+Math.floor(n/8)*22
+    at=xy.add([Math.cos(a)*r,Math.sin(a)*r])
    }
-   occupied.push(pin)
-   const ll=map.layerPointToLatLng(pin)
-   button.setLatLng(ll)
-   leader.setLatLngs([coords(points[i]),ll])
+   occupied.push(at)
+   const ll=map.layerPointToLatLng(at)
+   pin.setLatLng(ll)
+   leader.setLatLngs([coords,ll])
   })
  }
- function mount(node,pts,n){
-  if(map){observer.disconnect();map.remove()}
-  box=node;points=pts;markers=[]
-  const panel=box.parentElement
-  map=L.map(box,{zoomControl:false,scrollWheelZoom:false,attributionControl:false,zoomAnimation:false,minZoom:8,maxZoom:18})
-  L.control.zoom({position:'topleft',zoomInTitle:'放大一级',zoomOutTitle:'缩小一级'}).addTo(map)
-  L.control.attribution({prefix:false}).addTo(map).addAttribution('<a target="_blank" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>')
-  fit()
+ function locate(which,pan=true){
+  selected=which
+  const {p,line,pic,more}=entries[which]
+  pins.forEach(({pin},i)=>{
+   const active=i===which
+   pin.getElement().classList.toggle('focused',active)
+   pin.getElement().setAttribute('aria-pressed',String(active))
+   pin.setZIndexOffset(active?1000:0)
+  })
+  if(pan)map.panTo(pos(p),{animate:false})
+  if(mode==='near')focusLine.setLatLngs([pos(entries[0].p),pos(p)])
+  $('mapStops').innerHTML=entries.map((x,i)=>`<button aria-pressed="${i===selected}" onclick="islandMap.locate(${i})">${i||'起'} · ${esc(x.title)}</button>`).join('')
+  const active=$('mapStops').children[which]
+  $('mapStops').scrollLeft=active.offsetLeft-($('mapStops').clientWidth-active.offsetWidth)/2
+  $('mapInfo').innerHTML=`<div class="pinLead">${pic?`<img src="${pic}" alt="">`:''}<div><b>${esc(p.name)}</b><p>${esc(line)}</p></div></div>
+   <div class="mapAct"><a href="${mapLink(p)}" target="_blank" rel="noopener">Naver 导航</a>
+    <button class="primary" onclick="islandMap.use()">${esc(more)}</button></div>`
+  pins.forEach(({pin})=>pin.unbindTooltip())
+  pins[which].pin.bindTooltip(esc(entries[which].title),{permanent:true,direction:'top',offset:[0,-20],className:'pinTag'}).openTooltip()
+ }
+ function basemap(){
   const base=map.createPane('island')
   base.style.zIndex=170;base.style.pointerEvents='none'
   L.polygon(coast.map(([lng,lat])=>[lat,lng]),{pane:'island',weight:1,color:'#9bc6bd',fillColor:'#e9efd9',fillOpacity:1,interactive:false}).addTo(map)
@@ -46,51 +63,50 @@ const islandMap=(()=>{
   shape.setAttribute('preserveAspectRatio','none')
   shape.innerHTML=`<path d="${udoShore}" fill="#e9efd9"/><g fill="none">${[...cityRoads,udoRoads].map((d,i)=>`<path d="${d}" stroke="${i===2?'#efc373':'#fff'}" stroke-width="${i===2?4:2}" vector-effect="non-scaling-stroke"/>`).join('')}</g>`
   L.svgOverlay(shape,[[33.49-3600/111000,126.49-5000/93000],[33.49+5000/111000,126.49+47000/93000]],{pane:'island',interactive:false}).addTo(map)
-  line=L.polyline([],{weight:3,dashArray:'6 6',color:'#c46119',interactive:false}).addTo(map)
-  pts.forEach((p,i)=>{
-   const ll=coords(p)
-   const leader=L.polyline([],{color:'#365954',weight:1.6,interactive:false}).addTo(map)
+  if(location.protocol!=='https:'){$('mapSource').textContent='离线方位图 · 连线表示顺序';return}
+  const label=$('mapSource')
+  const layer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:8,maxZoom:18,keepBuffer:1,updateWhenIdle:true,referrerPolicy:'strict-origin-when-cross-origin'})
+  layer.on('tileload',()=>label.textContent='拖动或双指缩放 · 连线仅示方向')
+  layer.on('tileerror',()=>label.textContent='部分道路未加载 · 保留地点方位')
+  layer.addTo(map)
+ }
+ function switchTo(next){
+  mode=next
+  entries=settings[mode]
+  const first=mode==='day'?Math.min(settings.at+1,entries.length-1):settings.choice+1
+  $('mapTabs').innerHTML=Object.keys(settings).filter(k=>Array.isArray(settings[k])).map(k=>`<button onclick="islandMap.switchTo('${k}')" aria-pressed="${k===mode}">${k==='day'?'当天路线':'附近备选'}</button>`).join('')
+  if(map){observer.disconnect();map.remove()}
+  map=L.map('realMap',{zoomControl:false,attributionControl:false,zoomAnimation:false,minZoom:8,maxZoom:18})
+  L.control.attribution({prefix:false}).addTo(map).addAttribution('<a target="_blank" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>')
+  L.control.zoom({position:'bottomright',zoomInTitle:'放大一级',zoomOutTitle:'缩小一级'}).addTo(map)
+  all();basemap()
+  focusLine=L.polyline([],{weight:3,dashArray:'5 6',color:'#cf642b',interactive:false}).addTo(map)
+  if(mode==='day')L.polyline(entries.map(x=>pos(x.p)),{weight:3,dashArray:'6 7',color:'#15786d',interactive:false}).addTo(map)
+  pins=entries.map(({p,title},i)=>{
+   const ll=pos(p),leader=L.polyline([],{color:'#365954',weight:1.6,interactive:false}).addTo(map)
    L.circleMarker(ll,{radius:3,color:'#08524e',fillOpacity:1,interactive:false}).addTo(map)
-   const button=L.marker(ll,{icon:L.divIcon({html:i||'起点',className:'jejuMarker'+(i?'':' startMarker'),iconSize:[36,36]}),title:p.name,keyboard:true,riseOnHover:true}).addTo(map)
-   button.getElement().setAttribute('aria-label','地图 · '+p.name)
-   button.on('click',()=>{if(i)homeUI.select(i-1);else fit()})
-   markers.push({button,leader})
+   const pin=L.marker(ll,{icon:L.divIcon({html:i||'起点',className:'jejuMarker'+(i?'':' startMarker'),iconSize:[36,36]}),title,keyboard:true,riseOnHover:true}).addTo(map)
+   pin.getElement().setAttribute('aria-label','地图 · '+title)
+   pin.on('click',()=>locate(i))
+   return {pin,leader}
   })
   map.on('zoomend moveend',place)
-  map.on('focus',()=>map.scrollWheelZoom.enable())
-  map.on('blur',()=>map.scrollWheelZoom.disable())
-  place();focus(n)
-  const hint=panel.querySelector('.mapHint')
-  const size=new ResizeObserver(()=>{map.invalidateSize({pan:false})})
-  size.observe(node)
-  const inView=new IntersectionObserver(entries=>{
-   if(!entries.some(e=>e.isIntersecting))return
-   inView.disconnect()
-   if(location.protocol!=='https:'){hint.textContent='离线方位图 · 可双指缩放';return}
-   const layer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:8,maxZoom:18,keepBuffer:1,updateWhenIdle:true,referrerPolicy:'strict-origin-when-cross-origin'})
-   layer.on('tileload',()=>hint.textContent='拖动或双指缩放 · 虚线为方向')
-   layer.on('tileerror',()=>hint.textContent='部分街道未载入 · 保留方位图')
-   layer.addTo(map)
-  })
-  inView.observe(node)
-  observer={disconnect(){size.disconnect();inView.disconnect()}}
+  place();locate(first,false)
+  const current=map
+  observer=new ResizeObserver(()=>{current.invalidateSize({pan:false});place()})
+  observer.observe($('realMap'))
+  map.invalidateSize({pan:false});all()
  }
- function focus(n){
-  markers.forEach(({button},i)=>{
-   const active=i===n+1
-   button.getElement().classList.toggle('focused',active)
-   button.getElement().setAttribute('aria-pressed',String(active))
-   button.setZIndexOffset(active?1000:0)
-  })
-  line.setLatLngs([coords(points[0]),coords(points[n+1])])
-  const pt=points[n+1]
-  if(!map.getBounds().pad(-.08).contains(coords(pt)))map.panTo(coords(pt),{animate:false})
-  box.parentElement.querySelector('.mapName').textContent=(n+1)+' · '+pt.name
+ function open(data,initial){
+  settings=data
+  const d=sheet()
+  d.innerHTML=`<div class="mapHead"><div id="mapTabs"></div><button class="circle" aria-label="关闭地图" onclick="islandMap.close()">×</button></div>
+  <div class="mapCanvas"><div id="realMap" aria-label="地图"></div><div class="mapFit"><button onclick="islandMap.all()">全览</button><button onclick="islandMap.segment()">放大这段</button></div></div>
+  <div class="mapBase"><small id="mapSource">正在加载街道 · 可双指缩放</small><div id="mapStops"></div><div id="mapInfo"></div></div>`
+  d.onclose=cleanup
+  d.showModal()
+  switchTo(initial)
  }
- function show(points,n){
-  const node=$('realMap')
-  if(node!==box)mount(node,points,n)
-  else focus(n)
- }
- return {show,fit,full,close}
+ function use(){const act=entries[selected].action;close();act()}
+ return {open,close,all,locate,use,switchTo,segment}
 })()

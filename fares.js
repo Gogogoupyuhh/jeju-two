@@ -3,7 +3,7 @@ const fares=(()=>{
  const rmb=n=>'¥'+n.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})
  const money=krw=>rmb(krw/state.rate)
  const duration=m=>m<60?m+' 分钟':Math.floor(m/60)+' 小时'+(m%60?' '+m%60+' 分':'')
- const short=p=>({hotel:'航空城酒店',cju:'济州机场',halla:'汉拿医院站',port:'城山港',udo:'牛岛天津港',jeol:'黑沙滩',beach:'西滨白沙',shilla:'新罗免税店',olive:'莲洞 Olive Young',ice:'花生冰淇淋',udon:'Seom Sonai',market:'酒店便利店',aewol:'涯月汉潭步道',buffet:'酒店早餐'}[p.id]||p.name.split(' · ')[0])
+ const short=p=>({hyeop:'挟才海滩',geum:'金陵海滩',woljeong:'月汀里',column:'柱状节理带',camellia:'山茶花之丘',museum:'ARTE 光影馆',olle:'偶来市场',han:'天城 HAN',alice:'爱丽丝手作店',event1:'天城灯光秀',hotel:'航空城酒店',cju:'济州机场',halla:'汉拿医院站',port:'城山港',udo:'牛岛天津港',jeol:'黑沙滩',beach:'西滨白沙',shilla:'新罗免税店',olive:'莲洞 Olive Young',ice:'花生冰淇淋',udon:'Seom Sonai',market:'酒店便利店',aewol:'涯月汉潭步道',buffet:'酒店早餐'}[p.id]||p.name.split(' · ')[0])
  function describe(l){
   if(!l.ship)return l.label+' · '+l.time+' 分钟'
   const wait=l.time-l.landTime-15
@@ -26,7 +26,7 @@ const fares=(()=>{
  }
  function approach(x){
   const rows=x.r.rows
-  const target=['jeol','snow','peak','aewol','shilla'][x.id]
+  const target=['jeol','snow','peak','aewol','shilla','hyeop','camellia','column','woljeong','museum'][x.id]
   const n=rows.findIndex(y=>y.p.id===target)
   const stop=rows[n],start=rows[0].depart,legs=rows.slice(0,n+1)
   const arrival=stop.arr-start

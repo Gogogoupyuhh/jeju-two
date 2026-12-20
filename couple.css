@@ -1,0 +1,175 @@
+/* Daily decisions */
+#week,#stationPlan,#dayBoard,#placeFind,#recommend,#homeTrip{scroll-margin-top:12px}
+#week{padding:19px 21px 10px;background:#fff;border-radius:20px;border:1px solid #dce6df}
+.weekRows{margin:10px 0 0}
+.weekRow,.weekMain,.weekFoot,.jumpBar,#placeFind,.afterLink,.afterFilters,.afterCommit,.pinLead,.mapHead,.mapAct,#mapTabs,#mapStops,.routeRegions{display:flex;gap:10px;align-items:center}
+.weekRow{padding:10px 0;justify-content:space-between;border-bottom:1px solid var(--line)}
+.weekMain{flex:1;min-width:0;text-align:left}
+.weekMain img{width:76px;height:58px;object-fit:cover;flex:none;border-radius:11px}
+.weekMain b{display:block;line-height:1.5;font-weight:650;font-size:16px;overflow-wrap:anywhere}
+.weekMain small{display:block;color:#548379;font-weight:550;margin-bottom:3px}
+.weekAction{padding:9px 14px;border-radius:10px;background:#e4f3ec;color:#0d6259;white-space:nowrap;font-size:14px;font-weight:650;min-height:42px}
+.weekRow:first-child .weekAction{color:#963d1a;background:#ffecd6}
+.weekFoot,.jumpBar{justify-content:space-between}
+.weekFoot{font-size:14px;color:#637873;padding-top:6px}
+.weekFoot button,.jumpBar button{color:var(--sea);font-weight:650;min-height:40px;font-size:14px}
+#stationPlan{margin:24px 0 0}
+#home .underRail{gap:10px}
+#home .underRail small{flex:1}
+.underRail button,.underRail a{min-height:34px;display:inline-flex;align-items:center}
+#placeFind{margin:20px 0 13px}
+#placeFind input,#home #placeFind select{border:1px solid #c9dad4;background:white;border-radius:12px;font-size:16px;min-height:44px;padding:9px 12px}
+#placeFind input{flex:1;min-width:0}
+#home #placeFind select{font-size:15px;padding:9px 7px;color:var(--deep)}
+#homeChoices{border-top:0;margin-top:0;padding:0}
+.filters button{min-height:38px}
+#shortlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:10px}
+#shortlist button{text-align:left;min-width:0;padding:10px;gap:11px;align-items:center}
+#shortlist button>div{min-width:0}
+#shortlist b{font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+#home #shortlist button>span{width:75px;height:90px;border-radius:10px;background:#e7f1ed;display:grid;color:#187369;overflow:hidden;position:relative;box-shadow:none}
+#shortlist img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.placeThumb i{position:absolute;background:#06302ecd;left:0;bottom:0;font:11px/1.6 sans-serif;color:white;padding:0 6px;border-radius:0 6px 0 0}
+#shortlist button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #e0a67d}
+#shortlist .tinyWhy{font-size:14px;color:#176360}
+#shortlist em.issue{background:#fbe4d5;color:#973817}
+#shortlist .noPhoto svg{width:27px;height:27px}
+.mapFoot{margin:12px 0}
+#home .openMap{display:flex;gap:6px;align-items:center;justify-content:center;padding:8px 18px;min-height:42px;width:auto;background:white;border:1px solid #a4cdc3;border-radius:27px;color:#06625b;font:600 14px/1.5 "Microsoft YaHei",sans-serif}
+.mapFoot div button{width:40px;height:40px;color:#135a53}
+.noResults{padding:16px;text-align:center;color:var(--muted)}
+.noResults button{color:var(--sea);font-weight:600}
+.recTop button{flex:none}
+.jumpBar{margin:12px 0 30px}
+#dayBoard{border:0;margin:0;padding:18px 0 0;border-top:1px solid var(--line)}
+.routeRegions{overflow:auto;gap:6px;margin:13px 0}
+.routeRegions button,.afterFilters button{flex:1;white-space:nowrap;font-weight:600;padding:8px 11px;border-radius:22px;background:white;color:#426760;font-size:14px;border:1px solid #cfdfd7}
+#dayBoard .dayOpt img{object-position:center}
+#dayBoard .dayOpt .toFirst{font-size:15px}
+/* Evening options */
+.yuletide{margin-top:10px;border:1px solid #ebcda9;background:#fff4e6;padding:14px 16px;border-radius:15px;color:#6f351c}
+.yuletide b{font-size:16px}
+#home .yuletide button{color:white;font-weight:bold;border-radius:11px;background:#9d4724;flex:none;padding:9px 14px;font-size:14px}
+#home .yuletide button:hover{color:white;background:#843414}
+.yuletide p{font-size:14px;margin:7px 0 0}
+.afterLink{background:#e8f4ed;padding:12px 14px;border-radius:11px;color:#0a6258;justify-content:space-between;font-size:15px;width:100%;text-align:left;margin-top:12px}
+.afterLink b{flex:none;font-size:14px}
+.eveningFrom{padding:13px 15px;border-radius:12px;background:#edf6f1}
+.eveningFrom p{margin:5px 0 0;font-size:14px}
+.afterFilters{margin-top:14px}
+.afterFilters button[aria-pressed=true]{color:white;background:#0b625b}
+.afterNote,.afterIdea small{font-size:14px;color:#516d65}
+.afterIdea{border-top:1px solid #dbe4e0;margin-top:17px;padding-top:17px}
+.afterIdea h3{font-size:18px}
+.afterIdea em{font-style:normal;font-size:13px;flex:none;color:#94431e;padding:4px 8px;background:#ffefd7;border-radius:8px}
+.afterIdea p{font-size:15px;line-height:1.65}
+.afterIdea .issue{color:#94411d}
+.routeJump{font-size:15px;font-weight:600;color:#106257;background:#f1f7f4;border-radius:10px;padding:10px 13px}
+.afterIdea details{margin:8px 0;padding:7px 0;border:none;box-shadow:none}
+.afterIdea summary{font-size:14px;color:#116c62}
+.afterCommit{justify-content:space-between;margin-top:6px}
+.afterCommit span{font-weight:650}
+.afterCommit small{display:block;color:#647c76;font-weight:400}
+.afterCommit button{font-size:15px;padding:11px 16px}
+/* An opt-in map, with all browsing controls in one sheet */
+#placesMap{padding:0;width:min(940px,96vw);height:min(900px,94dvh);max-height:96dvh;max-width:100%;overflow:hidden;background:white}
+#placesMap[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.mapHead{padding:10px 15px;justify-content:space-between;background:white}
+#mapTabs{border-radius:14px;background:#ecf2ef;gap:2px;padding:4px}
+#mapTabs button{min-height:36px;font-weight:bold;padding:6px 15px;font-size:15px;border-radius:11px}
+#mapTabs [aria-pressed=true]{background:white;box-shadow:0 2px 6px #173a3a20;color:#076959}
+.mapCanvas{min-height:0;position:relative;isolation:isolate}
+#placesMap #realMap{position:absolute;inset:0;height:100%;width:100%;min-height:0;z-index:0}
+.mapFit{position:absolute;top:12px;left:11px;display:flex;align-items:center;gap:6px;padding:10px 14px;background:white;color:var(--sea);box-shadow:0 2px 6px #233d422a;border-radius:20px;font-size:14px;font-weight:600;z-index:2}
+#realMap .leaflet-control-zoom{border-radius:14px;border:0;overflow:hidden;box-shadow:0 3px 13px #06202b30}
+#realMap .leaflet-control-zoom a{height:42px;line-height:42px;width:43px;color:#143d3a}
+#realMap .pinTag{background:#183c38;color:white;border:0;box-shadow:0 2px 7px #073c382a;padding:6px 10px;border-radius:10px;font:bold 14px/1.55 "Microsoft YaHei",sans-serif}
+#realMap .pinTag:before{border-top-color:#183c38}
+.mapBase{background:#fff;position:relative;padding:8px 14px 12px;border-top:1px solid #ccded5}
+#mapSource{font-size:12px;color:#546d67}
+#mapStops{position:relative;overflow:auto;margin:8px -14px;padding:2px 14px;gap:7px;scrollbar-width:thin}
+#mapStops button{flex:none;font-size:14px;background:#eff4f1;color:#29574e;font-weight:600;border-radius:23px;padding:7px 13px}
+#mapStops button[aria-pressed=true]{color:#fff;background:#0b6860}
+.pinLead{align-items:center}
+.pinLead img{width:65px;height:63px;object-fit:cover;border-radius:12px}
+.pinLead b{font-size:17px;line-height:1.35}
+.pinLead p{margin:4px 0 0;font-size:14px;color:#48615c}
+.mapAct{margin-top:11px}
+.mapAct>*{border-radius:12px;text-align:center;padding:10px 8px;flex:1;font-size:15px;font-weight:bold}
+.mapAct a{background:#e5f4ed;color:#0c6359}
+@media(max-width:1100px){#home #shortlist button>span{width:60px;height:84px}#shortlist button{gap:8px}}
+@media(max-width:900px){
+ .prepCol{margin-bottom:14px}
+ .weekMain img{width:60px;height:52px}
+ #home #shortlist button>span{width:72px;height:88px}
+}
+@media(max-width:700px){
+ #week{padding:15px 13px 8px;border-radius:16px}
+ .weekRow{gap:6px;padding:10px 0}
+ .weekMain{gap:9px}
+ .weekMain img{width:51px;height:51px}
+ .weekMain b{font-size:14px;line-height:1.5}
+ #home .weekMain small{font-size:12px}
+ .weekAction{padding:8px 10px;font-size:13px}
+ .weekFoot,.weekFoot button,.jumpBar button{font-size:13px}
+ .weekFoot{gap:5px}
+ #home .underRail{gap:8px;flex-wrap:wrap;line-height:1.4}
+ .underRail small{white-space:nowrap}
+ .yuletide{padding:11px 12px}
+ .yuletide b{font-size:15px}
+ .yuletide p{font-size:13px}
+ #home .yuletide button{font-size:13px;padding:8px 10px}
+ #homeChoices .decisionHeading h3{font-size:17px}
+ #shortlist{grid-template-columns:1fr;gap:8px}
+ #shortlist button{gap:11px;padding:9px}
+ #shortlist button>div{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+ #shortlist button b,#shortlist .tinyWhy{flex-basis:100%}
+ #home #shortlist small{font-size:13px;line-height:1.5}
+ #home #shortlist .tinyWhy{font-size:14px}
+ .routeRegions{gap:4px}
+ .routeRegions button{min-height:36px;padding:6px 3px;font-size:13px}
+ .afterLink,.afterLink b{font-size:14px}
+ .afterLink{padding:11px;gap:5px}
+ #placesMap{border-radius:0;width:100vw;height:100dvh;max-height:100dvh;max-width:100vw}
+ .mapHead{padding-top:max(9px,env(safe-area-inset-top))}
+ .mapBase{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .afterFilters button{font-size:14px;padding:8px 5px}
+}
+@media(max-width:365px){
+ .weekMain img{width:37px;height:46px}
+ .weekMain b{font-size:13px}
+ .weekAction{font-size:12px;padding:6px}
+ #home #shortlist button>span{width:54px;height:78px}
+ .afterLink{flex-wrap:wrap}
+ .weekFoot{flex-wrap:wrap;gap:0}
+}
+@media(max-height:560px){
+ .pinLead img,#mapSource{display:none}
+ .mapHead,.mapBase{padding-top:4px;padding-bottom:4px}
+ #mapStops{margin-block:2px}.mapAct{margin-top:4px}
+ .pinLead b,.pinLead p{font-size:13px}
+}
+.comboEntry{display:block;text-align:left;width:100%;padding:12px 14px;border-radius:12px;border:1px solid #efd0aa;color:#713f19;background:#fff4e5;margin-top:12px}
+.comboEntry span{display:block;font-size:14px;color:#85603a}
+#home .afterLink b{white-space:nowrap}
+#home #shortlist button small{font-variant-numeric:tabular-nums}
+#home .weekRows .weekMain b{line-height:1.55}
+#home .weekRow:first-child .weekAction:hover{color:#763615}
+.mapFit{padding:0;gap:0;overflow:hidden}
+.mapFit button{padding:11px 14px;font-weight:600}
+.mapFit button+button{border-left:1px solid #e1e9e6}
+.mapFit button:active{background:#e4f5ed}
+#home .compareBar .openMap{font-size:14px;padding:8px 12px}
+.afterIdea>.issue{display:block;padding:4px 0}
+@media(max-width:420px){
+ #home .compareBar span{min-width:0;overflow-wrap:anywhere}
+ .compareBar .openMap{flex:none}
+ #home .weekMain b{font-size:14px}
+ #home .weekMain img{width:45px;height:48px}
+}
+
+.yuletide.afterMeal{background:#edf6f0;border-color:#ccdfd5;color:#14524b}
+#home .yuletide.afterMeal button{background:#106459}
+#home .daySwitch button{min-height:44px}
+#dayBoard .routeRegions{position:sticky;top:74px;z-index:3;background:#f7f8f5;padding:8px 0;margin:7px 0}
+@media(max-width:850px){#dayBoard .routeRegions{top:96px}}
