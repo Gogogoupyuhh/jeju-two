@@ -54,13 +54,14 @@ const homeUI=(()=>{
  function mapView(initial='near'){
   const d=dayData()
   function point(p,line,more,action){return {p,title:shortName(p),pic:picture(p),line,more,action}}
+  const distance=(a,b)=>dist(a,b)<1?Math.round(dist(a,b)*1000)+' 米':dist(a,b).toFixed(1)+' 公里'
   const start=initialFrom=>point(initialFrom,'从这里出发','给司机看',()=>driver(initialFrom.id))
   const dayPoints=[start(d.rows[0].from),...d.rows.map((r,n)=>point(r.p,
     `${clock(r.arr)} 到 · ${r.leg.label} ${r.leg.time} 分 · ${fares.money(r.leg.fee)}`,
     r.end?'给司机看':'调整这站',()=>{if(r.end)driver(r.p.id);else{chooseSlot(n);$('homeTrip').scrollIntoView()}}))]
   const data={day:dayPoints,at:focus,choice:selected}
   if(items.length)data.near=[start(items[0].r.from),...items.map((x,n)=>point(x.p,
-   `从${shortName(x.r.from)} · 直线 ${dist(x.r.from,x.p).toFixed(1)} 公里 · ${legName(x.r.leg)} ${x.r.leg.time} 分 · 交通 ${fares.money(x.r.leg.fee)}`,
+   `从${shortName(x.r.from)}出发 · 直线 ${distance(x.r.from,x.p)}\n${legName(x.r.leg)} ${x.r.leg.time} 分钟 · 双人交通 ${fares.money(x.r.leg.fee)}`,
    '看推荐理由',()=>inspect(n)))]
   islandMap.open(data,initial)
  }

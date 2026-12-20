@@ -33,12 +33,29 @@ const islandMap=(()=>{
    pin.setLatLng(ll)
    leader.setLatLngs([coords,ll])
   })
+  tag()
+ }
+ function tag(){
+  // The label can sit above or below a pin. Leave the start and neighboring pins tappable.
+  const pin=pins[selected].pin
+  const {x,y}=map.latLngToContainerPoint(pin.getLatLng())
+  const size=map.getSize(),half=Math.min(96,entries[selected].title.length*7+14)
+  const clear=sign=>x>half&&x<size.x-half&&y+sign*42>16&&y+sign*42<size.y-16&&pins.every(({pin:other},i)=>{
+   const p=map.latLngToContainerPoint(other.getLatLng())
+   return selected===i||Math.abs(p.x-x)>half+20||Math.abs(p.y-y-sign*42)>38
+  })
+  const sign=clear(-1)?-1:clear(1)?1:0
+  const direction=sign<0?'top':'bottom'
+  if(sign&&pin.getTooltip()?.options.direction===direction)return
+  pin.unbindTooltip()
+  if(sign)pin.bindTooltip(esc(entries[selected].title),{permanent:true,direction,offset:[0,sign*20],className:'pinTag'}).openTooltip()
  }
  function locate(which,pan=true){
   selected=which
   const {p,line,pic,more}=entries[which]
   pins.forEach(({pin},i)=>{
    const active=i===which
+   if(!active)pin.unbindTooltip()
    pin.getElement().classList.toggle('focused',active)
    pin.getElement().setAttribute('aria-pressed',String(active))
    pin.setZIndexOffset(active?1000:0)
@@ -51,8 +68,7 @@ const islandMap=(()=>{
   $('mapInfo').innerHTML=`<div class="pinLead">${pic?`<img src="${pic}" alt="">`:''}<div><b>${esc(p.name)}</b><p>${esc(line)}</p></div></div>
    <div class="mapAct"><a href="${mapLink(p)}" target="_blank" rel="noopener">Naver 导航</a>
     <button class="primary" onclick="islandMap.use()">${esc(more)}</button></div>`
-  pins.forEach(({pin})=>pin.unbindTooltip())
-  pins[which].pin.bindTooltip(esc(entries[which].title),{permanent:true,direction:'top',offset:[0,-20],className:'pinTag'}).openTooltip()
+  tag()
  }
  function basemap(){
   const base=map.createPane('island')
@@ -73,7 +89,7 @@ const islandMap=(()=>{
  function switchTo(next){
   mode=next
   entries=settings[mode]
-  const first=mode==='day'?Math.min(settings.at+1,entries.length-1):settings.choice+1
+  selected=mode==='day'?Math.min(settings.at+1,entries.length-1):settings.choice+1
   $('mapTabs').innerHTML=Object.keys(settings).filter(k=>Array.isArray(settings[k])).map(k=>`<button onclick="islandMap.switchTo('${k}')" aria-pressed="${k===mode}">${k==='day'?'当天路线':'附近备选'}</button>`).join('')
   if(map){observer.disconnect();map.remove()}
   map=L.map('realMap',{zoomControl:false,attributionControl:false,zoomAnimation:false,minZoom:8,maxZoom:18})
@@ -91,7 +107,7 @@ const islandMap=(()=>{
    return {pin,leader}
   })
   map.on('zoomend moveend',place)
-  place();locate(first,false)
+  place();locate(selected,false)
   const current=map
   observer=new ResizeObserver(()=>{current.invalidateSize({pan:false});place()})
   observer.observe($('realMap'))

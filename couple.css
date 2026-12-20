@@ -84,7 +84,8 @@
 #realMap .leaflet-control-zoom{border-radius:14px;border:0;overflow:hidden;box-shadow:0 3px 13px #06202b30}
 #realMap .leaflet-control-zoom a{height:42px;line-height:42px;width:43px;color:#143d3a}
 #realMap .pinTag{background:#183c38;color:white;border:0;box-shadow:0 2px 7px #073c382a;padding:6px 10px;border-radius:10px;font:bold 14px/1.55 "Microsoft YaHei",sans-serif}
-#realMap .pinTag:before{border-top-color:#183c38}
+#realMap .pinTag{max-width:190px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#realMap .pinTag:before{display:none}
 .mapBase{background:#fff;position:relative;padding:8px 14px 12px;border-top:1px solid #ccded5}
 #mapSource{font-size:12px;color:#546d67}
 #mapStops{position:relative;overflow:auto;margin:8px -14px;padding:2px 14px;gap:7px;scrollbar-width:thin}
@@ -173,3 +174,4 @@
 #home .daySwitch button{min-height:44px}
 #dayBoard .routeRegions{position:sticky;top:74px;z-index:3;background:#f7f8f5;padding:8px 0;margin:7px 0}
 @media(max-width:850px){#dayBoard .routeRegions{top:96px}}
+.pinLead p{white-space:pre-line}
