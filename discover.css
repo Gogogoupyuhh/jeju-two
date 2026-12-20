@@ -1,0 +1,61 @@
+#dayBoard{margin-bottom:28px;padding-bottom:25px;border-bottom:1px solid #d3e3db}
+.daySwitch,.wake,.mapTools{display:flex;gap:7px}
+.daySwitch{margin:12px 0}
+.daySwitch button,.wake button{flex:1;border-radius:10px;padding:11px 3px;background:#e5ede8;font-size:15px;font-weight:600}
+#dayBoard button[aria-pressed=true]{color:white;background:#105553}
+.dayAdvice{padding:11px 15px;background:#fdf0da;border-radius:12px;color:#754316;margin:0 0 17px;font-size:15px}
+.dayAdvice .link{display:inline-block}
+.wake{margin:9px 0}
+.dayNote{color:#386059;font-size:15px}
+.dayOptions{display:grid;gap:10px;margin:13px 0}
+.dayOpt{position:relative;display:grid;grid-template-columns:132px 1fr;gap:15px;align-items:stretch;border:1px solid #d9e5de;border-radius:17px;background:white;text-align:left;padding:11px}
+.dayOpt:hover{border-color:#64978c}
+.dayOpt img{height:100%;width:100%;min-height:112px;position:absolute;inset:0;object-fit:cover;border-radius:11px}
+.dayOpt>div:first-child{position:relative;min-height:112px}
+.dayOpt strong{font-size:17px}
+.dayOpt p{margin:3px 0 6px;font-size:15px}
+.dayOpt em{font-style:normal;font-size:13px;color:#954619;background:#ffedcf;border-radius:6px;padding:3px 6px;margin-left:6px;display:inline-block}
+.dayOpt b,.dayOpt small{display:block;font-size:14px;line-height:1.7}
+.dayOpt b{color:#076959}
+.decisionTip{background:#edf5ef;border-radius:13px;padding:13px;margin:12px 0}
+.dayRoute>div{display:flex;gap:15px;align-items:flex-start;border-bottom:1px solid #d8e8df;padding:10px 0}
+.dayRoute time{font-weight:600;color:#087b71}
+.scene{margin:11px 0 17px}
+.scene button{width:100%}
+.scene img{display:block;width:100%;object-fit:cover;border-radius:14px;height:clamp(175px,22vw,310px)}
+.scene figcaption{font-size:13px;color:#526e67;margin-top:5px}
+#home .recCard>h3{font-size:21px}
+.reasonBox{margin-top:9px;font-size:16px}
+.reasonBox>b,.tinyWhy{color:#0a685f}
+.reasonBox .tradeoff{color:#79522b}
+#home .reasonBox p{font-size:16px}
+#home .reasonBox .smallLinks{gap:15px}
+.mapPane{display:flex;flex-direction:column;position:relative;min-width:0;background:white;overflow:hidden;border:1px solid #ccddd5;border-radius:15px;isolation:isolate}
+#realMap{flex:auto;min-height:265px;position:relative;background:#c3e4e9;z-index:0;overflow:hidden}
+.mapTools{position:absolute;right:9px;top:9px;z-index:2}
+.mapTools button{background:white;color:#0e5f53;font-weight:600;font-size:14px;box-shadow:0 2px 6px #173a3a26;padding:7px 10px;border-radius:9px}
+.mapName{text-align:left;font-size:15px;padding:8px 13px 0;color:#115d54;font-weight:bold}
+.mapHint{padding:1px 13px 8px}
+#realMap .jejuMarker{display:grid;place-items:center;border-radius:50%;border:2px solid white;background:#0e776f;font:bold 16px Arial;color:white;box-shadow:0 2px 6px #082a3e57}
+#realMap .jejuMarker.startMarker{border-radius:9px;background:#163a40;font:600 13px "Microsoft YaHei",sans-serif}
+#realMap .jejuMarker.focused{background:#cc571b;box-shadow:0 0 0 7px #f8a86575,0 2px 6px #3d230b4f}
+#realMap .leaflet-control-attribution{font-size:11px}
+body.mapOpen{overflow:hidden}
+.mapPane.wideMap{position:fixed;inset:0;z-index:30;border:none;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+#shortlist button{min-width:0;padding:10px}
+#shortlist .tinyWhy{line-height:1.45;margin:3px 0}
+@media(max-width:700px){
+ .daySwitch button,.wake button{padding:9px 0;font-size:14px}
+ .dayOpt{grid-template-columns:84px 1fr;gap:10px;padding:9px}
+ .dayOpt em{margin:3px 0;font-size:12px}
+ .dayOpt strong{display:block;font-size:16px}
+ .dayOpt p,.dayAdvice,.dayNote{font-size:14px}
+ #dayBoard .dayOpt b,#dayBoard .dayOpt small{font-size:13px;line-height:1.55}
+ #shortlist button{padding:8px 5px;gap:6px}
+ .mapPane:not(.wideMap) #realMap{min-height:255px}
+ .mapName{padding-top:6px}
+ .scene img{height:200px}
+ #home .reasonBox p{font-size:15px}
+ .dayOpt img{object-position:50% 50%}
+}
+@media(max-width:380px){.dayOpt{grid-template-columns:72px 1fr}.dayOpt strong{font-size:15px}#dayBoard .dayOpt b{font-size:12px}}

@@ -17,6 +17,15 @@ const personal=(()=>{
   records=cache.records;pending=cache.pending
   persist();renderList()
   if(!online){$('prepStatus').textContent='离线版 · 仅保存在本机';return}
+  if(location.hash.startsWith('#prep=')){
+   const snapshot=location.hash.slice(6)
+   history.replaceState(null,'',location.pathname+location.search+'#home')
+   pop('收到一份清单', '<p>导入后会合并对方的清单修改，相同事项以对方发来的版本为准。</p><button class="primary full" id="loadSnapshot">导入这份清单</button><p id="taskError" role="alert"></p>')
+   $('loadSnapshot').onclick=()=>{
+    try{restore(new Blob([Uint8Array.from(atob(snapshot),x=>x.charCodeAt(0))]))}
+    catch(e){$('taskError').textContent='清单链接不完整，请重新发送。'}
+   }
+  }
   sync()
   setInterval(()=>{if(!document.hidden)sync()},18000)
   window.addEventListener('online',sync)
@@ -164,8 +173,18 @@ const personal=(()=>{
  function backup(){
   pop('备份我的清单',`<p>网页版会同步清单，拿到链接的人都能查看和编辑。不要填证件号等隐私信息。离线版仅在本机保存。</p>
    <button class="primary full" onclick="personal.exportFile()">下载清单备份</button>
+   <button class="outline full" onclick="personal.copyList()">复制清单给对方</button><p id="copyListStatus" role="status"></p>
+   <small>如果一直显示待同步，可把这份快照发给对方，打开后点导入。链接包含你的清单修改，请只发给同行的人。</small>
    <p>导入会合并到现有清单，同一项以备份为准。</p>
    <input type="file" accept=".json,application/json" onchange="personal.restore(this.files[0])"><p id="taskError" role="alert"></p>`)
+ }
+ async function copyList(){
+  const payload=btoa(Array.from(new TextEncoder().encode(JSON.stringify({jejuPrep:1,records})),n=>String.fromCharCode(n)).join(''))
+  const url='https://gogogoupyuhh.github.io/jeju-two/index.html?v=trip3#prep='+payload
+  const status=$('copyListStatus')
+  if(url.length>7600){status.textContent='修改较多，请下载备份文件发送。';return}
+  try{await navigator.clipboard.writeText(url);status.textContent='已复制这份清单的链接。'}
+  catch(e){status.innerHTML='<textarea readonly aria-label="清单链接"></textarea>';status.firstChild.value=url;status.firstChild.select()}
  }
  function exportFile(){download('济州岛-我的清单.json',JSON.stringify({jejuPrep:1,records}),'application/json')}
  async function restore(file){
@@ -179,9 +198,9 @@ const personal=(()=>{
       ['checked','deleted','urgent'].some(k=>k in r&&typeof r[k]!=='boolean')||
       (('title' in r||!base.has(id))&&(typeof r.title!=='string'||!r.title.trim()||r.title.length>90||typeof r.detail!=='string'||r.detail.length>1500)))throw Error('事项格式错误')
    }
-   records={...records,...data.records}
+   records=merge(records,data.records)
    saveList();renderList();modal.close();toast('备份已导入')
   }catch(e){$('taskError').textContent='无法导入。'+e.message}
  }
- return {setup,sync,tick,toggle,manage,edit,remove,reset,recover,trash,backup,exportFile,restore}
+ return {setup,sync,copyList,tick,toggle,manage,edit,remove,reset,recover,trash,backup,exportFile,restore}
 })()
