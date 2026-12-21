@@ -25,7 +25,7 @@ const tripPrep = [
   {
     name: '支付、网络与 App',
     items: [
-      { id: 'card', title: '境外可刷的实体卡', detail: '查境外消费开关、额度和手续费，刷卡优先选韩元结算。两人分开放卡，遇到店家不收扫码支付时可直接刷卡。' },
+      { id: 'card', title: '境外可刷的实体卡', detail: '查境外消费开关、额度和手续费，刷卡优先选韩元结算。两人分开放卡。想用 Olive Young 的万事达返现，出发前在官方页面核对卡别并激活。' },
       { id: 'cash', title: '小面额韩元', detail: '两人可先备 ₩80,000–120,000，用于交通卡、市场和应急。通过银行或正规网点换汇。', url: 'https://www.boc.cn/cn/common/whpj.html', source: '中国银行牌价' },
       { id: 'data', title: '韩国上网流量', detail: '分别选漫游包或当地上网卡，确认生效时间覆盖四天。买 eSIM 前查手机型号、热点和通话支持。落地后切到正确的数据卡，关闭另一张卡的数据漫游和自动切换。' },
       { id: 'sms', title: '国内号码收验证码', detail: '向运营商确认国际漫游和短信接收。用当地卡上网时，把移动数据指定给当地卡。' },
@@ -67,8 +67,8 @@ const tripPrep = [
     items: [
       { id: 'arrival', title: '给入境留足时间', detail: '17:45 落地后，入境、提行李和过海关预留 45–90 分钟。若航班延误，先联系酒店保留房间。' },
       { id: 'tmoney', title: '每人一张 T-money', detail: '卡费另计，建议先用韩元现金各充 ₩10,000。坐远程急行前查余额，牛岛船票和岛上巴士另备钱。', url: 'https://chinese.visitkorea.or.kr/svc/contents/infoBscView.do?menuSn=479&vcontsId=140878', source: '韩国观光公社交通卡指南' },
-      { id: 'airportbus', title: '确认 365 路方向', detail: '在机场坐往 제주한라대학교 方向的车，到 은남동 下。站台以现场为准，行李多可直接去出租车候车区。', url: 'https://bus.jeju.go.kr/search/realTimeBusLocation', source: '济州公交实时位置' },
-      { id: 'tap', title: '上下车刷同一张卡', detail: '上车刷卡，到站前按铃，下车再刷。换乘用同一张卡。急行车下车可能补里程差价，上车前查余额。' },
+      { id: 'airportbus', title: '确认 365 路方向', detail: '在机场坐往 제주한라대학교 方向的车，到 은남동 下。先查订单有没有含接送机，未确认就按自费安排。带大箱优先打车，站台以现场为准。', url: 'https://bus.jeju.go.kr/search/realTimeBusLocation', source: '济州公交实时位置' },
+      { id: 'tap', title: '上下车刷同一张卡', detail: '开口饮料先喝完。上车刷卡，到站前按铃，下车再刷。换乘用同一张卡。急行车下车可能补里程差价，上车前查余额。' },
       { id: 'service', title: '查假日班次与停运', detail: '圣诞节和周末看假日时刻表，确认站牌方向和实时到站。遇风雪绕行，先重查路线再去等车。', url: 'https://bus.jeju.go.kr/', source: '济州公交信息系统' }
     ]
   },
@@ -86,7 +86,7 @@ const tripPrep = [
   {
     name: '购物与退税',
     items: [
-      { id: 'shop', title: '结账问退税', detail: '看 Tax Refund 标志，出示护照。参与门店符合条件的商品单笔满 ₩15,000 可申请。门店即退须单笔低于 ₩1,000,000，整趟累计不超过 ₩5,000,000。', url: 'https://chinese.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248765', source: '韩国观光公社退税指南' },
+      { id: 'shop', title: '结账问退税', detail: '结账前出示护照。便利店先找 Immediate Tax Refund 标识。参与门店符合条件的商品单笔满 ₩15,000 可申请。门店即退须单笔低于 ₩1,000,000，整趟累计不超过 ₩5,000,000。', url: 'https://chinese.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248765', source: '韩国观光公社退税指南' },
       { id: 'receipts', title: '分开收好退税单', detail: '未当场退税的购物记得索取退税单，连同小票放好。已即时退税或免税购买的商品不用重复申请。' },
       { id: 'sealed', title: '待退税商品不拆封', detail: '离境前别拆封或试用。整理行李时放在容易拿出的地方，便于海关查验。' },
       { id: 'pickup', title: '保存免税提货凭证', detail: '按订单确认提货点、时间和所需证件。标出需过安检和出境审查后再领取的订单，预留排队时间。' },
@@ -100,7 +100,7 @@ const tripPrep = [
       { id: 'ridehome', title: '约好去机场的车', detail: '建议 08:00 打车，争取 08:30 前到济州机场三层国际出发厅。坐公交建议 07:20 出发，风雪或多笔退税再提前。', urgent: true },
       { id: 'checkout', title: '退房前交叉查房', detail: '检查保险箱、插座、浴室、冰箱和床头。取回寄存物，确认两本护照都在再交房卡。' },
       { id: 'inspection', title: '托运前办退税查验', detail: '先向值机人员说明箱内有待退税商品。带护照、登机牌、退税单和实物，按三层 5 号门附近海关指引办完再交箱。', urgent: true, url: 'https://chinese.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=489&vcontsId=248765', source: '济州机场退税位置指南' },
-      { id: 'refund', title: '出境后领退款', detail: '按单据和现场指示找三层 16 号登机口附近的退税柜台。核对退税金额和到账方式，保留回执。' },
+      { id: 'refund', title: '出境后领退款', detail: '按单据找三层 16 号登机口附近的退税柜台。比较两种币的净退款，核对到账方式，保留回执。' },
       { id: 'boarding', title: '提货后核对登机口', detail: '11:35 起飞，争取 10:35 前到登机口。核对航显和登机牌，来不及购物或退税时优先登机。' },
       { id: 'home', title: '浦东取行李、申报', detail: '预计上海时间 12:10 落地。切回北京时间。丢失、破损要在离开提取区前登记。鲜果、肉制品不要带回国，需申报就走申报通道。' }
     ]

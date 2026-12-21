@@ -175,3 +175,22 @@
 #dayBoard .routeRegions{position:sticky;top:74px;z-index:3;background:#f7f8f5;padding:8px 0;margin:7px 0}
 @media(max-width:850px){#dayBoard .routeRegions{top:96px}}
 .pinLead p{white-space:pre-line}
+/* Shopping and in-trip tips */
+.mcDeal{border:1px solid #c7e0d8;background:#f1f8f4;padding:17px 18px;border-radius:16px}
+.mcDeal h3{color:#0a554f;font-size:19px;margin-top:5px}
+.mcDeal p,.checkout p,.coastChoice p{font-size:15px;line-height:1.7}
+.mcDeal small,.checkout small{font-size:13px;color:#506e64}
+.mcDeal .primary{display:flex;min-height:44px;justify-content:center;font-size:15px;text-align:center;margin:12px 0 5px}
+.mcDeal details,.checkout details,.nowCard details,.reference .rideRules{padding:11px 0 0;border:0;border-top:1px solid #d1e3db;border-radius:0;margin:12px 0 0;background:none;box-shadow:none}
+.mcDeal summary,.checkout summary,.nowCard summary,.reference .rideRules summary{font-weight:600;color:#0b665b;font-size:15px}
+.checkout{padding:18px 3px 21px}
+.checkout a,.nowCard details a{color:#07695f;text-decoration:underline}
+#mcPaid,#refundForm input{display:block;width:100%;min-width:0;margin-top:5px;padding:10px 12px;font-size:16px;border:1px solid #abc6bc;border-radius:9px;background:white}
+#refundForm .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.noteResult:not(:empty){background:#fff1db;color:#714018;padding:11px 12px;margin:12px 0 6px;border-radius:12px;line-height:1.6;font-weight:600;font-size:15px}
+.coastLink{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;gap:5px 12px;flex-wrap:wrap;padding:12px 15px;border-radius:12px;background:#e3f1ed;color:#0d5d58;font-size:15px}
+.coastLink span{font-size:14px}
+.coastChoice>div:first-child{display:flex;align-items:center;gap:12px}
+.coastChoice img{width:86px;height:70px;border-radius:11px;object-fit:cover}
+#go .afterLink{margin:12px 0}
+@media(max-width:420px){.mcDeal{padding:13px 14px}.mcDeal h3{font-size:18px}.coastChoice img{width:72px}.coastChoice>div:first-child{font-size:14px}}

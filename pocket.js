@@ -1,6 +1,8 @@
 // Shared quick references. The homepage and the travel view open the same content.
 const pocket=(()=>{
  const shortcuts={
+  card:['万事达激活与购物优惠','homeUI.offers()'],
+  tap:['行李与饮料乘车提醒','pocket.transfer(1)'],
   visa:['免签与签证提醒','pocket.entry()'],
   paper:['查看酒店韩文地址',"driver('hotel')"],
   hotel:['给司机看酒店地址',"driver('hotel')"],
@@ -18,7 +20,7 @@ const pocket=(()=>{
   home:['浦东落地后回家','pocket.transfer(3)'],
   pickup:['提货位置与时间','airportCard()'],
   inspection:['查看退税与托运顺序','airportCard()'],
-  refund:['机场退款位置','airportCard()']
+  refund:['比较退款币种','travelNotes.payout()']
  }
  function linkFor(id){
   const action=shortcuts[id]
@@ -67,6 +69,7 @@ const pocket=(()=>{
    body=`<section><b>出租车 · 约 20 分钟</b><p>${arrival?'按 1 层出租车标识排队，上车出示酒店韩文地址。':'请酒店前台叫车，目的地选济州机场国际出发层。'} 两人同车估 ₩6,000–10,000，候车时间另留。</p>
     <button class="outline full" onclick="driver('${arrival?'hotel':'cju'}')">给司机看${arrival?'酒店地址':'机场名称'}</button></section>
     <section><b>365 路 · 含等车和步行约 40 分钟</b><p>${arrival?'到达层 5 号门外找 ⑥ 站台（노형·연동），坐往 제주한라대학교 方向的车。在 은남동 下车，步行去酒店。':'在 은남동 站找往 도호동、제주국제공항 方向的一侧，确认途经济州机场，在 제주국제공항 下车，上三层。'}</p><p>刷卡两人约 ₩2,300。核对现场站台、方向与到站时间。</p></section>
+    ${travelNotes.airportRide()}
     <div class="smallLinks">${sourceFor('hotel')}${sourceFor('airportbus')}${sourceLink('https://www.airport.co.kr/jeju/cms/frCon/index.do?CONTENTS_NO=1&MENU_ID=140','机场公交线路')}</div>
     ${arrival?'<button class="outline full" onclick="pocket.entry()">入境手续</button>':'<button class="outline full" onclick="airportCard()">退税和提货顺序</button>'}`
   }

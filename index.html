@@ -42,7 +42,7 @@ body{font-size:16px}.brand small{font-size:12px}.link,.fields label,.editable,.m
 @media(max-width:850px){nav{justify-content:space-around;gap:4px}#go .goWrap{padding-top:16px}.onRoute{grid-template-columns:1fr;gap:15px}.goTop h1{font-size:27px}.tripHead h2{font-size:20px}.goList{margin-bottom:12px}.goTop .kicker{font-size:12px}.tripHead{flex-wrap:wrap;padding:16px;gap:10px}.tripHead button{font-size:13px;padding:3px 9px}.travelDays{margin:10px 0}.travelDays button{padding:7px 1px;font-size:14px}.tripHead p{font-size:14px}.goBrief{padding:11px 14px;margin:10px 0 12px}.goBrief p{font-size:14px}.nowCard{padding:15px}.goTools{gap:7px}.goTools button{font-size:14px;padding:6px 10px}.goWrap{width:92%}.dayTools button,.dayTools a{font-size:13px;padding:6px 9px}.driverKo b{font-size:26px}.driverKo{padding:20px 15px}.way .line .placeTitle{font-size:15px}}
 @media(max-width:360px){nav a{font-size:13px}.goWrap{width:94%}.goTop h1{font-size:24px}.tripBtns>*{font-size:14px}.goTop .outline{font-size:13px}.dayTools{gap:5px}.travelDays button{font-size:13px}.way .line{flex-wrap:wrap}}
 @media print{#go{display:none!important}.routePic{display:none}}
-</style><link rel="stylesheet" href="./home.css?v=trip4"><link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./discover.css?v=trip4"><link rel="stylesheet" href="./couple.css?v=trip4b"></head>
+</style><link rel="stylesheet" href="./home.css?v=trip4"><link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./discover.css?v=trip4"><link rel="stylesheet" href="./couple.css?v=shop21"></head>
 <body><div id="simple" style="padding:12px;text-align:center;background:#fff2ce">若页面未加载，<a href="./read.html" style="text-decoration:underline">打开免脚本阅读版</a> · <a href="./guide.pdf">手机 PDF</a></div>
 <header><div class="wrap bar"><a class="brand" href="#home"><svg width="45" height="42" viewBox="0 0 56 50" aria-hidden="true"><circle cx="31" cy="23" r="16" fill="#ffa335"/><path d="M30 9Q30 0 44 2Q41 11 30 9M29 9Q26 2 20 3Q20 9 29 9" fill="#237f65"/><path d="M2 32Q15 29 23 17Q25 14 29 20L38 30Q42 34 54 35Q40 45 21 40Z" fill="#007e76" stroke="#fff" stroke-width="2"/><path d="M4 40Q13 36 26 42T51 40" fill="none" stroke="#18a59c" stroke-width="3" stroke-linecap="round"/></svg><div>屿见济州<small>JEJU FOR TWO</small></div></a>
 <nav id="nav"><a href="#home">首页</a><a href="#plan">排日程</a><a href="#go">在路上</a><a href="#film">短片</a></nav>
@@ -92,10 +92,10 @@ body{font-size:16px}.brand small{font-size:12px}.link,.fields label,.editable,.m
 <div class="switch"><button class="primary" onclick="switchFilm(false)">中文旁白版</button><button class="outline" onclick="switchFilm(true)">海浪字幕版</button></div><div id="chapters"></div><details class="movieFiles"><summary>旁白、字幕与制作资料</summary><div class="resources"><a href="./Jeju.mp4" download>下载旁白版</a><a href="./narration.txt" download>解说稿</a><a href="./story.html">分镜表</a><a href="./Jeju.srt" download>中文字幕</a></div><p class="small">中文旁白使用 Qwen3-TTS · Serena 合成。无旁白版保留海浪环境声，字幕、解说稿与分镜附件对应旁白版。</p><div id="script"></div></details></section></section></main>
 <footer><div class="wrap line"><span>屿见济州 &nbsp; / &nbsp; JEJU FOR TWO</span><button onclick="pocket.library()">随身资料</button><button onclick="pocket.sources()">来源与授权</button></div></footer>
 <dialog id="placesMap" aria-label="查看地点与路线"></dialog><dialog id="modal"><div class="line mhead"><h2 id="mt"></h2><button class="circle" aria-label="关闭" onclick="modal.close()">×</button></div><div id="mb"></div></dialog><section id="print"></section><div id="toast" role="status"></div>
-<script src="./prep.js?v=merge1"></script>
+<script src="./prep.js?v=shop21"></script>
 <script src="./refs.js"></script>
 <script src="./roads.js"></script>
-<script src="./pocket.js?v=merge1"></script>
+<script src="./pocket.js?v=shop21"></script>
 <script src="./personal.js?v=merge1"></script>
 <script src="./vendor/leaflet.js"></script>
 <script src="./stories.js?v=trip3"></script>
@@ -103,9 +103,10 @@ body{font-size:16px}.brand small{font-size:12px}.link,.fields label,.editable,.m
 <script src="./more.js?v=trip4"></script>
 <script src="./itinerary.js?v=trip4"></script>
 <script src="./next.js?v=trip4"></script>
-<script src="./daypicker.js?v=trip4"></script>
+<script src="./daypicker.js?v=shop21"></script>
 <script src="./islandmap.js?v=trip4b"></script>
-<script src="./home.js?v=trip4b"></script>
+<script src="./travelnotes.js?v=shop21"></script>
+<script src="./home.js?v=shop21"></script>
 <script>// Costs are planning estimates in KRW per person. Empty hours mean no fixed or verified window.
 window.PLACES = [
   {"id":"hotel","name":"济州航空城酒店","ko":"호텔에어시티제주","cat":"住宿","lat":33.489588,"lng":126.492595,"area":"莲洞","mins":25,"cost":0,"open":"","close":"","why":"住在三无路，步行就能逛莲洞商圈。","tip":"给司机看 제주시 삼무로 56。寄存行李时先问好取件时间。","source":"https://www.hotelaircityjeju.com/","status":"房费另计。参考入住 15:00、退房 11:00，以订单为准。"},
@@ -401,10 +402,12 @@ function view(){
  if(id!=='film'){$('player').pause();document.getElementById('trailer')?.pause()}
  drawActive()
  window.scrollTo({top:0,behavior:'instant'})
- if(['guide','udo-cost','week','christmas','west'].includes(target)){
-  const anchor={guide:'home','udo-cost':'dayBoard',week:'week',christmas:'stationPlan',west:'dayBoard'}[target]
+ if(['guide','udo-cost','week','christmas','west','shopping','refund'].includes(target)){
+  const anchor={shopping:'home',refund:'home',guide:'home','udo-cost':'dayBoard',week:'week',christmas:'stationPlan',west:'dayBoard'}[target]
   history.replaceState(null,'',location.pathname+location.search+'#'+anchor)
   if(target==='guide')pocket.library()
+  else if(target==='shopping')homeUI.offers()
+  else if(target==='refund')travelNotes.payout()
   else if(target==='week')$('week').scrollIntoView({behavior:'instant'})
   else if(target==='christmas')itinerary.shortcut(0)
   else if(target==='west'){itinerary.routes(1);dayPicker.open(5)}
@@ -781,6 +784,7 @@ function tripView(){
  <p class="legDesc">${row.leg.time?clock(row.depart)+' 从'+shortName(row.from)+'出发 · '+row.leg.label+' · '+row.leg.time+' 分 · '+fares.money(row.leg.fee)+'（'+won(row.leg.fee)+'）' :'就在这里 · '+row.p.tip}</p>
  ${row.leg.detail?'<p>'+row.leg.detail+'</p>':''}
  ${row.msgs.map(m=>'<p class="warn">'+m+'</p>').join('')}
+ ${travelNotes.forJourney(row)}
  <div class="tripBtns"><button onclick="driver('${row.p.id}')">${ic('users')} ${row.leg.label.includes('出租车')?'给司机看':'韩文地点'}</button><a target="_blank" rel="noopener" href="${mapLink(row.p)}">${ic('pin')} 打开地图</a></div>
  <div class="nextActions"><button onclick="mark(${current+1})" class="primary">${ic('check')}${row.end?'已抵达':'逛完了，去下一站'}</button>${current?'<button class="link" onclick="mark('+(current-1)+')">退回一站</button>':''}</div>${row.depart<1440?'<button class="link full" onclick="delayed()">改为实际出发时间</button>':''}`:
  `<h2>${isLast?'已到机场，记得留时间提货':'今天的路线走完了'}</h2><p>${isLast?'上海落地后入境、取行李、过海关，按已选方式返家。':'进度保存在这台设备上，可以继续看明天的行程。'}</p><div class="line"><button class="outline" onclick="mark(0)">重置进度</button>${isLast?'<button class="primary" onclick="airportCard()">查看机场流程</button>':'<button class="primary" onclick="chooseTripDay('+(idx+1)+')">看明天</button>'}</div>`
@@ -810,7 +814,7 @@ function driver(id){
  pop('出示目的地',`<div class="driver"><p>${p.name}</p><div class="driverKo" lang="ko"><b id="destko">${guidance[id]||p.ko}</b><div>여기로 가 주세요.</div></div><p>请送我们到这里，谢谢。</p><div class="tripBtns"><button onclick="copyKorean('destko')">复制韩文</button><a target="_blank" rel="noopener" href="${mapLink(p)}">打开地图</a></div><p id="copyState" role="status"></p><p>${p.tip}</p><small>上车前请核对地图上的分店和地址。牛岛上的地点请向当地巴士司机或售票员确认。</small></div>`)
 }
 function phrases(){
- const words=[['问船','今天往返都开吗？最后一班从哪个港口、几点出发？','오늘 우도 왕복 운항하나요? 돌아오는 마지막 배는 어느 항구에서 몇 시에 출발하나요?'],['坐车','去这里的车在哪里坐？','여기로 가는 버스는 어디서 타나요?'],['等位','两个人大概要等多久？','두 명인데 얼마나 기다려야 하나요?'],['点菜','可以少放点辣吗？','덜 맵게 해 주실 수 있나요?'],['试色','可以试一下这个颜色吗？','이 색상 테스트해 봐도 될까요?'],['退税','可以在店里直接退税吗？','여기서 바로 세금 환급을 받을 수 있나요?'],['提货','明天上午 11:35 的济州国际航班，现在买还来得及提货吗？','내일 오전 11시 35분 제주 출발 국제선인데 지금 구매하면 공항에서 인도받을 수 있나요?'],['值机','行李箱里有退税商品，请问要先去海关查验吗？','가방 안에 세금 환급 물품이 있어요. 먼저 세관 확인을 받아야 하나요?'],['求助','我需要中文翻译。','중국어 통역 부탁드립니다.']]
+ const words=[['问船','今天往返都开吗？最后一班从哪个港口、几点出发？','오늘 우도 왕복 운항하나요? 돌아오는 마지막 배는 어느 항구에서 몇 시에 출발하나요?'],['坐车','去这里的车在哪里坐？','여기로 가는 버스는 어디서 타나요?'],['等位','两个人大概要等多久？','두 명인데 얼마나 기다려야 하나요?'],['饮料','能带这杯饮料上车吗？','이 음료를 들고 타도 되나요?'],['行李','这个箱子能带上车吗？','이 캐리어를 가지고 타도 되나요?'],['点菜','可以少放点辣吗？','덜 맵게 해 주실 수 있나요?'],['还餐盘','托盘放在哪里？','쟁반은 어디에 반납하면 될까요?'],['赠品','这款还有赠品吗？','이 제품은 아직 사은품이 있나요?'],['刷卡','请用韩元结算。','원화로 결제해 주세요.'],['领退税款','韩元和人民币分别能拿到多少？','원화와 위안화로 각각 얼마를 받을 수 있나요?'],['试色','可以试一下这个颜色吗？','이 색상 테스트해 봐도 될까요?'],['退税','可以在店里直接退税吗？','여기서 바로 세금 환급을 받을 수 있나요?'],['提货','明天上午 11:35 的济州国际航班，现在买还来得及提货吗？','내일 오전 11시 35분 제주 출발 국제선인데 지금 구매하면 공항에서 인도받을 수 있나요?'],['值机','行李箱里有退税商品，请问要先去海关查验吗？','가방 안에 세금 환급 물품이 있어요. 먼저 세관 확인을 받아야 하나요?'],['求助','我需要中文翻译。','중국어 통역 부탁드립니다.']]
  pop('给对方看 · 中韩对照','<div id="copyState" role="status"></div>'+words.map(([a,b,c],i)=>`<div class="phrase"><div class="line"><b>${a}</b><button class="link" onclick="copyKorean('talk${i}');this.textContent='已选韩文'">复制</button></div><p>${b}</p><p id="talk${i}" lang="ko">${c}</p></div>`).join(''))
 }
 
@@ -826,7 +830,9 @@ function airportSteps(){
  <section><b>前一晚 · 把单据放一起</b><p>检查返程订单、护照和提货凭证。新罗网购先打印提货券。普通退税商品保持未使用，放在行李上层。</p></section>
  <section><b>08:35 前 · 国际出发 3 层</b><p>值机先说明有退税物品，领登机牌，暂不交运需查验的行李。按现场指引到 3 层 5 号门附近海关确认，再交运行李。</p></section>
  <section><b>安检、出境后 · 分清两件事</b><p>普通退税按单据到 16 号登机口附近办理退款。市内免税店订单另找提货柜台，免税品不用退税。</p></section>
+ <div class="smallLinks"><button onclick="travelNotes.payout()">退税领韩元还是人民币？</button></div>
  <section><b>建议 09:35 开始提货</b><p>新罗在 20 号登机口对面，${phone('064-747-0163')}。乐天在 3 层出境审查后，${phone('064-747-0031')}。以当日提货单标注为准。</p></section>
+ ${travelNotes.airportShopping()}
  <section><b>10:35 前 · 到登机口</b><p>11:35 计划起飞。先看登机牌和航显，柜台排队时间长时优先登机。</p></section></div>
  <div class="smallLinks">${sourceLink(flightLinks.refund,'退税位置')}${sourceLink(flightLinks.airport,'机场服务')}${sourceLink(flightLinks.shilla,'新罗提货')}${sourceLink(flightLinks.lotte,'乐天提货')}</div>`
 }
@@ -908,11 +914,11 @@ function useRoute(n){
 }
 function priceTool(){
  const pairs=['A','B'].map((s,i)=>`<div class="offer"><b>${s} · ${i?'第二家':'第一家'}</b><div class="fields"><label>实付金额<input aria-label="${s} 实付" inputmode="decimal" type="number" min="0.01" step="any" required id="sum${s}"></label><label>币种<select id="currency${s}"><option value="krw">韩元 ₩</option><option value="cny">人民币 ¥</option><option value="usd">美元 $</option></select></label><label>每件毫升数<input type="number" inputmode="decimal" min="0.01" step="any" required id="size${s}"></label><label>件数<input type="number" inputmode="numeric" min="1" step="1" value="1" required id="units${s}"></label></div></div>`).join('')
- pop('美妆比价 · 折算每 10 mL',`<p>输入同款商品扣券、退税后的实付金额。只把确定会用的正装或同款赠品算进容量。</p><form id="comparePrice" oninput="priceChange()" onsubmit="event.preventDefault();quotePrice()">
+ pop('美妆比价 · 折算每 10 mL',`<p>输入同款商品用券、退税后的实付金额。免税店不用再减退税，未到账返现先不扣。赠品只算确定拿到、会用的同款容量。</p><form id="comparePrice" oninput="priceChange()" onsubmit="event.preventDefault();quotePrice()">
  ${pairs}<p>当前 ¥1 ≈ ₩${state.rate}　<button type="button" class="link" style="display:inline" onclick="settings()">调整汇率</button></p>
  <label id="usdLine" hidden>1 美元折合人民币 <input id="usdRate" type="number" inputmode="decimal" min="0.01" step="any" placeholder="按支付渠道实际汇率"></label>
  <button class="primary full">算算哪家更划算</button></form><div id="comparison" role="status"></div>
- <details><summary>提货和退税提示</summary><p>新罗网店济州店商品，28 日 11:35 航班对应的参考截单为 27 日 19:00，建议 17:00 前下单。不同库存、线下柜台和乐天的截单要求单独核对。</p><p>普通商户先递护照问是否支持即退；市内免税店请核对机场提货信息。</p><div class="smallLinks">${sourceLink(flightLinks.cutoff,'新罗订购时间')}<button onclick="discover('deals')">查优惠</button><button onclick="airportCard()">机场提货</button></div></details>`)
+ <details><summary>提货和退税提示</summary><p>新罗网店济州店商品，28 日 11:35 航班对应的参考截单为 27 日 19:00，建议 17:00 前下单。不同库存、线下柜台和乐天的截单要求单独核对。</p><p>普通商户先递护照问是否支持即退；市内免税店请核对机场提货信息。</p><div class="smallLinks">${sourceLink(flightLinks.cutoff,'新罗订购时间')}<button onclick="homeUI.offers()">查优惠</button><button onclick="airportCard()">机场提货</button></div></details>`)
 }
 function priceChange(){
  const usd=['A','B'].some(s=>$('currency'+s).value==='usd')

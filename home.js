@@ -2,8 +2,13 @@ const homeUI=(()=>{
  const shortName=p=>({han:'天城 HAN',deli:'天城精饼店',alice:'爱丽丝手作店',moiso:'MOISO',event0:'圣安圣诞村',event1:'天城灯光秀',event4:'树木园夜市',hyeop:'挟才海滩',geum:'金陵海滩',woljeong:'月汀里海滩',aewol:'涯月汉潭',column:'柱状节理带',museum:'ARTE 光影馆',olle:'偶来市场',london:'伦敦贝果',halla:'汉拿医院站',snow:'1100 高地',hotel:'航空城酒店',cju:'济州机场',market:'楼下便利店',port:'城山港',udo:'牛岛天津港',ice:'花生冰淇淋',olive:'Olive Young',dodu:'彩虹海岸路',black:'熟成到',noodle:'三无面馆',hotpot:'三姓穴海鲜锅',fish:'Yurine',nuwemaru:'宝健路',pork:'豚似豚',jeol:'黑沙滩',beach:'西滨白沙',gwang:'下高水洞',udon:'Seom Sonai',dong:'东门市场',buffet:'酒店早餐',aqua:'水族馆',osulloc:'雪绿茶博物馆'}[p.id]||p.name.split(' · ')[0])
  const link=(url,label)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
  function offers(){
-  pop('购物优惠与比价',`<p>先核门店、日期、支付方式和名额。折扣按结账结果算，预算暂按原价。</p>`+shopOffers.map(o=>`<article class="pick info"><h3>${esc(o.title)}</h3><p>${esc(o.detail)}</p>${link(o.url,o.source)}${o.title.includes("Olive Young")?"　"+link("https://www.kdocs.cn/l/crSwxKiK6jQX","银联门店表"):""}</article>`).join('')+
-   `<button class="primary full" onclick="priceTool()">同款美妆算单价</button><button class="outline full" onclick="discover('deals')">其他活动与退税提醒</button>`)
+  pop('购物优惠与比价',travelNotes.reward()+`<div class="checkout"><b>新罗、乐天和 Olive Young 怎么选？</b>
+   <p>首晚先试色、拍货号和价格。次日比同款同容量的券后价，再决定去哪买。赠品看活动和库存，别按门店大小判断。</p>
+   <div class="smallLinks"><button onclick="priceTool()">算每 10 mL 实付价</button><button onclick="travelNotes.payout()">退税币种比较</button></div>
+   <details><summary>便利店买东西能退税吗？</summary><p>${travelNotes.store} 不保证固定退 ₩1,000。</p>${link(travelNotes.convenience,'韩国观光公社')}</details></div>
+   <h3>其他优惠</h3><small>不同卡组织的活动分开比较，同一笔不能同时走两条卡网络。未到账的优惠不计入预算。</small>`+shopOffers.map(o=>`<article class="pick info"><h3>${esc(o.title)}</h3><p>${esc(o.detail)}</p>${link(o.url,o.source)}${o.title.includes("Olive Young")?"　"+link("https://www.kdocs.cn/l/crSwxKiK6jQX","银联门店表"):""}</article>`).join('')+
+   `<button class="outline full" onclick="discover('deals')">其他活动与退税提醒</button>`)
+  travelNotes.bindReward()
  }
  function weather(){
   const w=weatherFor(idx)
@@ -153,7 +158,8 @@ const homeUI=(()=>{
   const attribution=photo||credits.find(c=>c.file===mapBy[p.id]+'.jpg')
   const caption=photo?.caption||attribution?.title
   return `<div class="reasonBox"><b>${esc(why.hook)}</b><p>${esc(why.why)}</p><p class="tradeoff">${esc(why.tradeoff)}</p>
-   <div class="smallLinks">${why.url?link(why.url,why.source):''}${g?link(g.url,'本店实拍 · '+g.count+' 张'):''}${p.id==='snow'?link(roadCam,'看道路实况'):''}${p.cat==='购物'?'<button onclick="homeUI.offers()">查优惠</button>':''}</div></div>
+   <div class="smallLinks">${why.url?link(why.url,why.source):''}${g?link(g.url,'本店实拍 · '+g.count+' 张'):''}${p.id==='snow'?link(roadCam,'看道路实况'):''}${p.cat==='购物'&&p.id!=='olive'?'<button onclick="homeUI.offers()">查优惠</button>':''}</div></div>
+   ${travelNotes.forPlace(p)}
    ${img?`<figure class="scene"><button onclick="homeUI.photo('${p.id}')" aria-label="查看大图"><img loading="lazy" src="${img}" alt="${esc(caption)}"></button><figcaption>${esc(caption)} · 点图放大</figcaption></figure>`:''}`
  }
  function details(){

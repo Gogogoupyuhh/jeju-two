@@ -59,6 +59,7 @@ const dayPicker=(()=>{
     <div class="line"><b>最早愿意几点起？</b><small>洗漱与早餐留 45 分钟</small></div>
     <div class="wake">${['06:15','07:30','08:15','09:30'].map(t=>`<button aria-pressed="${t===wake}" onclick="dayPicker.wake('${t}')">${t}</button>`).join('')}</div>
     <p class="dayNote">${wake==='06:15'?'早起能在牛岛多看一处白沙滩。':wake==='07:30'?'牛岛可玩黑沙滩、吃岛上午餐，不必赶首班船。':wake==='08:15'?'牛岛只留黑沙滩一带，想轻松一点可选西岸。':'晚起更适合西岸和购物。牛岛返程余量小，建议放弃。'} 时间均为韩国时间。</p>
+    <button class="coastLink" onclick="travelNotes.beaches(${date},'${wake}')"><b>海边只去一处，怎么选？</b><span>挟才 · 咸德 · 月汀里 · 牛岛</span></button>
     <div class="routeRegions">${Object.keys(collections).map(name=>`<button aria-pressed="${name===region}" onclick="dayPicker.filter('${name}')">${name}</button>`).join('')}</div>
     <div class="dayOptions">${ordered.map(i=>{
      const x=opts[i],a=fares.approach(x)
